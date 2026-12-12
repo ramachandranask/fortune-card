@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Secret Prediction & Roast Card</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 16px; min-height: 100vh;
+      background: linear-gradient(135deg, #120428, #2b0a4d, #0f172a);
+      color: #fff; display: flex; flex-direction: column; align-items: center;
+    }
+    .container { width: 100%; max-width: 440px; text-align: center; }
+    .ad-box {
+      width: 100%; min-height: 60px; margin: 10px 0;
+      background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.2);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: #94a3b8; overflow: hidden;
+    }
+    .card-panel {
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 20px;
+      padding: 22px 18px; margin-top: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; color: #fde047; }
+    p.sub { font-size: 14px; color: #cbd5e1; margin: 0 0 16px; }
+    .lang-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+    .lang-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #475569;
+      background: #1e293b; color: #fff; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { background: #eab308; color: #000; border-color: #eab308; }
+    input {
+      width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #475569;
+      background: #0f172a; color: #fff; font-size: 16px; text-align: center;
+      margin-bottom: 14px; outline: none;
+    }
+    input:focus { border-color: #fde047; }
+    .main-btn {
+      width: 100%; padding: 15px; border-radius: 12px; border: none;
+      background: linear-gradient(90deg, #f59e0b, #ef4444); color: #fff;
+      font-size: 17px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(239,68,68,0.4);
+    }
+    .hidden { display: none; }
+    #gateBox { padding: 20px 10px; }
+    .spinner {
+      width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: #fde047; border-radius: 50%; margin: 0 auto 14px;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #resultCard {
+      background: linear-gradient(145deg, #facc15, #f97316, #dc2626);
+      color: #111; border-radius: 18px; padding: 22px 16px; margin-top: 10px;
+      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .badge {
+      display: inline-block; background: #111; color: #fde047;
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .res-name { font-size: 24px; font-weight: 900; margin: 4px 0 10px; text-transform: uppercase; }
+    .res-text { font-size: 17px; font-weight: 700; line-height: 1.45; margin-bottom: 14px; }
+    .res-stats {
+      background: rgba(255,255,255,0.85); border-radius: 12px; padding: 10px;
+      font-size: 13px; font-weight: 700; color: #1e293b;
+    }
+    .wa-btn {
+      width: 100%; padding: 15px; border-radius: 12px; border: none;
+      background: #22c55e; color: #fff; font-size: 17px; font-weight: 800;
+      margin-top: 14px; cursor: pointer;
+    }
+    .retry-btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #64748b;
+      background: transparent; color: #cbd5e1; font-size: 14px; font-weight: 600;
+      margin-top: 10px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TOP AD SLOT: Paste your top banner script inside this div -->
+    <div class="ad-box" id="topAdSlot">Ad Space Top</div>
+
+    <div class="card-panel">
+      <div id="inputSection">
+        <h1 id="titleTxt">🔮 2027 Secret Prediction</h1>
+        <p class="sub" id="subTxt">Enter your name to see what people secretly say about you!</p>
+
+        <div class="lang-row">
+          <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+          <button class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
+          <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
+        </div>
+
+        <input type="text" id="nameInput" placeholder="Type your first name..." maxlength="24" />
+        <button class="main-btn" id="genBtn" onclick="startReveal()">Reveal My Card ⚡</button>
+      </div>
+
+      <!-- PRE-RESULT GATE: Runs while interstitial/popunder loads -->
+      <div id="gateBox" class="hidden">
+        <div class="spinner"></div>
+        <h2 id="waitTitle" style="margin:0 0 8px; color:#fde047;">Scanning Your Vibe...</h2>
+        <p id="waitSub" style="font-size:14px; color:#cbd5e1;">Unlocking your result in <span id="secCount">4</span>s</p>
+        <!-- GATE AD SLOT: Paste your Interstitial / Native / Video script here -->
+        <div class="ad-box" id="gateAdSlot" style="min-height:180px;">Sponsor / Video Ad Slot</div>
+      </div>
+
+      <!-- RESULT SECTION -->
+      <div id="resultSection" class="hidden">
+        <div id="resultCard">
+          <div class="badge" id="cardBadge">🔥 OFFICIAL 2027 REPORT</div>
+          <div class="res-name" id="outName">ALEX</div>
+          <div class="res-text" id="outQuote"></div>
+          <div class="res-stats" id="outStats"></div>
+        </div>
+        <button class="wa-btn" id="waShareBtn" onclick="shareWhatsApp()">📲 Forward on WhatsApp</button>
+        <button class="retry-btn" id="againBtn" onclick="resetApp()">Check Another Name ↻</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM AD SLOT: Paste your bottom banner or Social Bar script here -->
+    <div class="ad-box" id="bottomAdSlot">Ad Space Bottom</div>
+  </div>
+
+  <!-- PASTE YOUR ADSTERRA POPUNDER / SOCIAL BAR SCRIPT RIGHT ABOVE THIS LINE -->
+
+  <script>
+    let currentLang = 'en';
+    let lastGeneratedText = '';
+
+    const data = {
+      en: {
+        title: "🔮 2027 Secret Prediction",
+        sub: "Enter your name to see what people secretly say about you!",
+        placeholder: "Type your first name...",
+        btn: "Reveal My Card ⚡",
+        wait: "Scanning Your Vibe...",
+        badge: "🔥 2027 REALITY CHECK",
+        wa: "📲 Send to Friends on WhatsApp",
+        again: "Try Another Name ↻",
+        quotes: [
+          "Looks super serious outside, but brain is 90% food, sleep, and random overthinking.",
+          "Gives millionaire advice to every friend while checking bank balance twice before ordering tea.",
+          "Acts like 'I don't care', yet remembers an argument from 2019 in full HD.",
+          "Destined for sudden unexpected luck in 2027—mostly because laziness forces smart shortcuts!",
+          "Certified Tea-Shop Philosopher: can solve world problems in 5 minutes, still hits snooze 6 times."
+        ]
+      },
+      ta: {
+        title: "🔮 2027 ரகசிய கணிப்பு",
+        sub: "உங்கள் பெயரை உள்ளிட்டு உங்களைப் பற்றிய உண்மையை பாருங்கள்!",
+        placeholder: "உங்கள் பெயரை டைப் செய்யவும்...",
+        btn: "என் கார்டை காட்டு ⚡",
+        wait: "உங்கள் ஜாதகம் கணிக்கப்படுகிறது...",
+        badge: "🔥 2027 ஸ்பெஷல் ரிப்போர்ட்",
+        wa: "📲 வாட்ஸ்அப்பில் நண்பர்களுக்கு அனுப்பு",
+        again: "வேறு பெயர் பார்க்க ↻",
+        quotes: [
+          "வெளியே ரொம்ப சீரியஸா தெரிஞ்சாலும், மைண்ட் ஃபுல்லா சாப்பாடும் தூக்கமும் தான் ஓடுது!",
+          "ஊருக்கே அட்வைஸ் பண்ணுவீங்க, ஆனா டீ குடிக்க கூட பேலன்ஸ் செக் பண்ற ஆள் நீங்க!",
+          "2027-ல் திடீர் அதிர்ஷ்டம் உண்டு—ஆனா சோம்பேறித்தனத்தை கொஞ்சம் குறைச்சா வேற லெவல்!",
+          "டீக்கடை தத்துவஞானி: 5 நிமிஷத்துல உலக பிரச்சனையை தீர்ப்பீங்க, ஆனா அலாரம் அடிச்சா எந்திரிக்க மாட்டீங்க!",
+          "எதுவுமே தெரியாத மாதிரி அமைதியா இருந்து, கடைசியில எல்லாரையும் ஷாக் ஆக்குற ரகம் நீங்க!"
+        ]
+      },
+      hi: {
+        title: "🔮 2027 सीक्रेट भविष्यवाणी",
+        sub: "अपना नाम लिखें और जानें लोग आपके बारे में क्या सोचते हैं!",
+        placeholder: "अपना नाम लिखें...",
+        btn: "मेरा कार्ड देखें ⚡",
+        wait: "आपकी किस्मत स्कैन हो रही है...",
+        badge: "🔥 2027 स्पेशल रिपोर्ट",
+        wa: "📲 WhatsApp पर दोस्तों को भेजें",
+        again: "दूसरा नाम चेक करें ↻",
+        quotes: [
+          "बाहर से एकदम सीरियस, लेकिन दिमाग में 90% टाइम खाना, नींद और ओवरथिंकिंग चलती है!",
+          "दोस्तों को करोड़पति बनने के आइडिया देते हैं, और खुद चाय से पहले बैलेंस चेक करते हैं!",
+          "2027 में अचानक बड़ा लक लगने वाला है—बस आलस थोड़ा कम करना पड़ेगा!",
+          "चाय की दुकान के असली फिलॉसफर: दुनिया की हर प्रॉब्लम का हल है, बस सुबह अलार्म से हार जाते हैं!"
+        ]
+      }
+    };
+
+    function setLang(lang, el) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      const d = data[lang];
+      document.getElementById('titleTxt').innerText = d.title;
+      document.getElementById('subTxt').innerText = d.sub;
+      document.getElementById('nameInput').placeholder = d.placeholder;
+      document.getElementById('genBtn').innerText = d.btn;
+      document.getElementById('waitTitle').innerText = d.wait;
+      document.getElementById('cardBadge').innerText = d.badge;
+      document.getElementById('waShareBtn').innerText = d.wa;
+      document.getElementById('againBtn').innerText = d.again;
+    }
+
+    function hashName(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h << 5) - h + str.charCodeAt(i);
+      return Math.abs(h);
+    }
+
+    function startReveal() {
+      const raw = document.getElementById('nameInput').value.trim();
+      if (!raw) {
+        document.getElementById('nameInput').focus();
+        return;
+      }
+      document.getElementById('inputSection').classList.add('hidden');
+      document.getElementById('gateBox').classList.remove('hidden');
+
+      let count = 4;
+      document.getElementById('secCount').innerText = count;
+      const timer = setInterval(() => {
+        count--;
+        document.getElementById('secCount').innerText = count;
+        if (count <= 0) {
+          clearInterval(timer);
+          showResult(raw);
+        }
+      }, 1000);
+    }
+
+    function showResult(name) {
+      document.getElementById('gateBox').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+
+      const d = data[currentLang];
+      const h = hashName(name.toLowerCase());
+      const quote = d.quotes[h % d.quotes.length];
+      const luck = 75 + (h % 25);
+      const laziness = 60 + (h % 39);
+
+      document.getElementById('outName').innerText = name;
+      document.getElementById('outQuote').innerText = `"${quote}"`;
+      document.getElementById('outStats').innerText = `Luck: ${luck}%  |  Laziness: ${laziness}%  |  Drama: 99%`;
+      lastGeneratedText = `🔥 *2027 Report for ${name.toUpperCase()}*:\n"${quote}"\n\n👉 Check your own name free here: ${window.location.href}`;
+    }
+
+    function shareWhatsApp() {
+      const url = `https://wa.me/?text=${encodeURIComponent(lastGeneratedText)}`;
+      window.open(url, '_blank');
+    }
+
+    function resetApp() {
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('inputSection').classList.remove('hidden');
+      document.getElementById('nameInput').value = '';
+    }
+  </script>
+</body>
+</html>
