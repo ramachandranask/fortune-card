@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Secret Prediction & Roast Card</title>
-  <meta property="og:title" content="🔮 Your 2027 Secret File Is Ready" />
-  <meta property="og:description" content="Someone just checked their 2027 prediction—tap to see what yours reveals!" />
+  <title>2027 Secret Single & Couples Predictor</title>
+  <meta property="og:title" content="🔮 2027 Single & Couples Secret Predictor" />
+  <meta property="og:description" content="Check your solo 2027 vibe or test your compatibility with a partner, crush, or bestie!" />
   <meta property="og:type" content="website" />
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -25,7 +25,7 @@
     .card-panel {
       background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
       border: 1px solid rgba(255,255,255,0.15); border-radius: 22px;
-      padding: 22px 18px; margin-top: 10px; box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      padding: 20px 16px; margin-top: 10px; box-shadow: 0 14px 36px rgba(0,0,0,0.45);
       position: relative; z-index: 5;
       animation: panelFloat 3.5s ease-in-out infinite;
     }
@@ -33,22 +33,40 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
     }
-    h1 { font-size: 22px; margin: 0 0 8px; color: #fde047; }
-    p.sub { font-size: 14px; color: #cbd5e1; margin: 0 0 16px; }
+    h1 { font-size: 21px; margin: 0 0 6px; color: #fde047; }
+    p.sub { font-size: 13px; color: #cbd5e1; margin: 0 0 12px; }
+
+    /* Mode Switcher Tabs */
+    .mode-tabs {
+      display: flex; gap: 8px; margin-bottom: 12px;
+      background: rgba(15, 23, 42, 0.75); padding: 5px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .mode-btn {
+      flex: 1; padding: 10px 8px; border-radius: 10px; border: none;
+      background: transparent; color: #cbd5e1; font-size: 14px; font-weight: 800;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .mode-btn.active {
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #fff; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+    }
+
     .lang-grid {
-      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;
     }
     .lang-btn {
-      flex: 1 0 28%; padding: 8px 6px; border-radius: 10px; border: 1px solid #475569;
+      flex: 1 0 28%; padding: 7px 6px; border-radius: 10px; border: 1px solid #475569;
       background: #1e293b; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .lang-btn:active { transform: scale(0.96); }
     .lang-btn.active { background: #eab308; color: #000; border-color: #eab308; }
+
     input {
-      width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #475569;
+      width: 100%; padding: 13px; border-radius: 12px; border: 2px solid #475569;
       background: #0f172a; color: #fff; font-size: 16px; text-align: center;
-      margin-bottom: 14px; outline: none; position: relative; z-index: 6;
+      margin-bottom: 10px; outline: none; position: relative; z-index: 6;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     input:focus {
@@ -63,6 +81,7 @@
       box-shadow: 0 6px 22px rgba(239,68,68,0.45); position: relative; z-index: 6;
       animation: btnShimmer 3s ease infinite;
       transition: transform 0.12s ease;
+      margin-top: 4px;
     }
     .main-btn:active { transform: scale(0.97); }
     @keyframes btnShimmer {
@@ -77,11 +96,15 @@
       margin: 0 auto 14px; animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
     #resultCard {
       background: linear-gradient(145deg, #fde047, #fb923c, #ef4444);
-      color: #111; border-radius: 20px; padding: 20px 16px; margin-top: 10px;
+      color: #111; border-radius: 20px; padding: 20px 16px; margin-top: 6px;
       text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.5);
       animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #resultCard.duo-theme {
+      background: linear-gradient(145deg, #f472b6, #fb7185, #f59e0b);
     }
     @keyframes cardPopIn {
       0% { opacity: 0; transform: scale(0.86) rotate(-2deg); }
@@ -89,7 +112,6 @@
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
-    /* Lively running motion stage inside the card */
     .motion-stage {
       position: relative;
       height: 76px;
@@ -119,19 +141,20 @@
       100% { transform: translateX(-24px); }
     }
     .actor-sprite {
-      font-size: 40px;
+      font-size: 38px;
       line-height: 1;
       position: relative;
       z-index: 2;
       animation: livelyRun 1.1s ease-in-out infinite;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+      white-space: nowrap;
     }
     @keyframes livelyRun {
-      0%   { transform: translateX(-52px) translateY(0px) rotate(-8deg) scale(1); }
-      25%  { transform: translateX(-18px) translateY(-10px) rotate(6deg) scale(1.08); }
-      50%  { transform: translateX(18px) translateY(0px) rotate(-6deg) scale(1); }
-      75%  { transform: translateX(48px) translateY(-10px) rotate(8deg) scale(1.08); }
-      100% { transform: translateX(-52px) translateY(0px) rotate(-8deg) scale(1); }
+      0%   { transform: translateX(-46px) translateY(0px) rotate(-6deg) scale(1); }
+      25%  { transform: translateX(-16px) translateY(-10px) rotate(5deg) scale(1.07); }
+      50%  { transform: translateX(16px) translateY(0px) rotate(-5deg) scale(1); }
+      75%  { transform: translateX(44px) translateY(-10px) rotate(6deg) scale(1.07); }
+      100% { transform: translateX(-46px) translateY(0px) rotate(-6deg) scale(1); }
     }
     .spark-left, .spark-right {
       position: absolute;
@@ -152,14 +175,14 @@
       margin-bottom: 8px; letter-spacing: 0.4px;
     }
     .res-name {
-      font-size: 25px; font-weight: 900; margin: 2px 0 8px; text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 22px; font-weight: 900; margin: 2px 0 8px; text-transform: uppercase;
+      letter-spacing: 0.4px; word-break: break-word;
     }
     .res-text {
-      font-size: 17px; font-weight: 700; line-height: 1.48; margin-bottom: 14px;
+      font-size: 16px; font-weight: 700; line-height: 1.48; margin-bottom: 14px;
     }
     .res-stats {
-      background: rgba(255,255,255,0.9); border-radius: 12px; padding: 10px;
+      background: rgba(255,255,255,0.92); border-radius: 12px; padding: 10px;
       font-size: 13px; font-weight: 800; color: #1e293b;
     }
     .wa-btn {
@@ -191,8 +214,14 @@
 
     <div class="card-panel">
       <div id="inputSection">
-        <h1 id="titleTxt">🔮 2027 Secret Prediction</h1>
-        <p class="sub" id="subTxt">Type a name for a wild show, animal, cartoon & naughty 2027 reveal!</p>
+        <h1 id="titleTxt">🔮 2027 Single & Couples Predictor</h1>
+        <p class="sub" id="subTxt">Check your solo vibe or test chemistry with a partner, crush & bestie!</p>
+
+        <!-- SINGLE vs COUPLES/PARTNERS MODE SWITCHER -->
+        <div class="mode-tabs">
+          <button type="button" class="mode-btn active" id="singleModeBtn" onclick="setMode('single')">🧑 Single Vibe</button>
+          <button type="button" class="mode-btn" id="duoModeBtn" onclick="setMode('duo')">💑 Couples & Partners</button>
+        </div>
 
         <div class="lang-grid">
           <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
@@ -205,6 +234,7 @@
         </div>
 
         <input type="text" id="nameInput" placeholder="Type your first name..." maxlength="24" autocomplete="off" />
+        <input type="text" id="nameInput2" class="hidden" placeholder="Partner / Crush / Bestie name..." maxlength="24" autocomplete="off" />
         <button type="button" class="main-btn" id="genBtn" onclick="startReveal()">Reveal My Card ⚡</button>
       </div>
 
@@ -224,7 +254,6 @@
         <div id="resultCard">
           <div class="badge" id="cardBadge">🎬 REALITY SHOW EDITION</div>
 
-          <!-- Lively continuous running motion stage -->
           <div class="motion-stage" aria-hidden="true">
             <span class="spark-left" id="sparkLeft">✨</span>
             <span class="actor-sprite" id="actorSprite">🎬</span>
@@ -239,7 +268,7 @@
         <button type="button" class="wa-btn" id="waShareBtn" onclick="shareCard()">📲 Send to Friends on WhatsApp</button>
         <button type="button" class="copy-btn" id="copyBtn" onclick="copyCardText()">📋 Copy Prediction Text</button>
         <div class="status-note" id="shareStatus"></div>
-        <button type="button" class="retry-btn" id="againBtn" onclick="resetApp()">Try My Name / Spin Again ↻</button>
+        <button type="button" class="retry-btn" id="againBtn" onclick="resetApp()">Try Another Name / Mode ↻</button>
       </div>
     </div>
 
@@ -249,11 +278,12 @@
   <script>
     const BASE_URL = 'https://fortune-card.ramachandran-ask.workers.dev/';
     let currentLang = 'en';
+    let currentMode = 'single'; // 'single' or 'duo'
     let lastGeneratedText = '';
     let revealTimer = null;
-    const nameSpinCount = {};
+    const spinCounts = {};
 
-    const angles = {
+    const singleAngles = {
       en: [
         {
           badge: "🎬 REALITY SHOW EDITION",
@@ -585,119 +615,482 @@
       ]
     };
 
+    const duoAngles = {
+      en: [
+        {
+          badge: "💑 COUPLES & CRUSH EDITION",
+          sprites: ["💑", "💘"],
+          sparks: ["💖", "✨"],
+          lines: [
+            "Dangerous chemistry! One starts the teasing, the other blushes and pretends to be angry for 10 seconds 😉",
+            "2027 duo forecast: endless late-night talks, shared snacks, and secret glances nobody else catches 👀"
+          ]
+        },
+        {
+          badge: "🐾 ANIMAL DUO EDITION",
+          sprites: ["🐈‍⬛🐕", "🐼🦊"],
+          sparks: ["🐾", "⚡"],
+          lines: [
+            "Classic golden retriever + sassy cat combo—one has non-stop excitement, the other acts cool but loves every minute.",
+            "Two playful pandas sharing one braincell in 2027—zero logic, maximum laughs!"
+          ]
+        },
+        {
+          badge: "🧸 TOM & JERRY PARTNERS",
+          sprites: ["🧸💥", "😜🤝"],
+          sparks: ["💫", "😂"],
+          lines: [
+            "You two fight over the smallest things and team up 5 minutes later against everyone else 😂",
+            "One makes the trouble, the other delivers the cute 'Sorry na 🥺'—unstoppable 2027 duo!"
+          ]
+        },
+        {
+          badge: "😈 NAUGHTY PARTNER VIBE",
+          sprites: ["😈😉", "🔥👀"],
+          sparks: ["🌶️", "💋"],
+          lines: [
+            "Too much naughty energy in one pair—when you two whisper and laugh, everyone knows trouble is coming 👀",
+            "Sweet in public, super cheeky in private—2027 is going to be spicy for this duo 😉"
+          ]
+        },
+        {
+          badge: "🎬 BLOCKBUSTER JODI",
+          sprites: ["🎬🌟", "🍿🎭"],
+          sparks: ["🏆", "🔥"],
+          lines: [
+            "If 2027 had an award for Most Entertaining Pair, you two would win without even trying!",
+            "One look between you two is enough to start laughing in the middle of a serious room 😂"
+          ]
+        }
+      ],
+      ta: [
+        {
+          badge: "💑 கப்பிள்ஸ் & கிரஷ் எடிஷன்",
+          sprites: ["💑", "💘"],
+          sparks: ["💖", "✨"],
+          lines: [
+            "செம கெமிஸ்ட்ரி! ஒருவர் வம்பு இழுக்க, இன்னொருவர் கோபப்படுற மாதிரி நடிச்சு சிரிச்சிடுவாங்க 😉",
+            "2027 ஜோடி ரிப்போர்ட்: நைட் லேட் சாட்டிங், சீக்ரெட் லுக்ஸ், ஃபுல் ரொமான்ஸ் & ஃபன் வைப் 👀"
+          ]
+        },
+        {
+          badge: "🐾 அனிமல் ஜோடி எடிஷன்",
+          sprites: ["🐈🐕", "🐼🦊"],
+          sparks: ["🐾", "⚡"],
+          lines: [
+            "ஒருத்தர் எனர்ஜிடிக் பப்பி, இன்னொருத்தர் கூல் பூனை—ஆனா சேர்ந்துட்டா 2027-ல செம கலாட்டா!",
+            "ரெண்டு பேருக்கும் சேர்த்து ஒரே மூளை தான் போல—லாஜிக் கம்மி, சிரிப்பு ஜாஸ்தி 😂"
+          ]
+        },
+        {
+          badge: "🧸 டாம் & ஜெர்ரி பார்ட்னர்ஸ்",
+          sprites: ["🧸💥", "😜🤝"],
+          sparks: ["💫", "😂"],
+          lines: [
+            "சின்ன விஷயத்துக்கு சண்டை போட்டு, 5 நிமிஷத்துல மத்தவங்களை ஓட்ட ஒண்ணா சேர்ந்துடுவீங்க 😂",
+            "ஒருத்தர் குறும்பு பண்ண, இன்னொருத்தர் 'சாரிப்பா 🥺' போட்டு சமாளிக்கிற சூப்பர் பார்ட்னர்ஸ்!"
+          ]
+        },
+        {
+          badge: "😈 நாட்டி பார்ட்னர் வைப்",
+          sprites: ["😈😉", "🔥👀"],
+          sparks: ["🌶️", "💋"],
+          lines: [
+            "ரெண்டு பேரும் சேர்ந்து ரகசியமா சிரிச்சாலே ஏதோ நாட்டி பிளான் ஓடுதுன்னு அர்த்தம் 👀",
+            "வெளியில சாது, உள்ளுக்குள்ள ஃபுல் குறும்பு—2027-ல உங்க ஜோடிக்கு செம ஹவா 😉"
+          ]
+        },
+        {
+          badge: "🎬 பிளாக்பஸ்டர் ஜோடி",
+          sprites: ["🎬🌟", "🍿🎭"],
+          sparks: ["🏆", "🔥"],
+          lines: [
+            "2027-ல பெஸ்ட் என்டர்டெயினிங் ஜோடி அவார்டு கொடுத்தா, கண்ணை மூடிட்டு உங்களுக்கு தான்!",
+            "சீரியஸான இடத்துல கூட ஒருத்தரை ஒருத்தர் பார்த்துக்கிட்டாலே சிரிப்பு வெடிச்சிடும் 😂"
+          ]
+        }
+      ],
+      hi: [
+        {
+          badge: "💑 कपल्स & क्रश एडिशन",
+          sprites: ["💑", "💘"],
+          sparks: ["💖", "✨"],
+          lines: [
+            "कमाल की केमिस्ट्री! एक छेड़ता है और दूसरा गुस्से का नाटक करके 10 सेकंड में हंस देता है 😉",
+            "2027 जोड़ी रिपोर्ट: देर रात तक बातें, सीक्रेट इशारे और फुल मस्ती वाला कनेक्शन 👀"
+          ]
+        },
+        {
+          badge: "🐾 एनिमल जोड़ी एडिशन",
+          sprites: ["🐱🐶", "🐼🦊"],
+          sparks: ["🐾", "⚡"],
+          lines: [
+            "एक फुल एनर्जी वाला पपी और दूसरा कूल बिल्ली—साथ मिल जाएं तो 2027 में धमाल पक्का!",
+            "दोनों के पास मिलाकर एक ही ब्रेनसेल है—लॉजिक कम, हंसी अनलिमिटेड 😂"
+          ]
+        },
+        {
+          badge: "🧸 टॉम & जेरी पार्टनर्स",
+          sprites: ["🧸💥", "😜🤝"],
+          sparks: ["💫", "😂"],
+          lines: [
+            "छोटी बात पर लड़ते हैं और 5 मिनट बाद पूरी दुनिया के खिलाफ एक टीम बन जाते हैं 😂",
+            "एक शरारत करता है, दूसरा क्यूट 'सॉरी यार 🥺' बोलकर सब संभाल लेता है!"
+          ]
+        },
+        {
+          badge: "😈 नॉटी पार्टनर वाइब",
+          sprites: ["😈😉", "🔥👀"],
+          sparks: ["🌶️", "💋"],
+          lines: [
+            "जब आप दोनों धीरे से हंसते हैं तो सबको समझ आ जाता है कि कोई नॉटी प्लान बन रहा है 👀",
+            "बाहर से स्वीट, अंदर से फुल शरारती—2027 में इस जोड़ी के चर्चे खूब होंगे 😉"
+          ]
+        },
+        {
+          badge: "🎬 ब्लॉकबस्टर जोड़ी",
+          sprites: ["🎬🌟", "🍿🎭"],
+          sparks: ["🏆", "🔥"],
+          lines: [
+            "2027 में सबसे मजेदार जोड़ी का अवॉर्ड मिले तो बिना शक आप दोनों ही जीतेंगे!",
+            "सीरियस माहौल में भी एक-दूसरे को देखते ही हंसी छूट जाती है 😂"
+          ]
+        }
+      ],
+      te: [
+        {
+          badge: "💑 కపుల్స్ & క్రష్ ఎడిషన్",
+          sprites: ["💑", "💘"],
+          sparks: ["💖", "✨"],
+          lines: [
+            "సూపర్ కెమిస్ట్రీ! ఒకరు ఏడిపిస్తే, మరొకరు కోపం నటించి 10 సెకన్లలో నవ్వేస్తారు 😉",
+            "2027 జోడీ రిపోర్ట్: లేట్ నైట్ కబుర్లు, సీక్రెట్ లుక్స్, ఫుల్ ఫన్ & రొమాన్స్ వైబ్ 👀"
+          ]
+        },
+        {
+          badge: "🐾 యానిమల్ జోడీ ఎడిషన్",
+          sprites: ["🐱🐶", "🐼🦊"],
+          sparks: ["🐾", "⚡"],
+          lines: [
+            "ఒకరు ఫుల్ ఎనర్జీ పప్పీ, మరొకరు కూల్ పిల్లి—ఇద్దరూ కలిస్తే 2027లో రచ్చ రచ్చే!",
+            "ఇద్దరికీ కలిపి ఒకే బ్రెయిన్ సెల్ ఉంది—లాజిక్ తక్కువ, నవ్వులు ఎక్కువ 😂"
+          ]
+        },
+        {
+          badge: "🧸 టామ్ & జెర్రీ పార్ట్‌నర్స్",
+          sprites: ["🧸💥", "😜🤝"],
+          sparks: ["💫", "😂"],
+          lines: [
+            "చిన్న విషయాలకు గొడవపడి, 5 నిమిషాల్లో మళ్లీ ఒక్కటై అందరినీ ఆటపట్టిస్తారు 😂",
+            "ఒకరు అల్లరి చేస్తే, మరొకరు క్యూట్ 'సారీ రా 🥺' చెప్పి మేనేజ్ చేసే బెస్ట్ పార్ట్‌నర్స్!"
+          ]
+        },
+        {
+          badge: "😈 నాటీ పార్ట్‌నర్ వైబ్",
+          sprites: ["😈😉", "🔥👀"],
+          sparks: ["🌶️", "💋"],
+          lines: [
+            "మీ ఇద్దరూ గుసగుసలాడుతూ నవ్వితే ఏదో నాటీ ప్లాన్ జరుగుతోందని అందరికీ అర్థమైపోతుంది 👀",
+            "బయటికి స్వీట్, లోపల ఫుల్ చిలిపి—2027లో మీ జోడీ హవా మామూలుగా ఉండదు 😉"
+          ]
+        },
+        {
+          badge: "🎬 బ్లాక్‌బస్టర్ జోడీ",
+          sprites: ["🎬🌟", "🍿🎭"],
+          sparks: ["🏆", "🔥"],
+          lines: [
+            "2027లో మోస్ట్ ఎంటర్‌టైనింగ్ జోడీ అవార్డ్ ఇస్తే కచ్చితంగా మీ ఇద్దరికే వస్తుంది!",
+            "సీరియస్ చోట కూడా ఒకరినొకరు చూసుకుంటే చాలు నవ్వు ఆగదు 😂"
+          ]
+        }
+      ],
+      ml: [
+        {
+          badge: "💑 കപ്പിൾസ് & ക്രഷ് എഡിഷൻ",
+          sprites: ["💑", "💘"],
+          sparks: ["💖", "✨"],
+          lines: [
+            "കിടിലൻ കെമിസ്ട്രി! ഒരാൾ കളിയാക്കുമ്പോൾ മറ്റേയാൾ പിണക്കം നടിച്ച് 10 സെക്കൻഡിൽ ചിരിക്കും 😉",
+            "2027 ജോഡി റിപ്പോർട്ട്: ലേറ്റ് നൈറ്റ് ചാറ്റിംഗ്, സീക്രട്ട് നോട്ടങ്ങൾ, ഫുൾ ഫൺ വൈബ് 👀"
+          ]
+        },
+        {
+          badge: "🐾 അനിമൽ ജോഡി എഡിഷൻ",
+          sprites: ["🐱🐶", "🐼🦊"],
+          sparks: ["🐾", "⚡"],
+          lines: [
+            "ഒരാൾ ഫുൾ എനർജി പപ്പി, മറ്റേയാൾ കൂൾ പൂച്ച—രണ്ടും കൂടിയാൽ 2027-ൽ പൊളിക്കും!",
+            "രണ്ടുപേർക്കും കൂടി ഒരൊറ്റ ബ്രെയിൻ സെൽ മാത്രമേ ഉള്ളൂ—ചിരിക്ക് ഒരു കുറവുമില്ല 😂"
+          ]
+        },
+        {
+          badge: "🧸 ടോം & ജെറി പാർട്ണേഴ്സ്",
+          sprites: ["🧸💥", "😜🤝"],
+          sparks: ["💫", "😂"],
+          lines: [
+            "ചെറിയ കാര്യത്തിന് വഴക്കിട്ട് 5 മിനിറ്റിനുള്ളിൽ ഒന്നായി മറ്റുള്ളവരെ കളിയാക്കുന്ന ടീം 😂",
+            "ഒരാൾ കുറുമ്പ് കാണിക്കുമ്പോൾ മറ്റേയാൾ 'സോറി 🥺' പറഞ്ഞ് രക്ഷിക്കുന്ന സൂപ്പർ പാർട്ണേഴ്സ്!"
+          ]
+        },
+        {
+          badge: "😈 നോട്ടി പാർട്ണർ വൈബ്",
+          sprites: ["😈😉", "🔥👀"],
+          sparks: ["🌶️", "💋"],
+          lines: [
+            "നിങ്ങൾ രണ്ടുപേരും രഹസ്യമായി ചിരിച്ചാൽ തന്നെ എന്തോ നോട്ടി പ്ലാൻ ഉണ്ടെന്ന് ഉറപ്പാണ് 👀",
+            "പുറത്ത് പാവം, ഉള്ളിൽ ഫുൾ കുറുമ്പ്—2027-ൽ നിങ്ങളുടെ ജോഡി സൂപ്പർ ഹിറ്റ് 😉"
+          ]
+        },
+        {
+          badge: "🎬 ബ്ലോക്ക്ബസ്റ്റർ ജോഡി",
+          sprites: ["🎬🌟", "🍿🎭"],
+          sparks: ["🏆", "🔥"],
+          lines: [
+            "2027-ലെ ബെസ്റ്റ് എന്റർടൈനിംഗ് ജോഡി അവാർഡ് നിങ്ങൾക്കു തന്നെ!",
+            "സീരിയസ് ആയിരിക്കുന്ന സ്ഥലത്ത് പോലും പരസ്പരം നോക്കിയാൽ ചിരി പൊട്ടും 😂"
+          ]
+        }
+      ],
+      kn: [
+        {
+          badge: "💑 ಕಪಲ್ಸ್ & ಕ್ರಶ್ ಎಡಿಷನ್",
+          sprites: ["💑", "💘"],
+          sparks: ["💖", "✨"],
+          lines: [
+            "ಸಖತ್ ಕೆಮಿಸ್ಟ್ರಿ! ಒಬ್ಬರು ರೇಗಿಸಿದ್ರೆ ಇನ್ನೊಬ್ಬರು ಕೋಪ ನಟಿಸಿ 10 ಸೆಕೆಂಡ್‌ನಲ್ಲಿ ನಗ್ತಾರೆ 😉",
+            "2027 ಜೋಡಿ ರಿಪೋರ್ಟ್: ಲೇಟ್ ನೈಟ್ ಮಾತುಗಳು, ಸೀಕ್ರೆಟ್ ಲುಕ್ಸ್, ಫುಲ್ ಮಜಾ ವೈಬ್ 👀"
+          ]
+        },
+        {
+          badge: "🐾 ಅನಿಮಲ್ ಜೋಡಿ ಎಡಿಷನ್",
+          sprites: ["🐱🐶", "🐼🦊"],
+          sparks: ["🐾", "⚡"],
+          lines: [
+            "ಒಬ್ಬರು ಫುಲ್ ಎನರ್ಜಿ ಪಪ್ಪಿ, ಇನ್ನೊಬ್ಬರು ಕೂಲ್ ಬೆಕ್ಕು—ಇಬ್ಬರೂ ಸೇರಿದ್ರೆ 2027ರಲ್ಲಿ ಧಮಾಲ್!",
+            "ಇಬ್ಬರಿಗೂ ಸೇರಿ ಒಂದೇ ಬ್ರೈನ್ ಸೆಲ್ ಇದೆ—ಲಾಜಿಕ್ ಕಡಿಮೆ, ನಗು ಜಾಸ್ತಿ 😂"
+          ]
+        },
+        {
+          badge: "🧸 ಟಾಮ್ & ಜೆರ್ರಿ ಪಾರ್ಟ್‌ನರ್ಸ್",
+          sprites: ["🧸💥", "😜🤝"],
+          sparks: ["💫", "😂"],
+          lines: [
+            "ಸಣ್ಣ ವಿಷಯಕ್ಕೆ ಜಗಳ ಆಡಿ 5 ನಿಮಿಷದಲ್ಲಿ ಒಂದಾಗಿ ಬೇರೆಯವರ ಕಾಲೆಳೆಯೋ ಜೋಡಿ 😂",
+            "ಒಬ್ಬರು ತುಂಟಾಟ ಮಾಡಿದ್ರೆ, ಇನ್ನೊಬ್ಬರು ಕ್ಯೂಟ್ 'ಸಾರಿ 🥺' ಹೇಳಿ ಸಂಭಾಳಿಸ್ತಾರೆ!"
+          ]
+        },
+        {
+          badge: "😈 ನಾಟಿ ಪಾರ್ಟ್‌ನರ್ ವೈಬ್",
+          sprites: ["😈😉", "🔥👀"],
+          sparks: ["🌶️", "💋"],
+          lines: [
+            "ನೀವಿಬ್ಬರೂ ಪಿಸುಗುಟ್ಟಿ ನಕ್ಕರೆ ಏನೋ ನಾಟಿ ಪ್ಲಾನ್ ನಡೀತಿದೆ ಅಂತ ಎಲ್ಲರಿಗೂ ಗೊತ್ತಾಗುತ್ತೆ 👀",
+            "ಹೊರಗೆ ಸ್ವೀಟ್, ಒಳಗೆ ಫುಲ್ ತುಂಟಾಟ—2027ರಲ್ಲಿ ನಿಮ್ಮ ಜೋಡಿ ಹವಾ 😉"
+          ]
+        },
+        {
+          badge: "🎬 ಬ್ಲಾಕ್‌ಬಸ್ಟರ್ ಜೋಡಿ",
+          sprites: ["🎬🌟", "🍿🎭"],
+          sparks: ["🏆", "🔥"],
+          lines: [
+            "2027ರ ಬೆಸ್ಟ್ ಎಂಟರ್‌ಟೈನಿಂಗ್ ಜೋಡಿ ಅವಾರ್ಡ್ ನಿಮಗೇ ಫಿಕ್ಸ್!",
+            "ಸೀರಿಯಸ್ ಜಾಗದಲ್ಲೂ ಒಬ್ಬರನ್ನೊಬ್ಬರು ನೋಡಿದ್ರೆ ಸಾಕು ನಗು ತಡೆಯೋಕೆ ಆಗಲ್ಲ 😂"
+          ]
+        }
+      ],
+      es: [
+        {
+          badge: "💑 EDICIÓN PAREJAS & CRUSH",
+          sprites: ["💑", "💘"],
+          sparks: ["💖", "✨"],
+          lines: [
+            "¡Química peligrosa! Uno empieza las bromas y el otro finge enojo por 10 segundos antes de reírse 😉",
+            "Pronóstico 2027: charlas hasta madrugada, miradas cómplices y cero aburrimiento 👀"
+          ]
+        },
+        {
+          badge: "🐾 DÚO ANIMAL",
+          sprites: ["🐱🐶", "🐼🦊"],
+          sparks: ["🐾", "⚡"],
+          lines: [
+            "Combinación clásica de perrito hiperactivo y gato elegante: juntos son puro caos divertido en 2027.",
+            "Dos pandas compartiendo una sola neurona: poca lógica y risas infinitas 😂"
+          ]
+        },
+        {
+          badge: "🧸 TOM Y JERRY",
+          sprites: ["🧸💥", "😜🤝"],
+          sparks: ["💫", "😂"],
+          lines: [
+            "Pelean por tonterías y a los 5 minutos hacen equipo contra todo el mundo 😂",
+            "Uno arma el lío y el otro pone cara de 'perdón 🥺'—dúo imparable en 2027."
+          ]
+        },
+        {
+          badge: "😈 VIBRA TRAVIESA",
+          sprites: ["😈😉", "🔥👀"],
+          sparks: ["🌶️", "💋"],
+          lines: [
+            "Cuando ustedes dos se ríen en secreto, todos saben que viene travesura 👀",
+            "Tiernos en público y súper atrevidos en privado: 2027 viene picante para este dúo 😉"
+          ]
+        },
+        {
+          badge: "🎬 PAREJA DE PELÍCULA",
+          sprites: ["🎬🌟", "🍿🎭"],
+          sparks: ["🏆", "🔥"],
+          lines: [
+            "Si hubiera premio al dúo más divertido de 2027, ganarían sin esfuerzo.",
+            "Les basta mirarse en un lugar serio para soltar la carcajada 😂"
+          ]
+        }
+      ]
+    };
+
     const uiText = {
       en: {
-        title: "🔮 2027 Secret Prediction",
-        sub: "Type a name for a wild show, animal, cartoon & naughty 2027 reveal!",
-        placeholder: "Type your first name...",
-        btn: "Reveal My Card ⚡",
+        title: "🔮 2027 Single & Couples Predictor",
+        sub: "Check your solo vibe or test chemistry with a partner, crush & bestie!",
+        singleTab: "🧑 Single Vibe",
+        duoTab: "💑 Couples & Partners",
+        p1: "Type your first name...",
+        p2: "Partner / Crush / Bestie name...",
+        btnSingle: "Reveal My Card ⚡",
+        btnDuo: "Check Pair Vibe 💘",
         wait: "Scanning Your Vibe...",
-        scan: "Matching show, animal & naughty angle",
-        wa: "📲 Send to Friends on WhatsApp",
+        scanSingle: "Matching show, animal & naughty angle",
+        scanDuo: "Calculating chemistry, mischief & duo vibe",
+        waSingle: "📲 Send to Friends on WhatsApp",
+        waDuo: "📲 Send to Partner / Friend on WhatsApp",
         copy: "📋 Copy Prediction Text",
-        again: "Try My Name / Spin Again ↻"
+        again: "Try Another Name / Mode ↻"
       },
       ta: {
-        title: "🔮 2027 ரகசிய கணிப்பு",
-        sub: "ஷோ, அனிமல், கார்ட்டூன் & நாட்டி 2027 கார்டுக்கு பெயரை டைப் செய்யுங்க!",
-        placeholder: "உங்கள் பெயரை டைப் செய்யவும்...",
-        btn: "என் கார்டை காட்டு ⚡",
+        title: "🔮 2027 சிங்கிள் & கப்பிள்ஸ் கணிப்பு",
+        sub: "உங்க சோலோ வைப் அல்லது பார்ட்னர் / கிரஷ் / பெஸ்டி கெமிஸ்ட்ரி பாருங்க!",
+        singleTab: "🧑 சிங்கிள் வைப்",
+        duoTab: "💑 கப்பிள்ஸ் & பார்ட்னர்ஸ்",
+        p1: "உங்கள் பெயரை டைப் செய்யவும்...",
+        p2: "பார்ட்னர் / கிரஷ் / நண்பர் பெயர்...",
+        btnSingle: "என் கார்டை காட்டு ⚡",
+        btnDuo: "ஜோடி பொருத்தம் பார் 💘",
         wait: "உங்கள் வைப் ஸ்கேன் ஆகுது...",
-        scan: "ஷோ, அனிமல் & நாட்டி மேட்ச் பார்க்கிறோம்",
-        wa: "📲 வாட்ஸ்அப்பில் நண்பர்களுக்கு அனுப்பு",
+        scanSingle: "ஷோ, அனிமல் & நாட்டி மேட்ச் பார்க்கிறோம்",
+        scanDuo: "ஜோடி கெமிஸ்ட்ரி & குறும்பு ஸ்கோர் கணக்கிடுகிறோம்",
+        waSingle: "📲 வாட்ஸ்அப்பில் நண்பர்களுக்கு அனுப்பு",
+        waDuo: "📲 பார்ட்னர் / நண்பருக்கு வாட்ஸ்அப்பில் அனுப்பு",
         copy: "📋 கருத்தை காப்பி செய்",
-        again: "என் பெயர் / வேற ஆங்கிள் பார்க்க ↻"
+        again: "வேறு பெயர் / மோடு பார்க்க ↻"
       },
       hi: {
-        title: "🔮 2027 सीक्रेट भविष्यवाणी",
-        sub: "शो, एनिमल, कार्टून और नॉटी 2027 कार्ड के लिए नाम लिखें!",
-        placeholder: "अपना नाम लिखें...",
-        btn: "मेरा कार्ड देखें ⚡",
+        title: "🔮 2027 सिंगल & कपल्स प्रेडिक्टर",
+        sub: "अपना सोलो वाइब या पार्टनर, क्रश और बेस्टी के साथ केमिस्ट्री देखें!",
+        singleTab: "🧑 सिंगल वाइब",
+        duoTab: "💑 कपल्स & पार्टनर्स",
+        p1: "अपना नाम लिखें...",
+        p2: "पार्टनर / क्रश / दोस्त का नाम...",
+        btnSingle: "मेरा कार्ड देखें ⚡",
+        btnDuo: "जोड़ी वाइब देखें 💘",
         wait: "आपका वाइब स्कैन हो रहा है...",
-        scan: "शो, एनिमल और नॉटी एंगल निकाल रहे हैं",
-        wa: "📲 WhatsApp पर दोस्तों को भेजें",
+        scanSingle: "शो, एनिमल और नॉटी एंगल निकाल रहे हैं",
+        scanDuo: "जोड़ी की केमिस्ट्री और शरारत स्कैन हो रही है",
+        waSingle: "📲 WhatsApp पर दोस्तों को भेजें",
+        waDuo: "📲 पार्टनर / दोस्त को WhatsApp पर भेजें",
         copy: "📋 भविष्यवाणी कॉपी करें",
-        again: "मेरा नाम / नया एंगल देखें ↻"
+        again: "नया नाम / मोड देखें ↻"
       },
       te: {
-        title: "🔮 2027 సీక్రెట్ ప్రిడిక్షన్",
-        sub: "షో, యానిమల్, కార్టూన్ & నాటీ 2027 కార్డ్ కోసం పేరు రాయండి!",
-        placeholder: "మీ పేరు టైప్ చేయండి...",
-        btn: "నా కార్డ్ చూపించు ⚡",
+        title: "🔮 2027 సింగిల్ & కపుల్స్ ప్రిడిక్టర్",
+        sub: "మీ సోలో వైబ్ లేదా పార్ట్‌నర్, క్రష్ & బెస్టీతో కెమిస్ట్రీ చూడండి!",
+        singleTab: "🧑 సింగిల్ వైబ్",
+        duoTab: "💑 కపుల్స్ & పార్ట్‌నర్స్",
+        p1: "మీ పేరు టైప్ చేయండి...",
+        p2: "పార్ట్‌నర్ / క్రష్ / ఫ్రెండ్ పేరు...",
+        btnSingle: "నా కార్డ్ చూపించు ⚡",
+        btnDuo: "జోడీ వైబ్ చూడు 💘",
         wait: "మీ వైబ్ స్కాన్ అవుతోంది...",
-        scan: "షో, యానిమల్ & నాటీ యాంగిల్ చూస్తున్నాం",
-        wa: "📲 WhatsApp లో ఫ్రెండ్స్‌కి పంపండి",
+        scanSingle: "షో, యానిమల్ & నాటీ యాంగిల్ చూస్తున్నాం",
+        scanDuo: "జోడీ కెమిస్ట్రీ & అల్లరి స్కోర్ లెక్కిస్తున్నాం",
+        waSingle: "📲 WhatsApp లో ఫ్రెండ్స్‌కి పంపండి",
+        waDuo: "📲 పార్ట్‌నర్ / ఫ్రెండ్‌కి WhatsApp లో పంపండి",
         copy: "📋 టెక్స్ట్ కాపీ చేయండి",
-        again: "నా పేరు / మరో యాంగిల్ చూడండి ↻"
+        again: "మరో పేరు / మోడ్ చూడండి ↻"
       },
       ml: {
-        title: "🔮 2027 സീക്രട്ട് പ്രെഡിക്ഷൻ",
-        sub: "ഷോ, അനിമൽ, കാർട്ടൂൺ & നോട്ടി 2027 കാർഡിന് പേര് ടൈപ്പ് ചെയ്യൂ!",
-        placeholder: "നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക...",
-        btn: "എന്റെ കാർഡ് കാണൂ ⚡",
+        title: "🔮 2027 സിംഗിൾ & കപ്പിൾസ് പ്രെഡിക്ടർ",
+        sub: "നിങ്ങളുടെ സോളോ വൈബ് അല്ലെങ്കിൽ പാർട്ണർ / ക്രഷ് കെമിസ്ട്രി നോക്കൂ!",
+        singleTab: "🧑 സിംഗിൾ വൈബ്",
+        duoTab: "💑 കപ്പിൾസ് & പാർട്ണേഴ്സ്",
+        p1: "നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക...",
+        p2: "പാർട്ണർ / ക്രഷ് / കൂട്ടുകാരന്റെ പേര്...",
+        btnSingle: "എന്റെ കാർഡ് കാണൂ ⚡",
+        btnDuo: "ജോഡി വൈബ് നോക്കൂ 💘",
         wait: "നിങ്ങളുടെ വൈബ് സ്കാൻ ചെയ്യുന്നു...",
-        scan: "ഷോ, അനിമൽ & നോട്ടി ആംഗിൾ നോക്കുന്നു",
-        wa: "📲 WhatsApp-ൽ കൂട്ടുകാർക്ക് അയക്കൂ",
+        scanSingle: "ഷോ, അനിമൽ & നോട്ടി ആംഗിൾ നോക്കുന്നു",
+        scanDuo: "ജോഡി കെമിസ്ട്രിയും കുറുമ്പും നോക്കുന്നു",
+        waSingle: "📲 WhatsApp-ൽ കൂട്ടുകാർക്ക് അയക്കൂ",
+        waDuo: "📲 പാർട്ണർക്ക് / കൂട്ടുകാരന് WhatsApp-ൽ അയക്കൂ",
         copy: "📋 ടെക്സ്റ്റ് കോപ്പി ചെയ്യൂ",
-        again: "എന്റെ പേര് / മറ്റൊരു ആംഗിൾ ↻"
+        again: "മറ്റൊരു പേര് / മോഡ് നോക്കൂ ↻"
       },
       kn: {
-        title: "🔮 2027 ಸೀಕ್ರೆಟ್ ಪ್ರೆಡಿಕ್ಷನ್",
-        sub: "ಶೋ, ಅನಿಮಲ್, ಕಾರ್ಟೂನ್ & ನಾಟಿ 2027 ಕಾರ್ಡ್‌ಗೆ ಹೆಸರು ಬರೆಯಿರಿ!",
-        placeholder: "ನಿಮ್ಮ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ...",
-        btn: "ನನ್ನ ಕಾರ್ಡ್ ತೋರಿಸಿ ⚡",
+        title: "🔮 2027 ಸಿಂಗಲ್ & ಕಪಲ್ಸ್ ಪ್ರೆಡಿಕ್ಟರ್",
+        sub: "ನಿಮ್ಮ ಸೋಲೋ ವೈಬ್ ಅಥವಾ ಪಾರ್ಟ್‌ನರ್, ಕ್ರಶ್ & ಬೆಸ್ಟಿ ಕೆಮಿಸ್ಟ್ರಿ ನೋಡಿ!",
+        singleTab: "🧑 ಸಿಂಗಲ್ ವೈಬ್",
+        duoTab: "💑 ಕಪಲ್ಸ್ & ಪಾರ್ಟ್‌ನರ್ಸ್",
+        p1: "ನಿಮ್ಮ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ...",
+        p2: "ಪಾರ್ಟ್‌ನರ್ / ಕ್ರಶ್ / ಫ್ರೆಂಡ್ ಹೆಸರು...",
+        btnSingle: "ನನ್ನ ಕಾರ್ಡ್ ತೋರಿಸಿ ⚡",
+        btnDuo: "ಜೋಡಿ ವೈಬ್ ನೋಡಿ 💘",
         wait: "ನಿಮ್ಮ ವೈಬ್ ಸ್ಕ್ಯಾನ್ ಆಗ್ತಿದೆ...",
-        scan: "ಶೋ, ಅನಿಮಲ್ & ನಾಟಿ ಆಂಗಲ್ ನೋಡ್ತಿದ್ದೇವೆ",
-        wa: "📲 WhatsApp ನಲ್ಲಿ ಫ್ರೆಂಡ್ಸ್‌ಗೆ ಕಳುಹಿಸಿ",
+        scanSingle: "ಶೋ, ಅನಿಮಲ್ & ನಾಟಿ ಆಂಗಲ್ ನೋಡ್ತಿದ್ದೇವೆ",
+        scanDuo: "ಜೋಡಿ ಕೆಮಿಸ್ಟ್ರಿ ಮತ್ತು ತುಂಟಾಟ ನೋಡ್ತಿದ್ದೇವೆ",
+        waSingle: "📲 WhatsApp ನಲ್ಲಿ ಫ್ರೆಂಡ್ಸ್‌ಗೆ ಕಳುಹಿಸಿ",
+        waDuo: "📲 ಪಾರ್ಟ್‌ನರ್ / ಫ್ರೆಂಡ್‌ಗೆ WhatsApp ಕಳುಹಿಸಿ",
         copy: "📋 ಟೆಕ್ಸ್ಟ್ ಕಾಪಿ ಮಾಡಿ",
-        again: "ನನ್ನ ಹೆಸರು / ಬೇರೆ ಆಂಗಲ್ ↻"
+        again: "ಬೇರೆ ಹೆಸರು / ಮೋಡ್ ನೋಡಿ ↻"
       },
       es: {
-        title: "🔮 Predicción Secreta 2027",
-        sub: "¡Escribe un nombre y mira tu lado show, animal, caricatura y travieso 2027!",
-        placeholder: "Escribe tu nombre...",
-        btn: "Revelar Mi Carta ⚡",
+        title: "🔮 Predictor 2027 Solteros y Parejas",
+        sub: "¡Mira tu vibra solo o prueba tu química con pareja, crush o bestie!",
+        singleTab: "🧑 Modo Individual",
+        duoTab: "💑 Parejas y Socios",
+        p1: "Escribe tu nombre...",
+        p2: "Nombre de pareja / crush / bestie...",
+        btnSingle: "Revelar Mi Carta ⚡",
+        btnDuo: "Ver Química 💘",
         wait: "Escaneando tu vibra...",
-        scan: "Buscando ángulo de show, animal y travieso",
-        wa: "📲 Enviar por WhatsApp",
+        scanSingle: "Buscando ángulo de show, animal y travieso",
+        scanDuo: "Calculando química y travesuras del dúo",
+        waSingle: "📲 Enviar por WhatsApp",
+        waDuo: "📲 Enviar a tu pareja / amigo",
         copy: "📋 Copiar texto",
-        again: "Mi nombre / otro ángulo ↻"
+        again: "Probar otro nombre / modo ↻"
       }
     };
 
-    function buildSharedUrl(lang, name, angleIdx, lineIdx, luck, mischief) {
-      const params = new URLSearchParams({
-        n: name,
-        lang: lang,
-        a: String(angleIdx),
-        l: String(lineIdx),
-        lk: String(luck),
-        ms: String(mischief)
-      });
-      return `${BASE_URL}?${params.toString()}`;
+    function setMode(mode) {
+      currentMode = mode === 'duo' ? 'duo' : 'single';
+      document.getElementById('singleModeBtn').classList.toggle('active', currentMode === 'single');
+      document.getElementById('duoModeBtn').classList.toggle('active', currentMode === 'duo');
+      document.getElementById('nameInput2').classList.toggle('hidden', currentMode === 'single');
+      refreshUIText();
     }
 
-    function buildShareMessage(lang, name, badge, quote, stats, shareUrl) {
-      const upperName = name.toUpperCase();
-      if (lang === 'ta') {
-        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 உங்க பெயர் போட்டா என்ன வரும்னு பாருங்க 👇\n${shareUrl}`;
-      }
-      if (lang === 'hi') {
-        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 आपका नाम डालने पर क्या आएगा? अभी देखें 👇\n${shareUrl}`;
-      }
-      if (lang === 'te') {
-        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 మీ పేరు పెడితే ఏమొస్తుందో చూడండి 👇\n${shareUrl}`;
-      }
-      if (lang === 'ml') {
-        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 നിങ്ങളുടെ പേര് ഇട്ടാൽ എന്താ വരുന്നതെന്ന് നോക്കൂ 👇\n${shareUrl}`;
-      }
-      if (lang === 'kn') {
-        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿದ್ರೆ ಏನು ಬರುತ್ತೆ ನೋಡಿ 👇\n${shareUrl}`;
-      }
-      if (lang === 'es') {
-        return `👀 *${upperName}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 ¿Qué dirá con tu nombre para 2027? Pruébalo 👇\n${shareUrl}`;
-      }
-      return `👀 *${upperName}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Wait… what does yours say for 2027? Check yours 👇\n${shareUrl}`;
+    function refreshUIText() {
+      const u = uiText[currentLang] || uiText.en;
+      document.getElementById('titleTxt').innerText = u.title;
+      document.getElementById('subTxt').innerText = u.sub;
+      document.getElementById('singleModeBtn').innerText = u.singleTab;
+      document.getElementById('duoModeBtn').innerText = u.duoTab;
+      document.getElementById('nameInput').placeholder = u.p1;
+      document.getElementById('nameInput2').placeholder = u.p2;
+      document.getElementById('genBtn').innerText = currentMode === 'duo' ? u.btnDuo : u.btnSingle;
+      document.getElementById('waitTitle').innerText = u.wait;
+      document.getElementById('scanLine').innerText = currentMode === 'duo' ? u.scanDuo : u.scanSingle;
+      document.getElementById('waShareBtn').innerText = currentMode === 'duo' ? u.waDuo : u.waSingle;
+      document.getElementById('copyBtn').innerText = u.copy;
+      document.getElementById('againBtn').innerText = u.again;
     }
 
     function applyLangUI(lang, activeBtn) {
@@ -710,42 +1103,92 @@
         const btns = document.querySelectorAll('.lang-btn');
         if (idx >= 0 && btns[idx]) btns[idx].classList.add('active');
       }
-      const u = uiText[lang] || uiText.en;
-      document.getElementById('titleTxt').innerText = u.title;
-      document.getElementById('subTxt').innerText = u.sub;
-      document.getElementById('nameInput').placeholder = u.placeholder;
-      document.getElementById('genBtn').innerText = u.btn;
-      document.getElementById('waitTitle').innerText = u.wait;
-      document.getElementById('scanLine').innerText = u.scan;
-      document.getElementById('waShareBtn').innerText = u.wa;
-      document.getElementById('copyBtn').innerText = u.copy;
-      document.getElementById('againBtn').innerText = u.again;
+      refreshUIText();
     }
 
     function setLang(lang, el) {
       applyLangUI(lang, el);
     }
 
-    function hashName(str) {
+    function buildSharedUrl(mode, lang, name1, name2, angleIdx, lineIdx, stat1, stat2) {
+      const params = new URLSearchParams({
+        m: mode,
+        n: name1,
+        lang: lang,
+        a: String(angleIdx),
+        l: String(lineIdx),
+        s1: String(stat1),
+        s2: String(stat2)
+      });
+      if (mode === 'duo' && name2) {
+        params.set('n2', name2);
+      }
+      return `${BASE_URL}?${params.toString()}`;
+    }
+
+    function buildShareMessage(mode, lang, displayTitle, badge, quote, stats, shareUrl) {
+      const upperTitle = displayTitle.toUpperCase();
+      if (lang === 'ta') {
+        return mode === 'duo'
+          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 உங்க ஜோடி / நண்பர் பெயர் போட்டு பாருங்க 👇\n${shareUrl}`
+          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 உங்க பெயர் போட்டா என்ன வரும்னு பாருங்க 👇\n${shareUrl}`;
+      }
+      if (lang === 'hi') {
+        return mode === 'duo'
+          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 अपनी जोड़ी या दोस्त का नाम डालकर देखें 👇\n${shareUrl}`
+          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 आपका नाम डालने पर क्या आएगा? अभी देखें 👇\n${shareUrl}`;
+      }
+      if (lang === 'te') {
+        return mode === 'duo'
+          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 మీ జోడీ / ఫ్రెండ్ పేరు పెట్టి చూడండి 👇\n${shareUrl}`
+          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 మీ పేరు పెడితే ఏమొస్తుందో చూడండి 👇\n${shareUrl}`;
+      }
+      if (lang === 'ml') {
+        return mode === 'duo'
+          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 നിങ്ങളുടെ ജോഡി / കൂട്ടുകാരന്റെ പേര് ഇട്ടു നോക്കൂ 👇\n${shareUrl}`
+          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 നിങ്ങളുടെ പേര് ഇട്ടാൽ എന്താ വരുന്നതെന്ന് നോക്കൂ 👇\n${shareUrl}`;
+      }
+      if (lang === 'kn') {
+        return mode === 'duo'
+          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 ನಿಮ್ಮ ಜೋಡಿ / ಫ್ರೆಂಡ್ ಹೆಸರು ಹಾಕಿ ನೋಡಿ 👇\n${shareUrl}`
+          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿದ್ರೆ ಏನು ಬರುತ್ತೆ ನೋಡಿ 👇\n${shareUrl}`;
+      }
+      if (lang === 'es') {
+        return mode === 'duo'
+          ? `💘 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Prueba tu pareja o bestie para 2027 👇\n${shareUrl}`
+          : `👀 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 ¿Qué dirá con tu nombre para 2027? Pruébalo 👇\n${shareUrl}`;
+      }
+      return mode === 'duo'
+        ? `💘 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Test your partner, crush or bestie for 2027 👇\n${shareUrl}`
+        : `👀 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Wait… what does yours say for 2027? Check yours 👇\n${shareUrl}`;
+    }
+
+    function hashStr(str) {
       let h = 0;
       for (let i = 0; i < str.length; i++) h = (h << 5) - h + str.charCodeAt(i);
       return Math.abs(h);
     }
 
-    function renderCardState(name, lang, angleIdx, lineIdx, luck, mischief) {
-      const safeLang = angles[lang] ? lang : 'en';
+    function renderCardState(mode, name1, name2, lang, angleIdx, lineIdx, stat1, stat2) {
+      const safeMode = mode === 'duo' && name2 ? 'duo' : 'single';
+      const safeLang = singleAngles[lang] ? lang : 'en';
+      setMode(safeMode);
       applyLangUI(safeLang, null);
 
-      const langAngles = angles[safeLang];
-      const aIdx = Math.abs(Number(angleIdx) || 0) % langAngles.length;
-      const angleObj = langAngles[aIdx];
+      const bank = safeMode === 'duo' ? duoAngles[safeLang] : singleAngles[safeLang];
+      const aIdx = Math.abs(Number(angleIdx) || 0) % bank.length;
+      const angleObj = bank[aIdx];
       const lIdx = Math.abs(Number(lineIdx) || 0) % angleObj.lines.length;
       const quote = angleObj.lines[lIdx];
 
-      const safeLuck = Math.min(99, Math.max(50, Number(luck) || 82));
-      const safeMischief = Math.min(99, Math.max(50, Number(mischief) || 76));
-      const statsText = `Luck: ${safeLuck}%  |  Mischief: ${safeMischief}%  |  Drama: 99%`;
-      const shareUrl = buildSharedUrl(safeLang, name, aIdx, lIdx, safeLuck, safeMischief);
+      const s1 = Math.min(99, Math.max(50, Number(stat1) || 85));
+      const s2 = Math.min(99, Math.max(50, Number(stat2) || 78));
+      const statsText = safeMode === 'duo'
+        ? `Chemistry: ${s1}%  |  Mischief: ${s2}%  |  Fun: 99%`
+        : `Luck: ${s1}%  |  Mischief: ${s2}%  |  Drama: 99%`;
+
+      const displayTitle = safeMode === 'duo' ? `${name1} ❤️ ${name2}` : name1;
+      const shareUrl = buildSharedUrl(safeMode, safeLang, name1, name2, aIdx, lIdx, s1, s2);
 
       const sprite = angleObj.sprites[lIdx % angleObj.sprites.length] || "✨";
       const sparkL = angleObj.sparks[0] || "✨";
@@ -757,6 +1200,7 @@
       document.getElementById('shareStatus').innerText = '';
 
       const cardEl = document.getElementById('resultCard');
+      cardEl.classList.toggle('duo-theme', safeMode === 'duo');
       cardEl.classList.remove('hidden');
       cardEl.style.animation = 'none';
       void cardEl.offsetWidth;
@@ -766,20 +1210,26 @@
       document.getElementById('actorSprite').innerText = sprite;
       document.getElementById('sparkLeft').innerText = sparkL;
       document.getElementById('sparkRight').innerText = sparkR;
-      document.getElementById('outName').innerText = name;
+      document.getElementById('outName').innerText = displayTitle;
       document.getElementById('outQuote').innerText = `"${quote}"`;
       document.getElementById('outStats').innerText = statsText;
-      lastGeneratedText = buildShareMessage(safeLang, name, angleObj.badge, quote, statsText, shareUrl);
+      lastGeneratedText = buildShareMessage(safeMode, safeLang, displayTitle, angleObj.badge, quote, statsText, shareUrl);
     }
 
     function startReveal() {
-      const raw = document.getElementById('nameInput').value.trim();
-      if (!raw) {
+      const n1 = document.getElementById('nameInput').value.trim();
+      const n2 = document.getElementById('nameInput2').value.trim();
+      if (!n1) {
         document.getElementById('nameInput').focus();
+        return;
+      }
+      if (currentMode === 'duo' && !n2) {
+        document.getElementById('nameInput2').focus();
         return;
       }
       if (revealTimer) clearInterval(revealTimer);
 
+      refreshUIText();
       document.getElementById('inputSection').classList.add('hidden');
       document.getElementById('resultSection').classList.add('hidden');
       document.getElementById('gateBox').classList.remove('hidden');
@@ -792,24 +1242,27 @@
         if (count <= 0) {
           clearInterval(revealTimer);
           revealTimer = null;
-          showResult(raw);
+          showResult(n1, n2);
         }
       }, 1000);
     }
 
-    function showResult(name) {
-      const key = `${currentLang}:${name.toLowerCase()}`;
-      const attempt = nameSpinCount[key] || 0;
-      nameSpinCount[key] = attempt + 1;
+    function showResult(n1, n2) {
+      const pairKey = currentMode === 'duo'
+        ? [n1.toLowerCase(), n2.toLowerCase()].sort().join('+')
+        : n1.toLowerCase();
+      const spinKey = `${currentMode}:${currentLang}:${pairKey}`;
+      const attempt = spinCounts[spinKey] || 0;
+      spinCounts[spinKey] = attempt + 1;
 
-      const langAngles = angles[currentLang];
-      const baseHash = hashName(name.toLowerCase());
-      const angleIdx = (baseHash + attempt) % langAngles.length;
-      const lineIdx = (baseHash + Math.floor(attempt / langAngles.length)) % langAngles[angleIdx].lines.length;
-      const luck = 72 + ((baseHash + attempt * 7) % 27);
-      const mischief = 65 + ((baseHash + attempt * 13) % 34);
+      const bank = currentMode === 'duo' ? duoAngles[currentLang] : singleAngles[currentLang];
+      const baseHash = hashStr(pairKey);
+      const angleIdx = (baseHash + attempt) % bank.length;
+      const lineIdx = (baseHash + Math.floor(attempt / bank.length)) % bank[angleIdx].lines.length;
+      const stat1 = 74 + ((baseHash + attempt * 7) % 25);
+      const stat2 = 66 + ((baseHash + attempt * 13) % 33);
 
-      renderCardState(name, currentLang, angleIdx, lineIdx, luck, mischief);
+      renderCardState(currentMode, n1, n2, currentLang, angleIdx, lineIdx, stat1, stat2);
     }
 
     async function shareCard() {
@@ -819,7 +1272,7 @@
       if (navigator.share) {
         try {
           await navigator.share({
-            title: '2027 Secret Prediction',
+            title: '2027 Single & Couples Predictor',
             text: lastGeneratedText
           });
           statusEl.innerText = 'Shared!';
@@ -862,27 +1315,43 @@
       document.getElementById('gateBox').classList.add('hidden');
       document.getElementById('inputSection').classList.remove('hidden');
       document.getElementById('nameInput').value = '';
+      document.getElementById('nameInput2').value = '';
     }
 
     document.getElementById('nameInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (currentMode === 'duo' && !document.getElementById('nameInput2').value.trim()) {
+          document.getElementById('nameInput2').focus();
+        } else {
+          startReveal();
+        }
+      }
+    });
+
+    document.getElementById('nameInput2').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
         e.preventDefault();
         startReveal();
       }
     });
 
-    // If opened from a shared link with query params, show that exact card right away
+    // Load shared Single or Couples card directly from URL query parameters
     (function loadSharedFromUrl() {
       const params = new URLSearchParams(window.location.search);
-      const sharedName = (params.get('n') || '').trim();
-      if (sharedName) {
+      const sharedName1 = (params.get('n') || '').trim();
+      if (sharedName1) {
+        const sharedMode = params.get('m') || 'single';
+        const sharedName2 = (params.get('n2') || '').trim();
         renderCardState(
-          sharedName.slice(0, 24),
+          sharedMode,
+          sharedName1.slice(0, 24),
+          sharedName2.slice(0, 24),
           params.get('lang') || 'en',
           params.get('a') || '0',
           params.get('l') || '0',
-          params.get('lk') || '82',
-          params.get('ms') || '76'
+          params.get('s1') || params.get('lk') || '85',
+          params.get('s2') || params.get('ms') || '78'
         );
       }
     })();
