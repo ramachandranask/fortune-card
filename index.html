@@ -35,10 +35,12 @@
     }
     h1 { font-size: 22px; margin: 0 0 8px; color: #fde047; }
     p.sub { font-size: 14px; color: #cbd5e1; margin: 0 0 16px; }
-    .lang-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+    .lang-grid {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px;
+    }
     .lang-btn {
-      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #475569;
-      background: #1e293b; color: #fff; font-weight: 600; cursor: pointer;
+      flex: 1 0 28%; padding: 8px 6px; border-radius: 10px; border: 1px solid #475569;
+      background: #1e293b; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease;
     }
     .lang-btn:active { transform: scale(0.96); }
@@ -134,10 +136,14 @@
         <h1 id="titleTxt">🔮 2027 Secret Prediction</h1>
         <p class="sub" id="subTxt">Type a name for a wild show, animal, cartoon & naughty 2027 reveal!</p>
 
-        <div class="lang-row">
+        <div class="lang-grid">
           <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
           <button type="button" class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
           <button type="button" class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
+          <button type="button" class="lang-btn" onclick="setLang('te', this)">తెలుగు</button>
+          <button type="button" class="lang-btn" onclick="setLang('ml', this)">മലയാളം</button>
+          <button type="button" class="lang-btn" onclick="setLang('kn', this)">ಕನ್ನಡ</button>
+          <button type="button" class="lang-btn" onclick="setLang('es', this)">Español</button>
         </div>
 
         <input type="text" id="nameInput" placeholder="Type your first name..." maxlength="24" autocomplete="off" />
@@ -158,7 +164,7 @@
       <!-- RESULT SECTION -->
       <div id="resultSection" class="hidden">
         <div id="resultCard">
-          <div class="badge" id="cardBadge">🎬 SHOW & VIBE EDITION</div>
+          <div class="badge" id="cardBadge">🎬 REALITY SHOW EDITION</div>
           <div class="res-name" id="outName">ALEX</div>
           <div class="res-text" id="outQuote"></div>
           <div class="res-stats" id="outStats"></div>
@@ -179,8 +185,6 @@
     let revealTimer = null;
     const nameSpinCount = {};
 
-    // 5 distinct angles per language, each with 2 variations so the same name
-    // keeps its consistent core character while changing formats and jokes.
     const angles = {
       en: [
         {
@@ -292,6 +296,154 @@
             "मीठी बातें और हल्की-सी नॉटी छेड़खानी—2027 में आपके चर्चे खूब होने वाले हैं 😉"
           ]
         }
+      ],
+      te: [
+        {
+          badge: "🎬 షో & డ్రామా ఎడిషన్",
+          lines: [
+            "2027 ఒక రియాలిటీ షో అయితే, 'నేను ఊరికే చూస్తున్నా' అంటూ మొత్తం సీన్ మార్చేసే ప్లేయర్ మీరే!",
+            "మీ ఎక్స్‌ప్రెషన్స్ చూసి సీరియస్ మూడ్‌లో ఉన్నవాళ్లు కూడా నవ్వి నవ్వి పడిపోతారు!"
+          ]
+        },
+        {
+          badge: "🐾 యానిమల్ కంపారిజన్",
+          lines: [
+            "మీ యానిమల్ వైబ్: పగలు నిద్రపోయే పిల్లిలా ఉండి, రాత్రి 12 తర్వాత ఫుల్ జోష్‌లో ఉండే రకం!",
+            "బయటికి అమాయక పప్పీలా కనిపిస్తారు, కానీ సరదా వస్తే ఫుల్ అల్లరి—2027లో మీ స్టైలే వేరు!"
+          ]
+        },
+        {
+          badge: "🧸 కార్టూన్ & సారీ ఎడిషన్",
+          lines: [
+            "టామ్ & జెర్రీలా అల్లరి చేసి, చివర్లో ఒక క్యూట్ 'సారీ రా 🥺' చెబితే అందరూ కరిగిపోతారు!",
+            "2027లో మీ సారీ: 'తెలియకుండా అయిపోయింది… సరే కొంచెం తెలిసేలే, ఇప్పుడు నవ్వు 😂'!"
+          ]
+        },
+        {
+          badge: "😂 జోక్ & ఫన్ ఎడిషన్",
+          lines: [
+            "2027 రిపోర్ట్: ఫ్రిజ్ తీసి ఎందుకు వచ్చామో మర్చిపోయే స్టైల్ మీకే సొంతం!",
+            "2027లో మీరు వేసే జోక్‌కి జనాలు 5 సెకన్లు ఆగి 'అరే ఏమంటున్నావు?' అని ఆలోచిస్తారు!"
+          ]
+        },
+        {
+          badge: "😈 నాటీ & టీజింగ్ ఎడిషన్",
+          lines: [
+            "అమాయకమైన ముఖం, లోపల ఫుల్ నాటీ ప్లాన్—2027లో 'ఇలా నవ్వుతూ ఏడిపిస్తావేంటి?' అంటారు 👀",
+            "తీపి మాటలు, చిలిపి టీజింగ్—2027లో మీ గురించి చాలా కబుర్లు వినిపిస్తాయి 😉"
+          ]
+        }
+      ],
+      ml: [
+        {
+          badge: "🎬 ഷോ & സീൻ എഡിഷൻ",
+          lines: [
+            "2027 ഒരു റിയാലിറ്റി ഷോ ആണെങ്കിൽ, 'ഞാൻ വെറുതെ കണ്ടോണ്ടിരുന്നതാ' എന്ന് പറഞ്ഞ് കളി മാറ്റുന്ന ആൾ നിങ്ങളാണ്!",
+            "നിങ്ങളുടെ എക്സ്പ്രഷൻ കണ്ടാൽ സീരിയസ് ആയിരിക്കുന്നവരും ചിരിച്ച് മറിയും!"
+          ]
+        },
+        {
+          badge: "🐾 അനിമൽ കമ്പാരിസൺ",
+          lines: [
+            "നിങ്ങളുടെ അനിമൽ വൈബ്: പകൽ ഉറങ്ങുന്ന പൂച്ചയെപ്പോലെ ശാന്തമായിട്ട് രാത്രി 12-ന് ഫുൾ ആക്ടീവ് ആകുന്ന ടൈപ്പ്!",
+            "കാണാൻ പാവം പപ്പി പോലെ തോന്നും, പക്ഷേ തമാശയ്ക്ക് ഇറങ്ങിയാൽ ഫുൾ കലപില!"
+          ]
+        },
+        {
+          badge: "🧸 കാർട്ടൂൺ & സോറി എഡിഷൻ",
+          lines: [
+            "ടോം & ജെറി പോലെ കുറുമ്പ് കാണിച്ച് അവസാനം ഒരു ക്യൂട്ട് 'സോറി ചേട്ടാ/അളിയാ 🥺' പറഞ്ഞാൽ എല്ലാവരും വീഴും!",
+            "2027-ലെ നിങ്ങളുടെ സോറി: 'അറിയാതെ പറ്റിയതാ… ശരി കുറച്ച് അറിഞ്ഞിട്ട് തന്നെയാ, ഇനി ചിരിക്ക് 😂'!"
+          ]
+        },
+        {
+          badge: "😂 ജോക്ക് & ഫൺ എഡിഷൻ",
+          lines: [
+            "2027 റിപ്പോർട്ട്: ഫ്രിഡ്ജ് തുറന്നിട്ട് എന്തിനാ വന്നതെന്ന് മറക്കുന്ന സ്കിൽ നിങ്ങൾക്ക് തന്നെയാണ്!",
+            "2027-ൽ നിങ്ങൾ പറയുന്ന ജോക്ക് കേട്ട് ആളുകൾ 'ഇതെന്ത് തമാശ?' എന്ന് നോക്കി നിൽക്കും!"
+          ]
+        },
+        {
+          badge: "😈 നോട്ടി & ടീസേഴ്സ് എഡിഷൻ",
+          lines: [
+            "നിഷ്കളങ്കമായ മുഖവും ഉള്ളിൽ ഫുൾ നോട്ടി പ്ലാനും—2027-ൽ 'ഇങ്ങനെ ചിരിച്ച് കളിപ്പിക്കല്ലേ' എന്ന് പറയും 👀",
+            "മധുരമുള്ള വാക്കും കുറുമ്പ് കളിയാക്കലും—2027-ൽ നിങ്ങൾ തന്നെയാണ് താരം 😉"
+          ]
+        }
+      ],
+      kn: [
+        {
+          badge: "🎬 ಶೋ & ಡ್ರಾಮಾ ಎಡಿಷನ್",
+          lines: [
+            "2027 ಒಂದು ರಿಯಾಲಿಟಿ ಶೋ ಆದ್ರೆ, 'ನಾನು ಸುಮ್ನೆ ನೋಡ್ತಾ ಇದ್ದೆ' ಅಂತಾನೇ ಕಥೆ ಬದಲಾಯಿಸೋ ಪ್ಲೇಯರ್ ನೀವೇ!",
+            "ನಿಮ್ಮ ಎಕ್ಸ್‌ಪ್ರೆಷನ್ ನೋಡಿ ಸೀರಿಯಸ್ ಆಗಿರೋರೂ ನಕ್ಕು ನಕ್ಕು ಸುಸ್ತಾಗ್ತಾರೆ!"
+          ]
+        },
+        {
+          badge: "🐾 ಅನಿಮಲ್ ಕಂಪ್ಯಾರಿಸನ್",
+          lines: [
+            "ನಿಮ್ಮ ಅನಿಮಲ್ ವೈಬ್: ಹಗಲು ನಿದ್ದೆ ಮಾಡೋ ಬೆಕ್ಕಿನ ತರ ಇದ್ದು, ರಾತ್ರಿ 12ಕ್ಕೆ ಫುಲ್ ಆಕ್ಟಿವ್ ಆಗೋ ಟೈಪ್!",
+            "ಹೊರಗೆ ಮುಗ್ಧ ಪಪ್ಪಿ ತರ ಕಾಣ್ತೀರಾ, ಆದ್ರೆ ತಮಾಷೆ ಶುರು ಮಾಡಿದ್ರೆ ಸಖತ್ ಮಜಾ!"
+          ]
+        },
+        {
+          badge: "🧸 ಕಾರ್ಟೂನ್ & ಸಾರಿ ಎಡಿಷನ್",
+          lines: [
+            "ಟಾಮ್ & ಜೆರ್ರಿ ತರ ತುಂಟಾಟ ಮಾಡಿ, ಕೊನೆಯಲ್ಲಿ ಒಂದು ಕ್ಯೂಟ್ 'ಸಾರಿ ಕಣೋ 🥺' ಹಾಕಿದ್ರೆ ಎಲ್ಲರೂ ಕರಗ್ತಾರೆ!",
+            "2027ರಲ್ಲಿ ನಿಮ್ಮ ಸಾರಿ: 'ಗೊತ್ತಿಲ್ಲದೆ ಆಗೋಯ್ತು… ಸರಿ ಸ್ವಲ್ಪ ಗೊತ್ತಿದ್ದೇ, ಈಗ ನಗು 😂'!"
+          ]
+        },
+        {
+          badge: "😂 ಜೋಕ್ & ಫನ್ ಎಡಿಷನ್",
+          lines: [
+            "2027 ರಿಪೋರ್ಟ್: ಫ್ರಿಡ್ಜ್ ಓಪನ್ ಮಾಡಿ ಯಾಕೆ ಬಂದ್ವಿ ಅಂತ ಮರೆಯೋ ಟ್ಯಾಲೆಂಟ್ ನಿಮ್ಮಲ್ಲೇ ಇದೆ!",
+            "2027ರಲ್ಲಿ ನೀವು ಹೇಳೋ ಜೋಕ್‌ಗೆ ಜನ 5 ಸೆಕೆಂಡ್ 'ಏನು ಹೇಳ್ತಾ ಇದ್ದಾರೆ?' ಅಂತ ಯೋಚಿಸ್ತಾರೆ!"
+          ]
+        },
+        {
+          badge: "😈 ನಾಟಿ & ಟೀಸಿಂಗ್ ಎಡಿಷನ್",
+          lines: [
+            "ಮುಗ್ಧ ಮುಖ, ಒಳಗೆ ಫುಲ್ ನಾಟಿ ಪ್ಲಾನ್—2027ರಲ್ಲಿ 'ಹೀಗೆ ನಗ್ತಾ ಯಾಕೆ ರೇಗಿಸ್ತೀಯ?' ಅಂತಾರೆ 👀",
+            "ಸಿಹಿ ಮಾತು ಮತ್ತು ತುಂಟಾಟದ ಕಾಲೆಳೆಯೋದು—2027ರಲ್ಲಿ ನಿಮ್ಮದೇ ಹವಾ 😉"
+          ]
+        }
+      ],
+      es: [
+        {
+          badge: "🎬 EDICIÓN REALITY SHOW",
+          lines: [
+            "Si 2027 fuera un reality show, serías el que dice 'yo solo estaba mirando' mientras arma todo el drama.",
+            "Con tus reacciones en 2027, hasta las reuniones serias se vuelven pura comedia."
+          ]
+        },
+        {
+          badge: "🐾 COMPARACIÓN ANIMAL",
+          lines: [
+            "Tu espíritu animal: un gato dramático que tira cosas para ver quién reacciona y luego se hace el inocente.",
+            "Modo panda dormilón de día y modo energía máxima a las 2 de la madrugada."
+          ]
+        },
+        {
+          badge: "🧸 CARICATURA & PERDÓN",
+          lines: [
+            "Travesuras nivel Tom y Jerry seguidas de un 'perdón 🥺' que derrite a cualquiera en segundos.",
+            "Tu estilo de disculpa en 2027: 'no fue así… bueno, un poquito sí, ven acá 😂'."
+          ]
+        },
+        {
+          badge: "😂 CHISTE & DIVERSIÓN",
+          lines: [
+            "Pronóstico 2027: 80% grandes planes, 15% olvidar a qué entraste a la cocina y 5% genialidad pura.",
+            "En 2027 podrías reírte de un chiste que nadie contó y culpar al Wi-Fi."
+          ]
+        },
+        {
+          badge: "😈 EDICIÓN TRAVIESA",
+          lines: [
+            "Cara de ángel y mente traviesa—en 2027 te preguntarán cómo te ves tan dulce planeando líos 👀",
+            "Sonrisa dulce y bromas atrevidas: 2027 viene cargado de momentos para sonrojarse 😉"
+          ]
+        }
       ]
     };
 
@@ -328,6 +480,50 @@
         wa: "📲 WhatsApp पर दोस्तों को भेजें",
         copy: "📋 भविष्यवाणी कॉपी करें",
         again: "नया एंगल / नाम देखें ↻"
+      },
+      te: {
+        title: "🔮 2027 సీక్రెట్ ప్రిడిక్షన్",
+        sub: "షో, యానిమల్, కార్టూన్ & నాటీ 2027 కార్డ్ కోసం పేరు రాయండి!",
+        placeholder: "మీ పేరు టైప్ చేయండి...",
+        btn: "నా కార్డ్ చూపించు ⚡",
+        wait: "మీ వైబ్ స్కాన్ అవుతోంది...",
+        scan: "షో, యానిమల్ & నాటీ యాంగిల్ చూస్తున్నాం",
+        wa: "📲 WhatsApp లో ఫ్రెండ్స్‌కి పంపండి",
+        copy: "📋 టెక్స్ట్ కాపీ చేయండి",
+        again: "మరో యాంగిల్ / పేరు చూడండి ↻"
+      },
+      ml: {
+        title: "🔮 2027 സീക്രട്ട് പ്രെഡിക്ഷൻ",
+        sub: "ഷോ, അനിമൽ, കാർട്ടൂൺ & നോട്ടി 2027 കാർഡിന് പേര് ടൈപ്പ് ചെയ്യൂ!",
+        placeholder: "നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക...",
+        btn: "എന്റെ കാർഡ് കാണൂ ⚡",
+        wait: "നിങ്ങളുടെ വൈബ് സ്കാൻ ചെയ്യുന്നു...",
+        scan: "ഷോ, അനിമൽ & നോട്ടി ആംഗിൾ നോക്കുന്നു",
+        wa: "📲 WhatsApp-ൽ കൂട്ടുകാർക്ക് അയക്കൂ",
+        copy: "📋 ടെക്സ്റ്റ് കോപ്പി ചെയ്യൂ",
+        again: "മറ്റൊരു ആംഗിൾ / പേര് നോക്കൂ ↻"
+      },
+      kn: {
+        title: "🔮 2027 ಸೀಕ್ರೆಟ್ ಪ್ರೆಡಿಕ್ಷನ್",
+        sub: "ಶೋ, ಅನಿಮಲ್, ಕಾರ್ಟೂನ್ & ನಾಟಿ 2027 ಕಾರ್ಡ್‌ಗೆ ಹೆಸರು ಬರೆಯಿರಿ!",
+        placeholder: "ನಿಮ್ಮ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ...",
+        btn: "ನನ್ನ ಕಾರ್ಡ್ ತೋರಿಸಿ ⚡",
+        wait: "ನಿಮ್ಮ ವೈಬ್ ಸ್ಕ್ಯಾನ್ ಆಗ್ತಿದೆ...",
+        scan: "ಶೋ, ಅನಿಮಲ್ & ನಾಟಿ ಆಂಗಲ್ ನೋಡ್ತಿದ್ದೇವೆ",
+        wa: "📲 WhatsApp ನಲ್ಲಿ ಫ್ರೆಂಡ್ಸ್‌ಗೆ ಕಳುಹಿಸಿ",
+        copy: "📋 ಟೆಕ್ಸ್ಟ್ ಕಾಪಿ ಮಾಡಿ",
+        again: "ಬೇರೆ ಆಂಗಲ್ / ಹೆಸರು ನೋಡಿ ↻"
+      },
+      es: {
+        title: "🔮 Predicción Secreta 2027",
+        sub: "¡Escribe un nombre y mira tu lado show, animal, caricatura y travieso 2027!",
+        placeholder: "Escribe tu nombre...",
+        btn: "Revelar Mi Carta ⚡",
+        wait: "Escaneando tu vibra...",
+        scan: "Buscando ángulo de show, animal y travieso",
+        wa: "📲 Enviar por WhatsApp",
+        copy: "📋 Copiar texto",
+        again: "Probar otro ángulo / nombre ↻"
       }
     };
 
@@ -338,6 +534,18 @@
       }
       if (lang === 'hi') {
         return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 आपका नाम डालने पर क्या आएगा? अभी देखें 👇\n${shareUrl}`;
+      }
+      if (lang === 'te') {
+        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 మీ పేరు పెడితే ఏమొస్తుందో చూడండి 👇\n${shareUrl}`;
+      }
+      if (lang === 'ml') {
+        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 നിങ്ങളുടെ പേര് ഇട്ടാൽ എന്താ വരുന്നതെന്ന് നോക്കൂ 👇\n${shareUrl}`;
+      }
+      if (lang === 'kn') {
+        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿದ್ರೆ ಏನು ಬರುತ್ತೆ ನೋಡಿ 👇\n${shareUrl}`;
+      }
+      if (lang === 'es') {
+        return `👀 *${upperName}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 ¿Qué dirá con tu nombre para 2027? Pruébalo 👇\n${shareUrl}`;
       }
       return `👀 *${upperName}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Wait… what does yours say for 2027? Check yours 👇\n${shareUrl}`;
     }
@@ -402,7 +610,6 @@
       const langAngles = angles[currentLang];
       const baseHash = hashName(name.toLowerCase());
 
-      // Keep the name's core anchor consistent while stepping through angles on repeats
       const angleObj = langAngles[(baseHash + attempt) % langAngles.length];
       const lineIdx = (baseHash + Math.floor(attempt / langAngles.length)) % angleObj.lines.length;
       const quote = angleObj.lines[lineIdx];
@@ -412,7 +619,6 @@
       const statsText = `Luck: ${luck}%  |  Mischief: ${mischief}%  |  Drama: 99%`;
       const shareUrl = 'https://fortune-card.ramachandran-ask.workers.dev/';
 
-      // Replay pop animation cleanly
       cardEl.classList.remove('hidden');
       cardEl.style.animation = 'none';
       void cardEl.offsetWidth;
