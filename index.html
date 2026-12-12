@@ -79,7 +79,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     #resultCard {
       background: linear-gradient(145deg, #fde047, #fb923c, #ef4444);
-      color: #111; border-radius: 20px; padding: 22px 16px; margin-top: 10px;
+      color: #111; border-radius: 20px; padding: 20px 16px; margin-top: 10px;
       text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.5);
       animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -88,13 +88,71 @@
       70% { opacity: 1; transform: scale(1.03) rotate(0.6deg); }
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
+
+    /* Lively running motion stage inside the card */
+    .motion-stage {
+      position: relative;
+      height: 76px;
+      margin: 4px auto 10px;
+      border-radius: 14px;
+      background: rgba(17, 17, 17, 0.14);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .runner-track {
+      position: absolute;
+      left: 0; right: 0; bottom: 8px;
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(17, 17, 17, 0.45) 0px,
+        rgba(17, 17, 17, 0.45) 14px,
+        transparent 14px,
+        transparent 24px
+      );
+      animation: trackScroll 0.8s linear infinite;
+    }
+    @keyframes trackScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-24px); }
+    }
+    .actor-sprite {
+      font-size: 40px;
+      line-height: 1;
+      position: relative;
+      z-index: 2;
+      animation: livelyRun 1.1s ease-in-out infinite;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+    }
+    @keyframes livelyRun {
+      0%   { transform: translateX(-52px) translateY(0px) rotate(-8deg) scale(1); }
+      25%  { transform: translateX(-18px) translateY(-10px) rotate(6deg) scale(1.08); }
+      50%  { transform: translateX(18px) translateY(0px) rotate(-6deg) scale(1); }
+      75%  { transform: translateX(48px) translateY(-10px) rotate(8deg) scale(1.08); }
+      100% { transform: translateX(-52px) translateY(0px) rotate(-8deg) scale(1); }
+    }
+    .spark-left, .spark-right {
+      position: absolute;
+      top: 12px;
+      font-size: 18px;
+      animation: sparkPulse 1.2s ease-in-out infinite;
+    }
+    .spark-left { left: 14px; }
+    .spark-right { right: 14px; animation-delay: 0.6s; }
+    @keyframes sparkPulse {
+      0%, 100% { transform: scale(0.85) rotate(-10deg); opacity: 0.65; }
+      50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+    }
+
     .badge {
       display: inline-block; background: #111; color: #fde047;
       padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      margin-bottom: 10px; letter-spacing: 0.4px;
+      margin-bottom: 8px; letter-spacing: 0.4px;
     }
     .res-name {
-      font-size: 25px; font-weight: 900; margin: 4px 0 10px; text-transform: uppercase;
+      font-size: 25px; font-weight: 900; margin: 2px 0 8px; text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     .res-text {
@@ -165,6 +223,15 @@
       <div id="resultSection" class="hidden">
         <div id="resultCard">
           <div class="badge" id="cardBadge">🎬 REALITY SHOW EDITION</div>
+
+          <!-- Lively continuous running motion stage -->
+          <div class="motion-stage" aria-hidden="true">
+            <span class="spark-left" id="sparkLeft">✨</span>
+            <span class="actor-sprite" id="actorSprite">🎬</span>
+            <span class="spark-right" id="sparkRight">🔥</span>
+            <div class="runner-track"></div>
+          </div>
+
           <div class="res-name" id="outName">ALEX</div>
           <div class="res-text" id="outQuote"></div>
           <div class="res-stats" id="outStats"></div>
@@ -172,7 +239,7 @@
         <button type="button" class="wa-btn" id="waShareBtn" onclick="shareCard()">📲 Send to Friends on WhatsApp</button>
         <button type="button" class="copy-btn" id="copyBtn" onclick="copyCardText()">📋 Copy Prediction Text</button>
         <div class="status-note" id="shareStatus"></div>
-        <button type="button" class="retry-btn" id="againBtn" onclick="resetApp()">Spin Another Angle / Name ↻</button>
+        <button type="button" class="retry-btn" id="againBtn" onclick="resetApp()">Try My Name / Spin Again ↻</button>
       </div>
     </div>
 
@@ -180,6 +247,7 @@
   </div>
 
   <script>
+    const BASE_URL = 'https://fortune-card.ramachandran-ask.workers.dev/';
     let currentLang = 'en';
     let lastGeneratedText = '';
     let revealTimer = null;
@@ -189,6 +257,8 @@
       en: [
         {
           badge: "🎬 REALITY SHOW EDITION",
+          sprites: ["🎬", "🎭"],
+          sparks: ["✨", "🔥"],
           lines: [
             "Cast as the main character of a chaotic reality show—always 'just watching the drama' while secretly stirring the pot.",
             "If 2027 were a reality show, you'd be the one everyone keeps in the house because your reactions are pure comedy."
@@ -196,6 +266,8 @@
         },
         {
           badge: "🐾 ANIMAL COMPARISON",
+          sprites: ["🐈", "🐼"],
+          sparks: ["🐾", "⚡"],
           lines: [
             "Spirit animal: a dramatic cat knocking things off the table just to see who reacts—then acting innocent.",
             "Spirit animal: a sleepy panda with sudden 2 AM zoomies—zero energy at 9 AM, full chaos after midnight."
@@ -203,6 +275,8 @@
         },
         {
           badge: "🧸 CARTOON & APOLOGY EDITION",
+          sprites: ["🧸", "😜"],
+          sparks: ["💫", "🥺"],
           lines: [
             "Cartoon energy: Tom & Jerry level mischief, followed by a puppy-eyed 'Sorry na 🥺' that melts everyone in 3 seconds.",
             "Your 2027 apology style: 'I didn't mean it like that… okay maybe a little bit, come here 😂'—and somehow you still win."
@@ -210,6 +284,8 @@
         },
         {
           badge: "😂 JOKE & FUN EDITION",
+          sprites: ["🤣", "🤡"],
+          sparks: ["🎉", "😂"],
           lines: [
             "2027 forecast: 80% great plans, 15% forgetting why you walked into the room, and 5% accidental genius.",
             "Warning: in 2027 you may laugh at a joke nobody said yet and then blame Wi-Fi."
@@ -217,6 +293,8 @@
         },
         {
           badge: "😈 NAUGHTY & TEASING EDITION",
+          sprites: ["😈", "😉"],
+          sparks: ["👀", "🔥"],
           lines: [
             "Innocent face, naughty thoughts—in 2027 people will ask 'How do you look so sweet while planning trouble?' 👀",
             "Dangerous combo of sweet smile and bold teasing—2027 is going to have a lot of blush-worthy moments 😉"
@@ -226,6 +304,8 @@
       ta: [
         {
           badge: "🎬 ஷோ & சீன் எடிஷன்",
+          sprites: ["🎬", "🎭"],
+          sparks: ["✨", "🔥"],
           lines: [
             "2027 ஒரு ரியாலிட்டி ஷோவா இருந்தா, 'நான் சும்மா தான் வேடிக்கை பார்த்தேன்'னு சொல்லிக்கிட்டே கதையை திருப்புற ஆள் நீங்க!",
             "சீரியல் வில்லன்-வில்லி கூட உங்க ரியாக்ஷன் முன்னாடி தோத்துடும்—அந்த அளவுக்கு எக்ஸ்பிரஷன் கிங்/குயின்!"
@@ -233,6 +313,8 @@
         },
         {
           badge: "🐾 அனிமல் கம்பேரிசன்",
+          sprites: ["🐈", "🐶"],
+          sparks: ["🐾", "⚡"],
           lines: [
             "உங்க அனிமல் வைப்: பகல்ல தூங்குற பூனை மாதிரி அமைதியா இருந்து, நைட் 12 மணிக்கு ஃபுல் ஆக்டிவ் ஆகுற ரகம்!",
             "பார்க்க அப்பாவியா இருக்கிற குட்டி நாய் மாதிரி, ஆனா கடிச்சா வலிக்கும்—2027-ல ஜாக்கிரதை!"
@@ -240,6 +322,8 @@
         },
         {
           badge: "🧸 கார்ட்டூன் & சாரி எடிஷன்",
+          sprites: ["🧸", "😜"],
+          sparks: ["💫", "🥺"],
           lines: [
             "டாம் & ஜெர்ரி மாதிரி குறும்பு பண்ணிட்டு, கடைசியில ஒரு கியூட் 'சாரிப்பா 🥺' போட்டா எல்லாரும் சிரிச்சிருவாங்க!",
             "2027-ல உங்க சாரி ஸ்டைல்: 'தெரியாம பண்ணிட்டேன்… சரி கொஞ்சம் தெரிஞ்சே தான், கோபப்படாதே 😂'!"
@@ -247,6 +331,8 @@
         },
         {
           badge: "😂 ஜோக் & ஃபன் எடிஷன்",
+          sprites: ["🤣", "🤪"],
+          sparks: ["🎉", "😂"],
           lines: [
             "2027 ரிப்போர்ட்: ஃப்ரிட்ஜ் திறந்து எதுக்கு வந்தோம்னு மறக்குறதுலயும் ஒரு ஸ்டைல் இருக்கு—அது உங்க கிட்ட தான் இருக்கு!",
             "2027-ல நீங்க ஒரு ஜோக் சொல்ல, மத்தவங்க 'என்னடா இது?'னு முழிக்கிற சீன் நிச்சயம் உண்டு!"
@@ -254,6 +340,8 @@
         },
         {
           badge: "😈 நாட்டி & டீசிங் எடிஷன்",
+          sprites: ["😈", "😉"],
+          sparks: ["👀", "🔥"],
           lines: [
             "பார்க்க சாந்தமான முகம், உள்ளுக்குள்ள ஃபுல் குறும்பு—2027-ல 'இப்படி சிரிச்சிக்கிட்டே வம்பு இழுக்குறியே'னு எல்லாரும் சொல்வாங்க 👀",
             "ஸ்வீட்டான பேச்சும், நாட்டியான கமெண்டும் சேர்ந்து 2027-ல பல பேரை வெட்கப்பட வைக்க போறீங்க 😉"
@@ -263,6 +351,8 @@
       hi: [
         {
           badge: "🎬 शो & ड्रामा एडिशन",
+          sprites: ["🎬", "🎭"],
+          sparks: ["✨", "🔥"],
           lines: [
             "2027 अगर कोई शो होता तो आप होते—'मैं तो बस देख रहा था' बोलते-बोलते पूरा सीन पलटने वाले खिलाड़ी!",
             "आपकी एक्सप्रेशन टाइमिंग इतनी तगड़ी है कि सीरियस मीटिंग में भी लोग हंस-हंस के लोटपोट हो जाएं!"
@@ -270,6 +360,8 @@
         },
         {
           badge: "🐾 एनिमल कंपैरिजन",
+          sprites: ["🐱", "🐶"],
+          sparks: ["🐾", "⚡"],
           lines: [
             "आपका एनिमल वाइब: दिन में आलसी बिल्ली और रात को 2 बजे फुल एनर्जी वाला मूड!",
             "बाहर से भोला-भाला पपी, लेकिन मूड आए तो फुल मस्ती—2027 में आपका स्वैग अलग ही लेवल पर है!"
@@ -277,6 +369,8 @@
         },
         {
           badge: "🧸 कार्टून & सॉरी एडिशन",
+          sprites: ["🧸", "😜"],
+          sparks: ["💫", "🥺"],
           lines: [
             "टॉम एंड जेरी जैसी शरारत करके, आखिर में 'सॉरी यार 🥺' बोलकर सबका दिल जीतने की कला आप में है!",
             "2027 में आपकी सॉरी: 'गलती से हो गया… अच्छा थोड़ा जानबूझ के भी, अब हंस भी दे 😂'!"
@@ -284,6 +378,8 @@
         },
         {
           badge: "😂 जोक & फन एडिशन",
+          sprites: ["🤣", "🤪"],
+          sparks: ["🎉", "😂"],
           lines: [
             "2027 की रिपोर्ट: फ्रिज खोलकर भूल जाना कि क्या लेने आए थे—ये टैलेंट सिर्फ आपके पास है!",
             "2027 में आप ऐसा जोक मारेंगे कि सामने वाला 5 सेकंड तक सोचेगा—'अरे कहना क्या चाहते हो?'"
@@ -291,6 +387,8 @@
         },
         {
           badge: "😈 नॉटी & टीज़िंग एडिशन",
+          sprites: ["😈", "😉"],
+          sparks: ["👀", "🔥"],
           lines: [
             "चेहरे पर मासूमियत और दिमाग में फुल नॉटी प्लान—2027 में लोग कहेंगे 'इतना मासूम बनके छेड़ते क्यों हो?' 👀",
             "मीठी बातें और हल्की-सी नॉटी छेड़खानी—2027 में आपके चर्चे खूब होने वाले हैं 😉"
@@ -300,6 +398,8 @@
       te: [
         {
           badge: "🎬 షో & డ్రామా ఎడిషన్",
+          sprites: ["🎬", "🎭"],
+          sparks: ["✨", "🔥"],
           lines: [
             "2027 ఒక రియాలిటీ షో అయితే, 'నేను ఊరికే చూస్తున్నా' అంటూ మొత్తం సీన్ మార్చేసే ప్లేయర్ మీరే!",
             "మీ ఎక్స్‌ప్రెషన్స్ చూసి సీరియస్ మూడ్‌లో ఉన్నవాళ్లు కూడా నవ్వి నవ్వి పడిపోతారు!"
@@ -307,6 +407,8 @@
         },
         {
           badge: "🐾 యానిమల్ కంపారిజన్",
+          sprites: ["🐱", "🐶"],
+          sparks: ["🐾", "⚡"],
           lines: [
             "మీ యానిమల్ వైబ్: పగలు నిద్రపోయే పిల్లిలా ఉండి, రాత్రి 12 తర్వాత ఫుల్ జోష్‌లో ఉండే రకం!",
             "బయటికి అమాయక పప్పీలా కనిపిస్తారు, కానీ సరదా వస్తే ఫుల్ అల్లరి—2027లో మీ స్టైలే వేరు!"
@@ -314,6 +416,8 @@
         },
         {
           badge: "🧸 కార్టూన్ & సారీ ఎడిషన్",
+          sprites: ["🧸", "😜"],
+          sparks: ["💫", "🥺"],
           lines: [
             "టామ్ & జెర్రీలా అల్లరి చేసి, చివర్లో ఒక క్యూట్ 'సారీ రా 🥺' చెబితే అందరూ కరిగిపోతారు!",
             "2027లో మీ సారీ: 'తెలియకుండా అయిపోయింది… సరే కొంచెం తెలిసేలే, ఇప్పుడు నవ్వు 😂'!"
@@ -321,6 +425,8 @@
         },
         {
           badge: "😂 జోక్ & ఫన్ ఎడిషన్",
+          sprites: ["🤣", "🤪"],
+          sparks: ["🎉", "😂"],
           lines: [
             "2027 రిపోర్ట్: ఫ్రిజ్ తీసి ఎందుకు వచ్చామో మర్చిపోయే స్టైల్ మీకే సొంతం!",
             "2027లో మీరు వేసే జోక్‌కి జనాలు 5 సెకన్లు ఆగి 'అరే ఏమంటున్నావు?' అని ఆలోచిస్తారు!"
@@ -328,6 +434,8 @@
         },
         {
           badge: "😈 నాటీ & టీజింగ్ ఎడిషన్",
+          sprites: ["😈", "😉"],
+          sparks: ["👀", "🔥"],
           lines: [
             "అమాయకమైన ముఖం, లోపల ఫుల్ నాటీ ప్లాన్—2027లో 'ఇలా నవ్వుతూ ఏడిపిస్తావేంటి?' అంటారు 👀",
             "తీపి మాటలు, చిలిపి టీజింగ్—2027లో మీ గురించి చాలా కబుర్లు వినిపిస్తాయి 😉"
@@ -337,6 +445,8 @@
       ml: [
         {
           badge: "🎬 ഷോ & സീൻ എഡിഷൻ",
+          sprites: ["🎬", "🎭"],
+          sparks: ["✨", "🔥"],
           lines: [
             "2027 ഒരു റിയാലിറ്റി ഷോ ആണെങ്കിൽ, 'ഞാൻ വെറുതെ കണ്ടോണ്ടിരുന്നതാ' എന്ന് പറഞ്ഞ് കളി മാറ്റുന്ന ആൾ നിങ്ങളാണ്!",
             "നിങ്ങളുടെ എക്സ്പ്രഷൻ കണ്ടാൽ സീരിയസ് ആയിരിക്കുന്നവരും ചിരിച്ച് മറിയും!"
@@ -344,6 +454,8 @@
         },
         {
           badge: "🐾 അനിമൽ കമ്പാരിസൺ",
+          sprites: ["🐱", "🐶"],
+          sparks: ["🐾", "⚡"],
           lines: [
             "നിങ്ങളുടെ അനിമൽ വൈബ്: പകൽ ഉറങ്ങുന്ന പൂച്ചയെപ്പോലെ ശാന്തമായിട്ട് രാത്രി 12-ന് ഫുൾ ആക്ടീവ് ആകുന്ന ടൈപ്പ്!",
             "കാണാൻ പാവം പപ്പി പോലെ തോന്നും, പക്ഷേ തമാശയ്ക്ക് ഇറങ്ങിയാൽ ഫുൾ കലപില!"
@@ -351,6 +463,8 @@
         },
         {
           badge: "🧸 കാർട്ടൂൺ & സോറി എഡിഷൻ",
+          sprites: ["🧸", "😜"],
+          sparks: ["💫", "🥺"],
           lines: [
             "ടോം & ജെറി പോലെ കുറുമ്പ് കാണിച്ച് അവസാനം ഒരു ക്യൂട്ട് 'സോറി ചേട്ടാ/അളിയാ 🥺' പറഞ്ഞാൽ എല്ലാവരും വീഴും!",
             "2027-ലെ നിങ്ങളുടെ സോറി: 'അറിയാതെ പറ്റിയതാ… ശരി കുറച്ച് അറിഞ്ഞിട്ട് തന്നെയാ, ഇനി ചിരിക്ക് 😂'!"
@@ -358,6 +472,8 @@
         },
         {
           badge: "😂 ജോക്ക് & ഫൺ എഡിഷൻ",
+          sprites: ["🤣", "🤪"],
+          sparks: ["🎉", "😂"],
           lines: [
             "2027 റിപ്പോർട്ട്: ഫ്രിഡ്ജ് തുറന്നിട്ട് എന്തിനാ വന്നതെന്ന് മറക്കുന്ന സ്കിൽ നിങ്ങൾക്ക് തന്നെയാണ്!",
             "2027-ൽ നിങ്ങൾ പറയുന്ന ജോക്ക് കേട്ട് ആളുകൾ 'ഇതെന്ത് തമാശ?' എന്ന് നോക്കി നിൽക്കും!"
@@ -365,6 +481,8 @@
         },
         {
           badge: "😈 നോട്ടി & ടീസേഴ്സ് എഡിഷൻ",
+          sprites: ["😈", "😉"],
+          sparks: ["👀", "🔥"],
           lines: [
             "നിഷ്കളങ്കമായ മുഖവും ഉള്ളിൽ ഫുൾ നോട്ടി പ്ലാനും—2027-ൽ 'ഇങ്ങനെ ചിരിച്ച് കളിപ്പിക്കല്ലേ' എന്ന് പറയും 👀",
             "മധുരമുള്ള വാക്കും കുറുമ്പ് കളിയാക്കലും—2027-ൽ നിങ്ങൾ തന്നെയാണ് താരം 😉"
@@ -374,6 +492,8 @@
       kn: [
         {
           badge: "🎬 ಶೋ & ಡ್ರಾಮಾ ಎಡಿಷನ್",
+          sprites: ["🎬", "🎭"],
+          sparks: ["✨", "🔥"],
           lines: [
             "2027 ಒಂದು ರಿಯಾಲಿಟಿ ಶೋ ಆದ್ರೆ, 'ನಾನು ಸುಮ್ನೆ ನೋಡ್ತಾ ಇದ್ದೆ' ಅಂತಾನೇ ಕಥೆ ಬದಲಾಯಿಸೋ ಪ್ಲೇಯರ್ ನೀವೇ!",
             "ನಿಮ್ಮ ಎಕ್ಸ್‌ಪ್ರೆಷನ್ ನೋಡಿ ಸೀರಿಯಸ್ ಆಗಿರೋರೂ ನಕ್ಕು ನಕ್ಕು ಸುಸ್ತಾಗ್ತಾರೆ!"
@@ -381,6 +501,8 @@
         },
         {
           badge: "🐾 ಅನಿಮಲ್ ಕಂಪ್ಯಾರಿಸನ್",
+          sprites: ["🐱", "🐶"],
+          sparks: ["🐾", "⚡"],
           lines: [
             "ನಿಮ್ಮ ಅನಿಮಲ್ ವೈಬ್: ಹಗಲು ನಿದ್ದೆ ಮಾಡೋ ಬೆಕ್ಕಿನ ತರ ಇದ್ದು, ರಾತ್ರಿ 12ಕ್ಕೆ ಫುಲ್ ಆಕ್ಟಿವ್ ಆಗೋ ಟೈಪ್!",
             "ಹೊರಗೆ ಮುಗ್ಧ ಪಪ್ಪಿ ತರ ಕಾಣ್ತೀರಾ, ಆದ್ರೆ ತಮಾಷೆ ಶುರು ಮಾಡಿದ್ರೆ ಸಖತ್ ಮಜಾ!"
@@ -388,6 +510,8 @@
         },
         {
           badge: "🧸 ಕಾರ್ಟೂನ್ & ಸಾರಿ ಎಡಿಷನ್",
+          sprites: ["🧸", "😜"],
+          sparks: ["💫", "🥺"],
           lines: [
             "ಟಾಮ್ & ಜೆರ್ರಿ ತರ ತುಂಟಾಟ ಮಾಡಿ, ಕೊನೆಯಲ್ಲಿ ಒಂದು ಕ್ಯೂಟ್ 'ಸಾರಿ ಕಣೋ 🥺' ಹಾಕಿದ್ರೆ ಎಲ್ಲರೂ ಕರಗ್ತಾರೆ!",
             "2027ರಲ್ಲಿ ನಿಮ್ಮ ಸಾರಿ: 'ಗೊತ್ತಿಲ್ಲದೆ ಆಗೋಯ್ತು… ಸರಿ ಸ್ವಲ್ಪ ಗೊತ್ತಿದ್ದೇ, ಈಗ ನಗು 😂'!"
@@ -395,6 +519,8 @@
         },
         {
           badge: "😂 ಜೋಕ್ & ಫನ್ ಎಡಿಷನ್",
+          sprites: ["🤣", "🤪"],
+          sparks: ["🎉", "😂"],
           lines: [
             "2027 ರಿಪೋರ್ಟ್: ಫ್ರಿಡ್ಜ್ ಓಪನ್ ಮಾಡಿ ಯಾಕೆ ಬಂದ್ವಿ ಅಂತ ಮರೆಯೋ ಟ್ಯಾಲೆಂಟ್ ನಿಮ್ಮಲ್ಲೇ ಇದೆ!",
             "2027ರಲ್ಲಿ ನೀವು ಹೇಳೋ ಜೋಕ್‌ಗೆ ಜನ 5 ಸೆಕೆಂಡ್ 'ಏನು ಹೇಳ್ತಾ ಇದ್ದಾರೆ?' ಅಂತ ಯೋಚಿಸ್ತಾರೆ!"
@@ -402,6 +528,8 @@
         },
         {
           badge: "😈 ನಾಟಿ & ಟೀಸಿಂಗ್ ಎಡಿಷನ್",
+          sprites: ["😈", "😉"],
+          sparks: ["👀", "🔥"],
           lines: [
             "ಮುಗ್ಧ ಮುಖ, ಒಳಗೆ ಫುಲ್ ನಾಟಿ ಪ್ಲಾನ್—2027ರಲ್ಲಿ 'ಹೀಗೆ ನಗ್ತಾ ಯಾಕೆ ರೇಗಿಸ್ತೀಯ?' ಅಂತಾರೆ 👀",
             "ಸಿಹಿ ಮಾತು ಮತ್ತು ತುಂಟಾಟದ ಕಾಲೆಳೆಯೋದು—2027ರಲ್ಲಿ ನಿಮ್ಮದೇ ಹವಾ 😉"
@@ -411,6 +539,8 @@
       es: [
         {
           badge: "🎬 EDICIÓN REALITY SHOW",
+          sprites: ["🎬", "🎭"],
+          sparks: ["✨", "🔥"],
           lines: [
             "Si 2027 fuera un reality show, serías el que dice 'yo solo estaba mirando' mientras arma todo el drama.",
             "Con tus reacciones en 2027, hasta las reuniones serias se vuelven pura comedia."
@@ -418,6 +548,8 @@
         },
         {
           badge: "🐾 COMPARACIÓN ANIMAL",
+          sprites: ["🐱", "🐼"],
+          sparks: ["🐾", "⚡"],
           lines: [
             "Tu espíritu animal: un gato dramático que tira cosas para ver quién reacciona y luego se hace el inocente.",
             "Modo panda dormilón de día y modo energía máxima a las 2 de la madrugada."
@@ -425,6 +557,8 @@
         },
         {
           badge: "🧸 CARICATURA & PERDÓN",
+          sprites: ["🧸", "😜"],
+          sparks: ["💫", "🥺"],
           lines: [
             "Travesuras nivel Tom y Jerry seguidas de un 'perdón 🥺' que derrite a cualquiera en segundos.",
             "Tu estilo de disculpa en 2027: 'no fue así… bueno, un poquito sí, ven acá 😂'."
@@ -432,6 +566,8 @@
         },
         {
           badge: "😂 CHISTE & DIVERSIÓN",
+          sprites: ["🤣", "🤪"],
+          sparks: ["🎉", "😂"],
           lines: [
             "Pronóstico 2027: 80% grandes planes, 15% olvidar a qué entraste a la cocina y 5% genialidad pura.",
             "En 2027 podrías reírte de un chiste que nadie contó y culpar al Wi-Fi."
@@ -439,6 +575,8 @@
         },
         {
           badge: "😈 EDICIÓN TRAVIESA",
+          sprites: ["😈", "😉"],
+          sparks: ["👀", "🔥"],
           lines: [
             "Cara de ángel y mente traviesa—en 2027 te preguntarán cómo te ves tan dulce planeando líos 👀",
             "Sonrisa dulce y bromas atrevidas: 2027 viene cargado de momentos para sonrojarse 😉"
@@ -457,7 +595,7 @@
         scan: "Matching show, animal & naughty angle",
         wa: "📲 Send to Friends on WhatsApp",
         copy: "📋 Copy Prediction Text",
-        again: "Spin Another Angle / Name ↻"
+        again: "Try My Name / Spin Again ↻"
       },
       ta: {
         title: "🔮 2027 ரகசிய கணிப்பு",
@@ -468,7 +606,7 @@
         scan: "ஷோ, அனிமல் & நாட்டி மேட்ச் பார்க்கிறோம்",
         wa: "📲 வாட்ஸ்அப்பில் நண்பர்களுக்கு அனுப்பு",
         copy: "📋 கருத்தை காப்பி செய்",
-        again: "வேற ஆங்கிள் / பெயர் பார்க்க ↻"
+        again: "என் பெயர் / வேற ஆங்கிள் பார்க்க ↻"
       },
       hi: {
         title: "🔮 2027 सीक्रेट भविष्यवाणी",
@@ -479,7 +617,7 @@
         scan: "शो, एनिमल और नॉटी एंगल निकाल रहे हैं",
         wa: "📲 WhatsApp पर दोस्तों को भेजें",
         copy: "📋 भविष्यवाणी कॉपी करें",
-        again: "नया एंगल / नाम देखें ↻"
+        again: "मेरा नाम / नया एंगल देखें ↻"
       },
       te: {
         title: "🔮 2027 సీక్రెట్ ప్రిడిక్షన్",
@@ -490,7 +628,7 @@
         scan: "షో, యానిమల్ & నాటీ యాంగిల్ చూస్తున్నాం",
         wa: "📲 WhatsApp లో ఫ్రెండ్స్‌కి పంపండి",
         copy: "📋 టెక్స్ట్ కాపీ చేయండి",
-        again: "మరో యాంగిల్ / పేరు చూడండి ↻"
+        again: "నా పేరు / మరో యాంగిల్ చూడండి ↻"
       },
       ml: {
         title: "🔮 2027 സീക്രട്ട് പ്രെഡിക്ഷൻ",
@@ -501,7 +639,7 @@
         scan: "ഷോ, അനിമൽ & നോട്ടി ആംഗിൾ നോക്കുന്നു",
         wa: "📲 WhatsApp-ൽ കൂട്ടുകാർക്ക് അയക്കൂ",
         copy: "📋 ടെക്സ്റ്റ് കോപ്പി ചെയ്യൂ",
-        again: "മറ്റൊരു ആംഗിൾ / പേര് നോക്കൂ ↻"
+        again: "എന്റെ പേര് / മറ്റൊരു ആംഗിൾ ↻"
       },
       kn: {
         title: "🔮 2027 ಸೀಕ್ರೆಟ್ ಪ್ರೆಡಿಕ್ಷನ್",
@@ -512,7 +650,7 @@
         scan: "ಶೋ, ಅನಿಮಲ್ & ನಾಟಿ ಆಂಗಲ್ ನೋಡ್ತಿದ್ದೇವೆ",
         wa: "📲 WhatsApp ನಲ್ಲಿ ಫ್ರೆಂಡ್ಸ್‌ಗೆ ಕಳುಹಿಸಿ",
         copy: "📋 ಟೆಕ್ಸ್ಟ್ ಕಾಪಿ ಮಾಡಿ",
-        again: "ಬೇರೆ ಆಂಗಲ್ / ಹೆಸರು ನೋಡಿ ↻"
+        again: "ನನ್ನ ಹೆಸರು / ಬೇರೆ ಆಂಗಲ್ ↻"
       },
       es: {
         title: "🔮 Predicción Secreta 2027",
@@ -523,9 +661,21 @@
         scan: "Buscando ángulo de show, animal y travieso",
         wa: "📲 Enviar por WhatsApp",
         copy: "📋 Copiar texto",
-        again: "Probar otro ángulo / nombre ↻"
+        again: "Mi nombre / otro ángulo ↻"
       }
     };
+
+    function buildSharedUrl(lang, name, angleIdx, lineIdx, luck, mischief) {
+      const params = new URLSearchParams({
+        n: name,
+        lang: lang,
+        a: String(angleIdx),
+        l: String(lineIdx),
+        lk: String(luck),
+        ms: String(mischief)
+      });
+      return `${BASE_URL}?${params.toString()}`;
+    }
 
     function buildShareMessage(lang, name, badge, quote, stats, shareUrl) {
       const upperName = name.toUpperCase();
@@ -550,11 +700,17 @@
       return `👀 *${upperName}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Wait… what does yours say for 2027? Check yours 👇\n${shareUrl}`;
     }
 
-    function setLang(lang, el) {
+    function applyLangUI(lang, activeBtn) {
       currentLang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      const u = uiText[lang];
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      } else {
+        const idx = ['en', 'ta', 'hi', 'te', 'ml', 'kn', 'es'].indexOf(lang);
+        const btns = document.querySelectorAll('.lang-btn');
+        if (idx >= 0 && btns[idx]) btns[idx].classList.add('active');
+      }
+      const u = uiText[lang] || uiText.en;
       document.getElementById('titleTxt').innerText = u.title;
       document.getElementById('subTxt').innerText = u.sub;
       document.getElementById('nameInput').placeholder = u.placeholder;
@@ -566,10 +722,54 @@
       document.getElementById('againBtn').innerText = u.again;
     }
 
+    function setLang(lang, el) {
+      applyLangUI(lang, el);
+    }
+
     function hashName(str) {
       let h = 0;
       for (let i = 0; i < str.length; i++) h = (h << 5) - h + str.charCodeAt(i);
       return Math.abs(h);
+    }
+
+    function renderCardState(name, lang, angleIdx, lineIdx, luck, mischief) {
+      const safeLang = angles[lang] ? lang : 'en';
+      applyLangUI(safeLang, null);
+
+      const langAngles = angles[safeLang];
+      const aIdx = Math.abs(Number(angleIdx) || 0) % langAngles.length;
+      const angleObj = langAngles[aIdx];
+      const lIdx = Math.abs(Number(lineIdx) || 0) % angleObj.lines.length;
+      const quote = angleObj.lines[lIdx];
+
+      const safeLuck = Math.min(99, Math.max(50, Number(luck) || 82));
+      const safeMischief = Math.min(99, Math.max(50, Number(mischief) || 76));
+      const statsText = `Luck: ${safeLuck}%  |  Mischief: ${safeMischief}%  |  Drama: 99%`;
+      const shareUrl = buildSharedUrl(safeLang, name, aIdx, lIdx, safeLuck, safeMischief);
+
+      const sprite = angleObj.sprites[lIdx % angleObj.sprites.length] || "✨";
+      const sparkL = angleObj.sparks[0] || "✨";
+      const sparkR = angleObj.sparks[1] || "🔥";
+
+      document.getElementById('inputSection').classList.add('hidden');
+      document.getElementById('gateBox').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+      document.getElementById('shareStatus').innerText = '';
+
+      const cardEl = document.getElementById('resultCard');
+      cardEl.classList.remove('hidden');
+      cardEl.style.animation = 'none';
+      void cardEl.offsetWidth;
+      cardEl.style.animation = 'cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+
+      document.getElementById('cardBadge').innerText = angleObj.badge;
+      document.getElementById('actorSprite').innerText = sprite;
+      document.getElementById('sparkLeft').innerText = sparkL;
+      document.getElementById('sparkRight').innerText = sparkR;
+      document.getElementById('outName').innerText = name;
+      document.getElementById('outQuote').innerText = `"${quote}"`;
+      document.getElementById('outStats').innerText = statsText;
+      lastGeneratedText = buildShareMessage(safeLang, name, angleObj.badge, quote, statsText, shareUrl);
     }
 
     function startReveal() {
@@ -598,37 +798,18 @@
     }
 
     function showResult(name) {
-      const cardEl = document.getElementById('resultCard');
-      document.getElementById('gateBox').classList.add('hidden');
-      document.getElementById('resultSection').classList.remove('hidden');
-      document.getElementById('shareStatus').innerText = '';
-
       const key = `${currentLang}:${name.toLowerCase()}`;
       const attempt = nameSpinCount[key] || 0;
       nameSpinCount[key] = attempt + 1;
 
       const langAngles = angles[currentLang];
       const baseHash = hashName(name.toLowerCase());
-
-      const angleObj = langAngles[(baseHash + attempt) % langAngles.length];
-      const lineIdx = (baseHash + Math.floor(attempt / langAngles.length)) % angleObj.lines.length;
-      const quote = angleObj.lines[lineIdx];
-
+      const angleIdx = (baseHash + attempt) % langAngles.length;
+      const lineIdx = (baseHash + Math.floor(attempt / langAngles.length)) % langAngles[angleIdx].lines.length;
       const luck = 72 + ((baseHash + attempt * 7) % 27);
       const mischief = 65 + ((baseHash + attempt * 13) % 34);
-      const statsText = `Luck: ${luck}%  |  Mischief: ${mischief}%  |  Drama: 99%`;
-      const shareUrl = 'https://fortune-card.ramachandran-ask.workers.dev/';
 
-      cardEl.classList.remove('hidden');
-      cardEl.style.animation = 'none';
-      void cardEl.offsetWidth;
-      cardEl.style.animation = 'cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
-
-      document.getElementById('cardBadge').innerText = angleObj.badge;
-      document.getElementById('outName').innerText = name;
-      document.getElementById('outQuote').innerText = `"${quote}"`;
-      document.getElementById('outStats').innerText = statsText;
-      lastGeneratedText = buildShareMessage(currentLang, name, angleObj.badge, quote, statsText, shareUrl);
+      renderCardState(name, currentLang, angleIdx, lineIdx, luck, mischief);
     }
 
     async function shareCard() {
@@ -674,6 +855,9 @@
 
     function resetApp() {
       if (revealTimer) clearInterval(revealTimer);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, BASE_URL);
+      }
       document.getElementById('resultSection').classList.add('hidden');
       document.getElementById('gateBox').classList.add('hidden');
       document.getElementById('inputSection').classList.remove('hidden');
@@ -686,6 +870,22 @@
         startReveal();
       }
     });
+
+    // If opened from a shared link with query params, show that exact card right away
+    (function loadSharedFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const sharedName = (params.get('n') || '').trim();
+      if (sharedName) {
+        renderCardState(
+          sharedName.slice(0, 24),
+          params.get('lang') || 'en',
+          params.get('a') || '0',
+          params.get('l') || '0',
+          params.get('lk') || '82',
+          params.get('ms') || '76'
+        );
+      }
+    })();
   </script>
 
   <!-- SOCIAL BAR SCRIPT (loaded at end so it stays out of the card flow) -->
