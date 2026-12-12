@@ -13,6 +13,7 @@
       margin: 0; padding: 16px; min-height: 100vh;
       background: linear-gradient(135deg, #120428, #2b0a4d, #0f172a);
       color: #fff; display: flex; flex-direction: column; align-items: center;
+      overflow-x: hidden;
     }
     .container { width: 100%; max-width: 440px; text-align: center; }
     .ad-box {
@@ -23,9 +24,14 @@
     }
     .card-panel {
       background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.15); border-radius: 20px;
-      padding: 22px 18px; margin-top: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 22px;
+      padding: 22px 18px; margin-top: 10px; box-shadow: 0 14px 36px rgba(0,0,0,0.45);
       position: relative; z-index: 5;
+      animation: panelFloat 3.5s ease-in-out infinite;
+    }
+    @keyframes panelFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
     h1 { font-size: 22px; margin: 0 0 8px; color: #fde047; }
     p.sub { font-size: 14px; color: #cbd5e1; margin: 0 0 16px; }
@@ -33,52 +39,80 @@
     .lang-btn {
       flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #475569;
       background: #1e293b; color: #fff; font-weight: 600; cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
+    .lang-btn:active { transform: scale(0.96); }
     .lang-btn.active { background: #eab308; color: #000; border-color: #eab308; }
     input {
       width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #475569;
       background: #0f172a; color: #fff; font-size: 16px; text-align: center;
       margin-bottom: 14px; outline: none; position: relative; z-index: 6;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    input:focus { border-color: #fde047; }
+    input:focus {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.2);
+    }
     .main-btn {
       width: 100%; padding: 15px; border-radius: 12px; border: none;
-      background: linear-gradient(90deg, #f59e0b, #ef4444); color: #fff;
-      font-size: 17px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(239,68,68,0.4); position: relative; z-index: 6;
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #ec4899);
+      background-size: 200% 200%;
+      color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 22px rgba(239,68,68,0.45); position: relative; z-index: 6;
+      animation: btnShimmer 3s ease infinite;
+      transition: transform 0.12s ease;
+    }
+    .main-btn:active { transform: scale(0.97); }
+    @keyframes btnShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
     .hidden { display: none; }
     #gateBox { padding: 20px 10px; }
     .spinner {
-      width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.2);
-      border-top-color: #fde047; border-radius: 50%; margin: 0 auto 14px;
-      animation: spin 0.9s linear infinite;
+      width: 44px; height: 44px; border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: #fde047; border-right-color: #fb7185; border-radius: 50%;
+      margin: 0 auto 14px; animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     #resultCard {
-      background: linear-gradient(145deg, #facc15, #f97316, #dc2626);
-      color: #111; border-radius: 18px; padding: 22px 16px; margin-top: 10px;
-      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      background: linear-gradient(145deg, #fde047, #fb923c, #ef4444);
+      color: #111; border-radius: 20px; padding: 22px 16px; margin-top: 10px;
+      text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+      animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: scale(0.86) rotate(-2deg); }
+      70% { opacity: 1; transform: scale(1.03) rotate(0.6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
     .badge {
       display: inline-block; background: #111; color: #fde047;
-      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      margin-bottom: 10px;
+      padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      margin-bottom: 10px; letter-spacing: 0.4px;
     }
-    .res-name { font-size: 24px; font-weight: 900; margin: 4px 0 10px; text-transform: uppercase; }
-    .res-text { font-size: 17px; font-weight: 700; line-height: 1.45; margin-bottom: 14px; }
+    .res-name {
+      font-size: 25px; font-weight: 900; margin: 4px 0 10px; text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .res-text {
+      font-size: 17px; font-weight: 700; line-height: 1.48; margin-bottom: 14px;
+    }
     .res-stats {
-      background: rgba(255,255,255,0.88); border-radius: 12px; padding: 10px;
-      font-size: 13px; font-weight: 700; color: #1e293b;
+      background: rgba(255,255,255,0.9); border-radius: 12px; padding: 10px;
+      font-size: 13px; font-weight: 800; color: #1e293b;
     }
     .wa-btn {
       width: 100%; padding: 15px; border-radius: 12px; border: none;
       background: #22c55e; color: #fff; font-size: 17px; font-weight: 800;
       margin-top: 14px; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+      transition: transform 0.12s ease;
     }
+    .wa-btn:active { transform: scale(0.97); }
     .copy-btn {
       width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #94a3b8;
-      background: rgba(30, 41, 59, 0.9); color: #fff; font-size: 14px; font-weight: 700;
+      background: rgba(30, 41, 59, 0.92); color: #fff; font-size: 14px; font-weight: 700;
       margin-top: 8px; cursor: pointer;
     }
     .retry-btn {
@@ -98,7 +132,7 @@
     <div class="card-panel">
       <div id="inputSection">
         <h1 id="titleTxt">🔮 2027 Secret Prediction</h1>
-        <p class="sub" id="subTxt">Enter your name to see what people secretly say about you!</p>
+        <p class="sub" id="subTxt">Type a name for a wild show, animal, cartoon & naughty 2027 reveal!</p>
 
         <div class="lang-row">
           <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
@@ -114,7 +148,7 @@
       <div id="gateBox" class="hidden">
         <div class="spinner"></div>
         <h2 id="waitTitle" style="margin:0 0 8px; color:#fde047;">Scanning Your Vibe...</h2>
-        <p id="waitSub" style="font-size:14px; color:#cbd5e1;">Unlocking your result in <span id="secCount">4</span>s</p>
+        <p id="waitSub" style="font-size:14px; color:#cbd5e1;"><span id="scanLine">Cooking up your 2027 file</span> (<span id="secCount">4</span>s)</p>
         <div class="ad-box" id="gateAdSlot" style="min-height:180px;">
           <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/266001fbe4fc3facf2085378a3cf59af"></script>
           <div id="container-266001fbe4fc3facf2085378a3cf59af"></div>
@@ -124,7 +158,7 @@
       <!-- RESULT SECTION -->
       <div id="resultSection" class="hidden">
         <div id="resultCard">
-          <div class="badge" id="cardBadge">🔥 OFFICIAL 2027 REPORT</div>
+          <div class="badge" id="cardBadge">🎬 SHOW & VIBE EDITION</div>
           <div class="res-name" id="outName">ALEX</div>
           <div class="res-text" id="outQuote"></div>
           <div class="res-stats" id="outStats"></div>
@@ -132,7 +166,7 @@
         <button type="button" class="wa-btn" id="waShareBtn" onclick="shareCard()">📲 Send to Friends on WhatsApp</button>
         <button type="button" class="copy-btn" id="copyBtn" onclick="copyCardText()">📋 Copy Prediction Text</button>
         <div class="status-note" id="shareStatus"></div>
-        <button type="button" class="retry-btn" id="againBtn" onclick="resetApp()">Check Another Name ↻</button>
+        <button type="button" class="retry-btn" id="againBtn" onclick="resetApp()">Spin Another Angle / Name ↻</button>
       </div>
     </div>
 
@@ -143,88 +177,185 @@
     let currentLang = 'en';
     let lastGeneratedText = '';
     let revealTimer = null;
+    const nameSpinCount = {};
 
-    const data = {
+    // 5 distinct angles per language, each with 2 variations so the same name
+    // keeps its consistent core character while changing formats and jokes.
+    const angles = {
+      en: [
+        {
+          badge: "🎬 REALITY SHOW EDITION",
+          lines: [
+            "Cast as the main character of a chaotic reality show—always 'just watching the drama' while secretly stirring the pot.",
+            "If 2027 were a reality show, you'd be the one everyone keeps in the house because your reactions are pure comedy."
+          ]
+        },
+        {
+          badge: "🐾 ANIMAL COMPARISON",
+          lines: [
+            "Spirit animal: a dramatic cat knocking things off the table just to see who reacts—then acting innocent.",
+            "Spirit animal: a sleepy panda with sudden 2 AM zoomies—zero energy at 9 AM, full chaos after midnight."
+          ]
+        },
+        {
+          badge: "🧸 CARTOON & APOLOGY EDITION",
+          lines: [
+            "Cartoon energy: Tom & Jerry level mischief, followed by a puppy-eyed 'Sorry na 🥺' that melts everyone in 3 seconds.",
+            "Your 2027 apology style: 'I didn't mean it like that… okay maybe a little bit, come here 😂'—and somehow you still win."
+          ]
+        },
+        {
+          badge: "😂 JOKE & FUN EDITION",
+          lines: [
+            "2027 forecast: 80% great plans, 15% forgetting why you walked into the room, and 5% accidental genius.",
+            "Warning: in 2027 you may laugh at a joke nobody said yet and then blame Wi-Fi."
+          ]
+        },
+        {
+          badge: "😈 NAUGHTY & TEASING EDITION",
+          lines: [
+            "Innocent face, naughty thoughts—in 2027 people will ask 'How do you look so sweet while planning trouble?' 👀",
+            "Dangerous combo of sweet smile and bold teasing—2027 is going to have a lot of blush-worthy moments 😉"
+          ]
+        }
+      ],
+      ta: [
+        {
+          badge: "🎬 ஷோ & சீன் எடிஷன்",
+          lines: [
+            "2027 ஒரு ரியாலிட்டி ஷோவா இருந்தா, 'நான் சும்மா தான் வேடிக்கை பார்த்தேன்'னு சொல்லிக்கிட்டே கதையை திருப்புற ஆள் நீங்க!",
+            "சீரியல் வில்லன்-வில்லி கூட உங்க ரியாக்ஷன் முன்னாடி தோத்துடும்—அந்த அளவுக்கு எக்ஸ்பிரஷன் கிங்/குயின்!"
+          ]
+        },
+        {
+          badge: "🐾 அனிமல் கம்பேரிசன்",
+          lines: [
+            "உங்க அனிமல் வைப்: பகல்ல தூங்குற பூனை மாதிரி அமைதியா இருந்து, நைட் 12 மணிக்கு ஃபுல் ஆக்டிவ் ஆகுற ரகம்!",
+            "பார்க்க அப்பாவியா இருக்கிற குட்டி நாய் மாதிரி, ஆனா கடிச்சா வலிக்கும்—2027-ல ஜாக்கிரதை!"
+          ]
+        },
+        {
+          badge: "🧸 கார்ட்டூன் & சாரி எடிஷன்",
+          lines: [
+            "டாம் & ஜெர்ரி மாதிரி குறும்பு பண்ணிட்டு, கடைசியில ஒரு கியூட் 'சாரிப்பா 🥺' போட்டா எல்லாரும் சிரிச்சிருவாங்க!",
+            "2027-ல உங்க சாரி ஸ்டைல்: 'தெரியாம பண்ணிட்டேன்… சரி கொஞ்சம் தெரிஞ்சே தான், கோபப்படாதே 😂'!"
+          ]
+        },
+        {
+          badge: "😂 ஜோக் & ஃபன் எடிஷன்",
+          lines: [
+            "2027 ரிப்போர்ட்: ஃப்ரிட்ஜ் திறந்து எதுக்கு வந்தோம்னு மறக்குறதுலயும் ஒரு ஸ்டைல் இருக்கு—அது உங்க கிட்ட தான் இருக்கு!",
+            "2027-ல நீங்க ஒரு ஜோக் சொல்ல, மத்தவங்க 'என்னடா இது?'னு முழிக்கிற சீன் நிச்சயம் உண்டு!"
+          ]
+        },
+        {
+          badge: "😈 நாட்டி & டீசிங் எடிஷன்",
+          lines: [
+            "பார்க்க சாந்தமான முகம், உள்ளுக்குள்ள ஃபுல் குறும்பு—2027-ல 'இப்படி சிரிச்சிக்கிட்டே வம்பு இழுக்குறியே'னு எல்லாரும் சொல்வாங்க 👀",
+            "ஸ்வீட்டான பேச்சும், நாட்டியான கமெண்டும் சேர்ந்து 2027-ல பல பேரை வெட்கப்பட வைக்க போறீங்க 😉"
+          ]
+        }
+      ],
+      hi: [
+        {
+          badge: "🎬 शो & ड्रामा एडिशन",
+          lines: [
+            "2027 अगर कोई शो होता तो आप होते—'मैं तो बस देख रहा था' बोलते-बोलते पूरा सीन पलटने वाले खिलाड़ी!",
+            "आपकी एक्सप्रेशन टाइमिंग इतनी तगड़ी है कि सीरियस मीटिंग में भी लोग हंस-हंस के लोटपोट हो जाएं!"
+          ]
+        },
+        {
+          badge: "🐾 एनिमल कंपैरिजन",
+          lines: [
+            "आपका एनिमल वाइब: दिन में आलसी बिल्ली और रात को 2 बजे फुल एनर्जी वाला मूड!",
+            "बाहर से भोला-भाला पपी, लेकिन मूड आए तो फुल मस्ती—2027 में आपका स्वैग अलग ही लेवल पर है!"
+          ]
+        },
+        {
+          badge: "🧸 कार्टून & सॉरी एडिशन",
+          lines: [
+            "टॉम एंड जेरी जैसी शरारत करके, आखिर में 'सॉरी यार 🥺' बोलकर सबका दिल जीतने की कला आप में है!",
+            "2027 में आपकी सॉरी: 'गलती से हो गया… अच्छा थोड़ा जानबूझ के भी, अब हंस भी दे 😂'!"
+          ]
+        },
+        {
+          badge: "😂 जोक & फन एडिशन",
+          lines: [
+            "2027 की रिपोर्ट: फ्रिज खोलकर भूल जाना कि क्या लेने आए थे—ये टैलेंट सिर्फ आपके पास है!",
+            "2027 में आप ऐसा जोक मारेंगे कि सामने वाला 5 सेकंड तक सोचेगा—'अरे कहना क्या चाहते हो?'"
+          ]
+        },
+        {
+          badge: "😈 नॉटी & टीज़िंग एडिशन",
+          lines: [
+            "चेहरे पर मासूमियत और दिमाग में फुल नॉटी प्लान—2027 में लोग कहेंगे 'इतना मासूम बनके छेड़ते क्यों हो?' 👀",
+            "मीठी बातें और हल्की-सी नॉटी छेड़खानी—2027 में आपके चर्चे खूब होने वाले हैं 😉"
+          ]
+        }
+      ]
+    };
+
+    const uiText = {
       en: {
         title: "🔮 2027 Secret Prediction",
-        sub: "Enter your name to see what people secretly say about you!",
+        sub: "Type a name for a wild show, animal, cartoon & naughty 2027 reveal!",
         placeholder: "Type your first name...",
         btn: "Reveal My Card ⚡",
         wait: "Scanning Your Vibe...",
-        badge: "🔥 2027 REALITY CHECK",
+        scan: "Matching show, animal & naughty angle",
         wa: "📲 Send to Friends on WhatsApp",
         copy: "📋 Copy Prediction Text",
-        again: "Try Another Name ↻",
-        quotes: [
-          "Looks super serious outside, but brain is 90% food, sleep, and random overthinking.",
-          "Gives millionaire advice to every friend while checking bank balance twice before ordering tea.",
-          "Acts like 'I don't care', yet remembers an argument from 2019 in full HD.",
-          "Destined for sudden unexpected luck in 2027—mostly because laziness forces smart shortcuts!",
-          "Certified Tea-Shop Philosopher: can solve world problems in 5 minutes, still hits snooze 6 times."
-        ]
+        again: "Spin Another Angle / Name ↻"
       },
       ta: {
         title: "🔮 2027 ரகசிய கணிப்பு",
-        sub: "உங்கள் பெயரை உள்ளிட்டு உங்களைப் பற்றிய உண்மையை பாருங்கள்!",
+        sub: "ஷோ, அனிமல், கார்ட்டூன் & நாட்டி 2027 கார்டுக்கு பெயரை டைப் செய்யுங்க!",
         placeholder: "உங்கள் பெயரை டைப் செய்யவும்...",
         btn: "என் கார்டை காட்டு ⚡",
-        wait: "உங்கள் ஜாதகம் கணிக்கப்படுகிறது...",
-        badge: "🔥 2027 ஸ்பெஷல் ரிப்போர்ட்",
+        wait: "உங்கள் வைப் ஸ்கேன் ஆகுது...",
+        scan: "ஷோ, அனிமல் & நாட்டி மேட்ச் பார்க்கிறோம்",
         wa: "📲 வாட்ஸ்அப்பில் நண்பர்களுக்கு அனுப்பு",
         copy: "📋 கருத்தை காப்பி செய்",
-        again: "வேறு பெயர் பார்க்க ↻",
-        quotes: [
-          "வெளியே ரொம்ப சீரியஸா தெரிஞ்சாலும், மைண்ட் ஃபுல்லா சாப்பாடும் தூக்கமும் தான் ஓடுது!",
-          "ஊருக்கே அட்வைஸ் பண்ணுவீங்க, ஆனா டீ குடிக்க கூட பேலன்ஸ் செக் பண்ற ஆள் நீங்க!",
-          "2027-ல் திடீர் அதிர்ஷ்டம் உண்டு—ஆனா சோம்பேறித்தனத்தை கொஞ்சம் குறைச்சா வேற லெவல்!",
-          "டீக்கடை தத்துவஞானி: 5 நிமிஷத்துல உலக பிரச்சனையை தீர்ப்பீங்க, ஆனா அலாரம் அடிச்சா எந்திரிக்க மாட்டீங்க!",
-          "எதுவுமே தெரியாத மாதிரி அமைதியா இருந்து, கடைசியில எல்லாரையும் ஷாக் ஆக்குற ரகம் நீங்க!"
-        ]
+        again: "வேற ஆங்கிள் / பெயர் பார்க்க ↻"
       },
       hi: {
         title: "🔮 2027 सीक्रेट भविष्यवाणी",
-        sub: "अपना नाम लिखें और जानें लोग आपके बारे में क्या सोचते हैं!",
+        sub: "शो, एनिमल, कार्टून और नॉटी 2027 कार्ड के लिए नाम लिखें!",
         placeholder: "अपना नाम लिखें...",
         btn: "मेरा कार्ड देखें ⚡",
-        wait: "आपकी किस्मत स्कैन हो रही है...",
-        badge: "🔥 2027 स्पेशल रिपोर्ट",
+        wait: "आपका वाइब स्कैन हो रहा है...",
+        scan: "शो, एनिमल और नॉटी एंगल निकाल रहे हैं",
         wa: "📲 WhatsApp पर दोस्तों को भेजें",
         copy: "📋 भविष्यवाणी कॉपी करें",
-        again: "दूसरा नाम चेक करें ↻",
-        quotes: [
-          "बाहर से एकदम सीरियस, लेकिन दिमाग में 90% टाइम खाना, नींद और ओवरथिंकिंग चलती है!",
-          "दोस्तों को करोड़पति बनने के आइडिया देते हैं, और खुद चाय से पहले बैलेंस चेक करते हैं!",
-          "2027 में अचानक बड़ा लक लगने वाला है—बस आलस थोड़ा कम करना पड़ेगा!",
-          "चाय की दुकान के असली फिलॉसफर: दुनिया की हर प्रॉब्लम का हल है, बस सुबह अलार्म से हार जाते हैं!"
-        ]
+        again: "नया एंगल / नाम देखें ↻"
       }
     };
 
-    function buildShareMessage(lang, name, quote, stats, shareUrl) {
+    function buildShareMessage(lang, name, badge, quote, stats, shareUrl) {
       const upperName = name.toUpperCase();
       if (lang === 'ta') {
-        return `👀 *${upperName}*-க்கு 2027-ல் ஒரு ரகசிய ரிப்போர்ட் வந்திருக்கு!\n"${quote}"\n(${stats})\n\n😳 உங்க பெயர் போட்டா என்ன வரும்னு பாருங்க 👇\n${shareUrl}`;
+        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 உங்க பெயர் போட்டா என்ன வரும்னு பாருங்க 👇\n${shareUrl}`;
       }
       if (lang === 'hi') {
-        return `👀 *${upperName}* की 2027 सीक्रेट फ़ाइल खुल गई!\n"${quote}"\n(${stats})\n\n😳 आपका नाम डालने पर क्या आएगा? अभी देखें 👇\n${shareUrl}`;
+        return `👀 *${upperName}* (${badge})\n"${quote}"\n(${stats})\n\n😳 आपका नाम डालने पर क्या आएगा? अभी देखें 👇\n${shareUrl}`;
       }
-      return `👀 *${upperName}*'s 2027 Secret File just got exposed:\n"${quote}"\n(${stats})\n\n😳 Wait… what does yours say for 2027? Check yours 👇\n${shareUrl}`;
+      return `👀 *${upperName}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Wait… what does yours say for 2027? Check yours 👇\n${shareUrl}`;
     }
 
     function setLang(lang, el) {
       currentLang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       el.classList.add('active');
-      const d = data[lang];
-      document.getElementById('titleTxt').innerText = d.title;
-      document.getElementById('subTxt').innerText = d.sub;
-      document.getElementById('nameInput').placeholder = d.placeholder;
-      document.getElementById('genBtn').innerText = d.btn;
-      document.getElementById('waitTitle').innerText = d.wait;
-      document.getElementById('cardBadge').innerText = d.badge;
-      document.getElementById('waShareBtn').innerText = d.wa;
-      document.getElementById('copyBtn').innerText = d.copy;
-      document.getElementById('againBtn').innerText = d.again;
+      const u = uiText[lang];
+      document.getElementById('titleTxt').innerText = u.title;
+      document.getElementById('subTxt').innerText = u.sub;
+      document.getElementById('nameInput').placeholder = u.placeholder;
+      document.getElementById('genBtn').innerText = u.btn;
+      document.getElementById('waitTitle').innerText = u.wait;
+      document.getElementById('scanLine').innerText = u.scan;
+      document.getElementById('waShareBtn').innerText = u.wa;
+      document.getElementById('copyBtn').innerText = u.copy;
+      document.getElementById('againBtn').innerText = u.again;
     }
 
     function hashName(str) {
@@ -259,22 +390,39 @@
     }
 
     function showResult(name) {
+      const cardEl = document.getElementById('resultCard');
       document.getElementById('gateBox').classList.add('hidden');
       document.getElementById('resultSection').classList.remove('hidden');
       document.getElementById('shareStatus').innerText = '';
 
-      const d = data[currentLang];
-      const h = hashName(name.toLowerCase());
-      const quote = d.quotes[h % d.quotes.length];
-      const luck = 75 + (h % 25);
-      const laziness = 60 + (h % 39);
-      const statsText = `Luck: ${luck}%  |  Laziness: ${laziness}%  |  Drama: 99%`;
+      const key = `${currentLang}:${name.toLowerCase()}`;
+      const attempt = nameSpinCount[key] || 0;
+      nameSpinCount[key] = attempt + 1;
+
+      const langAngles = angles[currentLang];
+      const baseHash = hashName(name.toLowerCase());
+
+      // Keep the name's core anchor consistent while stepping through angles on repeats
+      const angleObj = langAngles[(baseHash + attempt) % langAngles.length];
+      const lineIdx = (baseHash + Math.floor(attempt / langAngles.length)) % angleObj.lines.length;
+      const quote = angleObj.lines[lineIdx];
+
+      const luck = 72 + ((baseHash + attempt * 7) % 27);
+      const mischief = 65 + ((baseHash + attempt * 13) % 34);
+      const statsText = `Luck: ${luck}%  |  Mischief: ${mischief}%  |  Drama: 99%`;
       const shareUrl = 'https://fortune-card.ramachandran-ask.workers.dev/';
 
+      // Replay pop animation cleanly
+      cardEl.classList.remove('hidden');
+      cardEl.style.animation = 'none';
+      void cardEl.offsetWidth;
+      cardEl.style.animation = 'cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+
+      document.getElementById('cardBadge').innerText = angleObj.badge;
       document.getElementById('outName').innerText = name;
       document.getElementById('outQuote').innerText = `"${quote}"`;
       document.getElementById('outStats').innerText = statsText;
-      lastGeneratedText = buildShareMessage(currentLang, name, quote, statsText, shareUrl);
+      lastGeneratedText = buildShareMessage(currentLang, name, angleObj.badge, quote, statsText, shareUrl);
     }
 
     async function shareCard() {
