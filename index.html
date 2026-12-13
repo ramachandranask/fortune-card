@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <!-- =========================================================
        ADSTERRA POPUNDER & SOCIAL BAR PLACEHOLDER
        Paste your Adsterra Popunder & Social Bar <script> tags below
@@ -20,7 +20,6 @@
       --bg-card: #13172a;
       --gold: #e6c27a;
       --gold-dim: rgba(230, 194, 122, 0.25);
-      --gold-glow: rgba(230, 194, 122, 0.45);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent-pink: #f43f5e;
@@ -55,7 +54,6 @@
       gap: 14px;
     }
 
-    /* Top Bar */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -69,9 +67,6 @@
       font-weight: 700;
       color: var(--gold);
       letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     select.lang-select {
@@ -91,7 +86,6 @@
       color: #fff;
     }
 
-    /* Mode Tabs */
     .mode-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -121,7 +115,6 @@
       box-shadow: 0 0 15px rgba(230, 194, 122, 0.15);
     }
 
-    /* Input Panel */
     .panel {
       background: var(--bg-card);
       border: 1px solid var(--gold-dim);
@@ -162,7 +155,6 @@
       border-color: var(--gold);
     }
 
-    /* Gender Toggle */
     .gender-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -212,34 +204,32 @@
       transform: scale(0.98);
     }
 
-    /* Scanning Overlay */
     .loader-box {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 36px 20px;
+      padding: 32px 20px;
       text-align: center;
-      gap: 14px;
+      gap: 12px;
       background: var(--bg-card);
       border: 1px solid var(--gold-dim);
       border-radius: var(--radius);
     }
 
     .spinner {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border: 3px solid var(--gold-dim);
       border-top-color: var(--gold);
       border-radius: 50%;
-      animation: spin 0.9s linear infinite;
+      animation: spin 0.85s linear infinite;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* Destiny Result Card */
     .result-card {
       display: none;
       position: relative;
@@ -248,11 +238,11 @@
       border-radius: 22px;
       padding: 18px 16px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(230, 194, 122, 0.1);
-      animation: revealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: revealPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes revealPop {
-      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -276,7 +266,6 @@
       margin-top: 2px;
     }
 
-    /* Portrait Frame for Know Your Partner */
     .portrait-wrap {
       position: relative;
       width: 100%;
@@ -294,10 +283,15 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: opacity 0.4s ease;
+      opacity: 0;
+      transition: opacity 0.35s ease;
     }
 
-    .img-skeleton {
+    .portrait-wrap img.loaded {
+      opacity: 1;
+    }
+
+    .img-status {
       position: absolute;
       inset: 0;
       display: flex;
@@ -308,11 +302,15 @@
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
       color: var(--gold);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      gap: 8px;
-      padding: 12px;
+      gap: 10px;
+      padding: 16px;
       text-align: center;
+    }
+
+    .img-status.done {
+      display: none;
     }
 
     @keyframes shimmer {
@@ -320,11 +318,22 @@
       100% { background-position: -200% 0; }
     }
 
+    .retry-mini-btn {
+      background: rgba(230, 194, 122, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .match-badge {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(11, 13, 23, 0.82);
+      background: rgba(11, 13, 23, 0.84);
       backdrop-filter: blur(6px);
       border: 1px solid var(--gold);
       color: var(--gold);
@@ -332,9 +341,9 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
+      z-index: 2;
     }
 
-    /* Classic Emoji / Comparison Banner for Single, Couples, Partners */
     .classic-hero {
       text-align: center;
       padding: 16px 12px;
@@ -368,7 +377,6 @@
       margin-top: 4px;
     }
 
-    /* Details List */
     .details-list {
       display: flex;
       flex-direction: column;
@@ -394,7 +402,6 @@
       margin-bottom: 2px;
     }
 
-    /* Action Buttons */
     .share-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -436,7 +443,6 @@
       padding: 6px;
     }
 
-    /* Adsterra Native Banner Container */
     .ad-slot {
       width: 100%;
       min-height: 90px;
@@ -461,7 +467,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Header -->
     <div class="top-bar">
       <div class="brand">✨ FORTUNE CARD</div>
       <select id="langSelect" class="lang-select" aria-label="Language">
@@ -476,7 +481,6 @@
       </select>
     </div>
 
-    <!-- Mode Switcher -->
     <div class="mode-grid">
       <button class="mode-btn active" data-mode="partner">💘 <span data-i18n="modePartner">Know Partner</span></button>
       <button class="mode-btn" data-mode="couples">❤️ <span data-i18n="modeCouples">Couples</span></button>
@@ -484,7 +488,6 @@
       <button class="mode-btn" data-mode="partners">🤝 <span data-i18n="modeBusiness">Bestie / Duo</span></button>
     </div>
 
-    <!-- Input Form -->
     <div id="inputPanel" class="panel">
       <div class="input-group">
         <label id="name1Label" for="name1Input">Your Name</label>
@@ -507,39 +510,33 @@
       <button id="revealBtn" class="cta-btn">✨ <span data-i18n="revealBtn">Reveal Destiny Card</span></button>
     </div>
 
-    <!-- Animated Loading State -->
     <div id="loaderBox" class="loader-box">
       <div class="spinner"></div>
-      <div id="loaderText" style="color: var(--gold); font-weight: 600;">Reading name vibrations & destiny match...</div>
+      <div id="loaderText" style="color: var(--gold); font-weight: 600;">Matching name energy, outfit & destiny spot...</div>
     </div>
 
-    <!-- Result Card -->
     <div id="resultCard" class="result-card">
       <div class="card-header">
         <div class="card-title" id="resTitle">KNOW YOUR PARTNER</div>
         <div class="card-sub" id="resSubtitle">DESTINY MATCH</div>
       </div>
 
-      <!-- Realistic Portrait Container (Know Your Partner Mode) -->
       <div id="portraitWrap" class="portrait-wrap">
-        <div id="imgSkeleton" class="img-skeleton">
-          <span>✨ Capturing candid portrait...</span>
+        <div id="imgStatus" class="img-status">
+          <span id="imgStatusText">✨ Generating live portrait...</span>
         </div>
         <img id="partnerImg" alt="Future Partner Portrait" />
         <div class="match-badge" id="portraitScore">97% Match</div>
       </div>
 
-      <!-- Classic Mode Visual (Single / Couples / Duo) -->
       <div id="classicHero" class="classic-hero" style="display:none;">
         <div class="classic-emoji" id="classicEmoji">🦁🔥</div>
         <div id="classicDuoTitle" style="font-weight:700; font-size:1.05rem;"></div>
         <div class="score-pill" id="classicScore">96%</div>
       </div>
 
-      <!-- Dynamic Info Rows -->
       <div class="details-list" id="detailsList"></div>
 
-      <!-- Share Buttons -->
       <div class="share-actions">
         <button id="whatsappBtn" class="btn-whatsapp">📲 WhatsApp</button>
         <button id="copyBtn" class="btn-copy">🔗 Copy Link</button>
@@ -552,10 +549,6 @@
          Paste your Adsterra Native Banner container & script inside
          ========================================================= -->
     <div class="ad-slot" id="adsterra-native-slot">
-      <!-- Example:
-      <script async="async" data-cfasync="false" src="//plXXXXXXX.profitablegatecpm.com/XXXXXXXXXXXXXXXX/invoke.js"></script>
-      <div id="container-XXXXXXXXXXXXXXXX"></div>
-      -->
       <span style="font-size:0.72rem; color:#475569;">Sponsored</span>
     </div>
 
@@ -563,366 +556,184 @@
   </div>
 
   <script>
-    // =========================================================
-    // 1. MULTI-LANGUAGE UI STRINGS
-    // =========================================================
     const I18N = {
       en: {
-        modePartner: "Know Partner",
-        modeCouples: "Couples",
-        modeSingle: "Single Vibe",
-        modeBusiness: "Bestie / Duo",
-        yourName: "Your Name",
-        partnerName: "Partner / Friend Name",
-        lookingFor: "Show Future Partner As",
-        girl: "Girl",
-        boy: "Boy",
-        revealBtn: "Reveal Destiny Card",
-        scanning: "Matching name energy, outfit & destiny spot...",
-        tryAnother: "↻ Try Another Name",
+        modePartner: "Know Partner", modeCouples: "Couples", modeSingle: "Single Vibe", modeBusiness: "Bestie / Duo",
+        yourName: "Your Name", partnerName: "Partner / Friend Name", lookingFor: "Show Future Partner As",
+        girl: "Girl", boy: "Boy", revealBtn: "Reveal Destiny Card",
+        scanning: "Matching name energy, outfit & destiny spot...", tryAnother: "↻ Try Another Name",
         disclaimer: "For fun & entertainment only • Share your destiny card with friends!",
-        lblPartnerName: "Future Partner",
-        lblStyle: "Outfit & Style",
-        lblSpot: "Destiny Spot",
-        lblVibe: "Personality & Traits",
-        lblAnimal: "Spirit Duo",
-        lblPrediction: "Destiny Prediction"
+        lblPartnerName: "Future Partner", lblStyle: "Outfit & Style", lblSpot: "Destiny Spot",
+        lblVibe: "Personality & Traits", lblAnimal: "Spirit Duo", lblPrediction: "Destiny Prediction",
+        genPortrait: "Generating live portrait...", retryingPortrait: "Retrying live portrait...",
+        slowPortrait: "Server taking too long. Tap to retry.", retryBtn: "↻ Retry Live Photo"
       },
       ta: {
-        modePartner: "துணை யார்?",
-        modeCouples: "காதலர்கள்",
-        modeSingle: "சிங்கிள் வைப்",
-        modeBusiness: "நண்பர்கள்",
-        yourName: "உங்கள் பெயர்",
-        partnerName: "துணை / நண்பர் பெயர்",
-        lookingFor: "யாரை பார்க்க விரும்புகிறீர்கள்?",
-        girl: "பெண் (Girl)",
-        boy: "ஆண் (Boy)",
-        revealBtn: "விதி கார்டை திறக்கவும்",
-        scanning: "உங்கள் பெயருக்கு ஏற்ற துணையை தேடுகிறது...",
-        tryAnother: "↻ வேறு பெயர் பார்க்க",
+        modePartner: "துணை யார்?", modeCouples: "காதலர்கள்", modeSingle: "சிங்கிள் வைப்", modeBusiness: "நண்பர்கள்",
+        yourName: "உங்கள் பெயர்", partnerName: "துணை / நண்பர் பெயர்", lookingFor: "யாரை பார்க்க விரும்புகிறீர்கள்?",
+        girl: "பெண் (Girl)", boy: "ஆண் (Boy)", revealBtn: "விதி கார்டை திறக்கவும்",
+        scanning: "உங்கள் பெயருக்கு ஏற்ற துணையை தேடுகிறது...", tryAnother: "↻ வேறு பெயர் பார்க்க",
         disclaimer: "பொழுதுபோக்கிற்காக மட்டுமே • நண்பர்களுடன் பகிரவும்!",
-        lblPartnerName: "எதிர்கால துணை",
-        lblStyle: "உடை & தோற்றம்",
-        lblSpot: "சந்திக்கும் இடம்",
-        lblVibe: "குணாதிசயம்",
-        lblAnimal: "ராசி ஜோடி",
-        lblPrediction: "விதி கணிப்பு"
+        lblPartnerName: "எதிர்கால துணை", lblStyle: "உடை & தோற்றம்", lblSpot: "சந்திக்கும் இடம்",
+        lblVibe: "குணாதிசயம்", lblAnimal: "ராசி ஜோடி", lblPrediction: "விதி கணிப்பு",
+        genPortrait: "லைவ் புகைப்படம் உருவாகிறது...", retryingPortrait: "மீண்டும் முயற்சிக்கிறது...",
+        slowPortrait: "சர்வர் தாமதமாகிறது. மீண்டும் முயற்சிக்க தட்டவும்.", retryBtn: "↻ மீண்டும் முயற்சி"
       },
       hi: {
-        modePartner: "पार्टनर जानें",
-        modeCouples: "कपल्स",
-        modeSingle: "सिंगल वाइब",
-        modeBusiness: "बेस्ट फ्रेंड",
-        yourName: "आपका नाम",
-        partnerName: "पार्टनर / दोस्त का नाम",
-        lookingFor: "किसकी तस्वीर देखना चाहते हैं?",
-        girl: "लड़की (Girl)",
-        boy: "लड़का (Boy)",
-        revealBtn: "किस्मत कार्ड देखें",
-        scanning: "आपके नाम के अनुसार पार्टनर ढूंढा जा रहा है...",
-        tryAnother: "↻ दूसरा नाम आज़माएं",
+        modePartner: "पार्टनर जानें", modeCouples: "कपल्स", modeSingle: "सिंगल वाइब", modeBusiness: "बेस्ट फ्रेंड",
+        yourName: "आपका नाम", partnerName: "पार्टनर / दोस्त का नाम", lookingFor: "किसकी तस्वीर देखना चाहते हैं?",
+        girl: "लड़की (Girl)", boy: "लड़का (Boy)", revealBtn: "किस्मत कार्ड देखें",
+        scanning: "आपके नाम के अनुसार पार्टनर ढूंढा जा रहा है...", tryAnother: "↻ दूसरा नाम आज़माएं",
         disclaimer: "केवल मनोरंजन के लिए • दोस्तों के साथ शेयर करें!",
-        lblPartnerName: "भावी पार्टनर",
-        lblStyle: "पहनावा और स्टाइल",
-        lblSpot: "मुलाकात की जगह",
-        lblVibe: "स्वभाव और खासियत",
-        lblAnimal: "स्पिरिट जोड़ी",
-        lblPrediction: "भविष्यवाणी"
+        lblPartnerName: "भावी पार्टनर", lblStyle: "पहनावा और स्टाइल", lblSpot: "मुलाकात की जगह",
+        lblVibe: "स्वभाव और खासियत", lblAnimal: "स्पिरिट जोड़ी", lblPrediction: "भविष्यवाणी",
+        genPortrait: "लाइव फोटो बन रही है...", retryingPortrait: "दोबारा प्रयास जारी...",
+        slowPortrait: "सर्वर धीमा है। दोबारा कोशिश करें।", retryBtn: "↻ फिर से कोशिश करें"
       },
       te: {
-        modePartner: "పార్ట్‌నర్ ఎవరు?",
-        modeCouples: "కపుల్స్",
-        modeSingle: "సింగిల్ వైబ్",
-        modeBusiness: "బెస్ట్ ఫ్రెండ్",
-        yourName: "మీ పేరు",
-        partnerName: "పార్ట్‌నర్ / ఫ్రెండ్ పేరు",
-        lookingFor: "ఎవరిని చూడాలనుకుంటున్నారు?",
-        girl: "అమ్మాయి (Girl)",
-        boy: "అబ్బాయి (Boy)",
-        revealBtn: "డెస్టినీ కార్డ్ చూడండి",
-        scanning: "మీ పేరుకు తగ్గ పార్ట్‌నర్‌ను వెతుకుతోంది...",
-        tryAnother: "↻ మరో పేరు ప్రయత్నించండి",
+        modePartner: "పార్ట్‌నర్ ఎవరు?", modeCouples: "కపుల్స్", modeSingle: "సింగిల్ వైబ్", modeBusiness: "బెస్ట్ ఫ్రండ్",
+        yourName: "మీ పేరు", partnerName: "పార్ట్‌నర్ / ఫ్రెండ్ పేరు", lookingFor: "ఎవరిని చూడాలనుకుంటున్నారు?",
+        girl: "అమ్మాయి (Girl)", boy: "అబ్బాయి (Boy)", revealBtn: "డెస్టినీ కార్డ్ చూడండి",
+        scanning: "మీ పేరుకు తగ్గ పార్ట్‌నర్‌ను వెతుకుతోంది...", tryAnother: "↻ మరో పేరు ప్రయత్నించండి",
         disclaimer: "వినోదం కోసం మాత్రమే • స్నేహితులతో షేర్ చేయండి!",
-        lblPartnerName: "భవిష్యత్ భాగస్వామి",
-        lblStyle: "డ్రెస్సింగ్ & స్టైల్",
-        lblSpot: "కలిసే ప్రదేశం",
-        lblVibe: "వ్యక్తిత్వం",
-        lblAnimal: "స్పిరిట్ జోడీ",
-        lblPrediction: "విధి అంచనా"
+        lblPartnerName: "భవిష్యత్ భాగస్వామి", lblStyle: "డ్రెస్సింగ్ & స్టైల్", lblSpot: "కలిసే ప్రదేశం",
+        lblVibe: "వ్యక్తిత్వం", lblAnimal: "స్పిరిట్ జోడీ", lblPrediction: "విధి అంచనా",
+        genPortrait: "లైవ్ ఫోటో రూపొందుతోంది...", retryingPortrait: "మళ్లీ ప్రయత్నిస్తోంది...",
+        slowPortrait: "సర్వర్ ఆలస్యమవుతోంది. మళ్లీ ప్రయత్నించండి.", retryBtn: "↻ మళ్లీ ప్రయత్నించు"
       },
       ml: {
-        modePartner: "പങ്കാളി ആര്?",
-        modeCouples: "കപ്പിൾസ്",
-        modeSingle: "സിംഗിൾ വൈബ്",
-        modeBusiness: "ബെസ്റ്റ് ഫ്രണ്ട്",
-        yourName: "നിങ്ങളുടെ പേര്",
-        partnerName: "പങ്കാളിയുടെ / സുഹൃത്തിന്റെ പേര്",
-        lookingFor: "ആരെ കാണാനാണ് ആഗ്രഹിക്കുന്നത്?",
-        girl: "പെൺകുട്ടി (Girl)",
-        boy: "ആൺകുട്ടി (Boy)",
-        revealBtn: "ഭാഗ്യ കാർഡ് തുറക്കുക",
-        scanning: "നിങ്ങളുടെ പേരിന് ചേരുന്ന പങ്കാളിയെ തിരയുന്നു...",
-        tryAnother: "↻ മറ്റൊരു പേര് നോക്കുക",
+        modePartner: "പങ്കാളി ആര്?", modeCouples: "കപ്പിൾസ്", modeSingle: "സിംഗിൾ വൈബ്", modeBusiness: "ബെസ്റ്റ് ഫ്രണ്ട്",
+        yourName: "നിങ്ങളുടെ പേര്", partnerName: "പങ്കാളിയുടെ / സുഹൃത്തിന്റെ പേര്", lookingFor: "ആരെ കാണാനാണ് ആഗ്രഹിക്കുന്നത്?",
+        girl: "പെൺകുട്ടി (Girl)", boy: "ആൺകുട്ടി (Boy)", revealBtn: "ഭാഗ്യ കാർഡ് തുറക്കുക",
+        scanning: "നിങ്ങളുടെ പേരിന് ചേരുന്ന പങ്കാളിയെ തിരയുന്നു...", tryAnother: "↻ മറ്റൊരു പേര് നോക്കുക",
         disclaimer: "വിനോദത്തിന് വേണ്ടി മാത്രം • കൂട്ടുകാരുമായി പങ്കിടുക!",
-        lblPartnerName: "ഭാവി പങ്കാളി",
-        lblStyle: "വേഷവിധാനം & സ്റ്റൈൽ",
-        lblSpot: "കണ്ടുമുട്ടുന്ന സ്ഥലം",
-        lblVibe: "സ്വഭാവം",
-        lblAnimal: "സ്പിരിറ്റ് ജോഡി",
-        lblPrediction: "പ്രവചനം"
+        lblPartnerName: "ഭാവി പങ്കാളി", lblStyle: "വേഷവിധാനം & സ്റ്റైൽ", lblSpot: "കണ്ടുമുട്ടുന്ന സ്ഥലം",
+        lblVibe: "സ്വഭാവം", lblAnimal: "സ്പിരിറ്റ് ജോഡി", lblPrediction: "പ്രവചനം",
+        genPortrait: "ലൈവ് ഫോട്ടോ തയ്യാറാകുന്നു...", retryingPortrait: "വീണ്ടും ശ്രമിക്കുന്നു...",
+        slowPortrait: "സെർവർ വൈകുന്നു. വീണ്ടും ശ്രമിക്കുക.", retryBtn: "↻ വീണ്ടും ശ്രമിക്കുക"
       },
       kn: {
-        modePartner: "ಸಂಗಾತಿ ಯಾರು?",
-        modeCouples: "ಜೋಡಿಗಳು",
-        modeSingle: "ಸಿಂಗಲ್ ವೈಬ್",
-        modeBusiness: "ಬೆಸ್ಟ್ ಫ್ರೆಂಡ್",
-        yourName: "ನಿಮ್ಮ ಹೆಸರು",
-        partnerName: "ಸಂಗಾತಿ / ಸ್ನೇಹಿತರ ಹೆಸರು",
-        lookingFor: "ಯಾರನ್ನು ನೋಡಲು ಬಯಸುತ್ತೀರಿ?",
-        girl: "ಹುಡುಗಿ (Girl)",
-        boy: "ಹುಡುಗ (Boy)",
-        revealBtn: "ಭವಿಷ್ಯದ ಕಾರ್ಡ್ ತೆರೆಯಿರಿ",
-        scanning: "ನಿಮ್ಮ ಹೆಸರಿಗೆ ತಕ್ಕ ಸಂಗಾತಿಯನ್ನು ಹುಡುಕುತ್ತಿದೆ...",
-        tryAnother: "↻ ಬೇರೆ ಹೆಸರು ಪ್ರಯತ್ನಿಸಿ",
+        modePartner: "ಸಂಗಾತಿ ಯಾರು?", modeCouples: "ಜೋಡಿಗಳು", modeSingle: "ಸಿಂಗಲ್ ವೈಬ್", modeBusiness: "ಬೆಸ್ಟ್ ಫ್ರೆಂಡ್",
+        yourName: "ನಿಮ್ಮ ಹೆಸರು", partnerName: "ಸಂಗಾತಿ / ಸ್ನೇಹಿತರ ಹೆಸರು", lookingFor: "ಯಾರನ್ನು ನೋಡಲು ಬಯಸುತ್ತೀರಿ?",
+        girl: "ಹುಡುಗಿ (Girl)", boy: "ಹುಡುಗ (Boy)", revealBtn: "ಭವಿಷ್ಯದ ಕಾರ್ಡ್ ತೆರೆಯಿರಿ",
+        scanning: "ನಿಮ್ಮ ಹೆಸರಿಗೆ ತಕ್ಕ ಸಂಗಾತಿಯನ್ನು ಹುಡುಕುತ್ತಿದೆ...", tryAnother: "↻ ಬೇರೆ ಹೆಸರು ಪ್ರಯತ್ನಿಸಿ",
         disclaimer: "ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ • ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ!",
-        lblPartnerName: "ಭಾವಿ ಸಂಗಾತಿ",
-        lblStyle: "ಉಡುಪು ಮತ್ತು ಶೈಲಿ",
-        lblSpot: "ಭೇಟಿಯಾಗುವ ಸ್ಥಳ",
-        lblVibe: "ವ್ಯಕ್ತಿತ್ವ",
-        lblAnimal: "ಸ್ಪಿರಿಟ್ ಜೋಡಿ",
-        lblPrediction: "ಭವಿಷ್ಯವಾಣಿ"
+        lblPartnerName: "ಭಾವಿ ಸಂಗಾತಿ", lblStyle: "ಉಡುಪು ಮತ್ತು ಶೈಲಿ", lblSpot: "ಭೇಟಿಯಾಗುವ ಸ್ಥಳ",
+        lblVibe: "ವ್ಯಕ್ತಿತ್ವ", lblAnimal: "ಸ್ಪಿರಿಟ್ ಜೋಡಿ", lblPrediction: "ಭವಿಷ್ಯವಾಣಿ",
+        genPortrait: "ಲೈವ್ ಫೋಟೋ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...", retryingPortrait: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ...",
+        slowPortrait: "ಸರ್ವರ್ ನಿಧಾನವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", retryBtn: "↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
       },
       es: {
-        modePartner: "Tu Pareja Ideal",
-        modeCouples: "Parejas",
-        modeSingle: "Vibra Soltero",
-        modeBusiness: "Dúo / Amigos",
-        yourName: "Tu Nombre",
-        partnerName: "Nombre de Pareja / Amigo",
-        lookingFor: "Mostrar Pareja Como",
-        girl: "Chica",
-        boy: "Chico",
-        revealBtn: "Revelar Carta del Destino",
-        scanning: "Analizando vibración del nombre y estilo...",
-        tryAnother: "↻ Probar Otro Nombre",
+        modePartner: "Tu Pareja Ideal", modeCouples: "Parejas", modeSingle: "Vibra Soltero", modeBusiness: "Dúo / Amigos",
+        yourName: "Tu Nombre", partnerName: "Nombre de Pareja / Amigo", lookingFor: "Mostrar Pareja Como",
+        girl: "Chica", boy: "Chico", revealBtn: "Revelar Carta del Destino",
+        scanning: "Analizando vibración del nombre y estilo...", tryAnother: "↻ Probar Otro Nombre",
         disclaimer: "Solo por diversión • ¡Comparte tu carta con amigos!",
-        lblPartnerName: "Futura Pareja",
-        lblStyle: "Estilo y Atuendo",
-        lblSpot: "Lugar del Encuentro",
-        lblVibe: "Personalidad",
-        lblAnimal: "Dúo Espiritual",
-        lblPrediction: "Predicción"
+        lblPartnerName: "Futura Pareja", lblStyle: "Estilo y Atuendo", lblSpot: "Lugar del Encuentro",
+        lblVibe: "Personalidad", lblAnimal: "Dúo Espiritual", lblPrediction: "Predicción",
+        genPortrait: "Generando retrato en vivo...", retryingPortrait: "Reintentando generación...",
+        slowPortrait: "El servidor tarda mucho. Toca para reintentar.", retryBtn: "↻ Reintentar Foto"
       },
       ar: {
-        modePartner: "شريك المستقبل",
-        modeCouples: "الأزواج",
-        modeSingle: "طاقة العزوبية",
-        modeBusiness: "أفضل ثنائي",
-        yourName: "اسمك",
-        partnerName: "اسم الشريك / الصديق",
-        lookingFor: "إظهار الشريك كـ",
-        girl: "فتاة",
-        boy: "شاب",
-        revealBtn: "اكشف بطاقة القدر",
-        scanning: "جاري مطابقة طاقة الاسم والأسلوب...",
-        tryAnother: "↻ جرب اسماً آخر",
+        modePartner: "شريك المستقبل", modeCouples: "الأزواج", modeSingle: "طاقة العزوبية", modeBusiness: "أفضل ثنائي",
+        yourName: "اسمك", partnerName: "اسم الشريك / الصديق", lookingFor: "إظهار الشريك كـ",
+        girl: "فتاة", boy: "شاب", revealBtn: "اكشف بطاقة القدر",
+        scanning: "جاري مطابقة طاقة الاسم والأسلوب...", tryAnother: "↻ جرب اسماً آخر",
         disclaimer: "للترفيه فقط • شارك بطاقتك مع أصدقائك!",
-        lblPartnerName: "شريك المستقبل",
-        lblStyle: "الإطلالة والأناقة",
-        lblSpot: "مكان اللقاء",
-        lblVibe: "الشخصية",
-        lblAnimal: "الثنائي الروحي",
-        lblPrediction: "توقعات القدر"
+        lblPartnerName: "شريك المستقبل", lblStyle: "الإطلالة والأناقة", lblSpot: "مكان اللقاء",
+        lblVibe: "الشخصية", lblAnimal: "الثنائي الروحي", lblPrediction: "توقعات القدر",
+        genPortrait: "جاري إنشاء الصورة مباشرة...", retryingPortrait: "إعادة المحاولة...",
+        slowPortrait: "الخادم بطيء. اضغط لإعادة المحاولة.", retryBtn: "↻ إعادة المحاولة"
       }
     };
 
-    // =========================================================
-    // 2. CULTURAL PROFILES (COSTUMES, BACKGROUNDS & NAMES BY LANGUAGE)
-    // =========================================================
     const CULTURE_PROFILES = {
       ta: {
-        girlNames: ["Ananya", "Kavya", "Meera", "Nandini", "Divya", "Keerthi", "Aaradhya", "Shruthi"],
-        boyNames: ["Karthik", "Vikram", "Arjun", "Siddharth", "Pranav", "Harish", "Surya", "Gautam"],
+        girlNames: ["Ananya", "Kavya", "Meera", "Nandini", "Divya", "Keerthi", "Shruthi"],
+        boyNames: ["Karthik", "Vikram", "Arjun", "Siddharth", "Pranav", "Surya", "Gautam"],
         girlLooks: [
-          {
-            label: "Emerald Kanjeevaram Silk Saree & Jasmine Flowers",
-            spot: "Golden sunset walk along Marina Beach, Chennai",
-            prompt: "Candid full-length lifestyle photograph of a stylish young South Indian woman in her mid 20s wearing a vibrant emerald green Kanjeevaram silk saree with gold border and fresh jasmine flowers in her wavy hair, natural warm skin tone, laughing candidly while walking along a breezy tropical beach promenade at golden hour sunset, palm trees and ocean waves in background, shot on 35mm DSLR, natural lighting, authentic candid pose"
-          },
-          {
-            label: "Pastel Kurti, Silver Jhumkas & Denim Jacket",
-            spot: "Cozy filter-coffee courtyard cafe in Pondicherry",
-            prompt: "Candid three-quarter body photograph of a charming young Tamil woman in her 20s wearing a stylish pastel mustard cotton kurti layered with a casual denim jacket and oxidized silver jhumka earrings, warm natural brown skin tone, relaxed smile holding a brass coffee cup, sitting in a sunlit French-colonial Pondicherry courtyard cafe with bougainvillea flowers, shallow depth of field, natural photography"
-          },
-          {
-            label: "Royal Maroon Half-Saree (Pattu Pavadai)",
-            spot: "Ancient stone pillars of Mahabalipuram at dusk",
-            prompt: "Candid stylish photograph of a radiant young South Indian woman wearing a traditional maroon and gold silk half-saree lehenga, natural glowing skin texture, graceful candid pose leaning near ancient carved stone temple pillars by the coast at sunset, warm golden light, 50mm lens photography, ultra realistic"
-          }
+          { label: "Emerald Kanjeevaram Silk Saree & Jasmine", spot: "Marina Beach sunset walk, Chennai", scene: "emerald Kanjeevaram silk saree with jasmine flowers, candid beach sunset walk in Chennai, warm natural skin tone, realistic DSLR photo" },
+          { label: "Pastel Kurti, Silver Jhumkas & Denim Jacket", spot: "Sunlit courtyard cafe in Pondicherry", scene: "pastel cotton kurti and denim jacket with jhumkas, smiling candidly in a sunny Pondicherry courtyard cafe, natural skin tone, realistic photo" },
+          { label: "Maroon Silk Half-Saree", spot: "Stone pillars of Mahabalipuram at dusk", scene: "maroon silk half-saree lehenga, lively pose by Mahabalipuram stone pillars at sunset, natural warm skin tone, realistic DSLR photo" }
         ],
         boyLooks: [
-          {
-            label: "Crisp Linen Shirt & Classic White Veshti",
-            spot: "Heritage temple courtyard during evening festival lights",
-            prompt: "Candid stylish three-quarter photograph of a handsome young South Indian man in his mid 20s wearing a tailored pastel blue linen shirt and traditional crisp white silk veshti with gold border, natural warm brown skin tone, confident friendly smile, standing in a lively sunlit heritage courtyard with warm festive string lights and palm trees, shot on 35mm DSLR, natural candid photography"
-          },
-          {
-            label: "Olive Casual Jacket, Watch & Rolled Sleeves",
-            spot: "Breezy coastal road overlooking the Bay of Bengal",
-            prompt: "Candid lifestyle photograph of a stylish young Tamil man in his 20s wearing an olive green casual overshirt over a white t-shirt, leather strap watch, warm natural skin tone, leaning casually against a coastal railing with ocean waves and sunset sky behind him, wind in hair, candid genuine laugh, realistic DSLR photo"
-          },
-          {
-            label: "Royal Navy Kurta with Rolled Cuffs",
-            spot: "Rooftop terrace cafe under warm fairy lights",
-            prompt: "Candid portrait of a charismatic young South Indian man wearing a tailored navy blue cotton kurta, warm realistic skin texture, relaxed natural pose on a lively rooftop terrace cafe at twilight with warm bokeh lights and city skyline, 50mm lens, authentic lifestyle photography"
-          }
+          { label: "Crisp Linen Shirt & White Silk Veshti", spot: "Evening festival lights courtyard", scene: "pastel linen shirt and crisp white silk veshti, confident friendly pose in a lively lit courtyard, natural warm skin tone, realistic DSLR photo" },
+          { label: "Olive Overshirt & Leather Watch", spot: "Breezy coastal road by the sea", scene: "olive green overshirt and casual watch, candid smile leaning by ocean waves at sunset, natural skin tone, realistic DSLR photo" },
+          { label: "Navy Cotton Kurta with Rolled Sleeves", spot: "Rooftop terrace cafe with fairy lights", scene: "tailored navy cotton kurta, relaxed candid pose on a lively rooftop cafe terrace at dusk, natural skin tone, realistic photo" }
         ]
       },
       hi: {
-        girlNames: ["Aarohi", "Kiara", "Riya", "Anushka", "Ishita", "Sanya", "Tara", "Zoya"],
-        boyNames: ["Rohan", "Kabir", "Aryan", "Aditya", "Dev", "Vivaan", "Rehan", "Yash"],
+        girlNames: ["Aarohi", "Kiara", "Riya", "Anushka", "Ishita", "Sanya", "Tara"],
+        boyNames: ["Rohan", "Kabir", "Aryan", "Aditya", "Dev", "Vivaan", "Yash"],
         girlLooks: [
-          {
-            label: "Flowy Peach Anarkali Suit & Dupatta",
-            spot: "Pink sandstone arches of Jaipur at golden hour",
-            prompt: "Candid three-quarter lifestyle photograph of a stylish young North Indian woman in her mid 20s wearing a flowy peach embroidered Anarkali dress with a sheer dupatta catching the breeze, warm natural wheatish skin tone, joyful candid smile turning toward camera, vibrant Jaipur heritage sandstone arches and warm sunlight in background, 35mm DSLR photography, realistic"
-          },
-          {
-            label: "Oversized Beige Blazer, Jeans & Gold Hoops",
-            spot: "Lively rooftop lounge overlooking Udaipur Lake",
-            prompt: "Candid fashion lifestyle photograph of a trendy young Indian woman in her 20s wearing a chic beige blazer over a black top and high-waisted jeans, warm natural skin tone, leaning on a lakeside terrace railing in Udaipur at sunset with water and palace lights behind her, candid laugh, natural DSLR photography"
-          }
+          { label: "Flowy Peach Anarkali & Dupatta", spot: "Jaipur sandstone arches at golden hour", scene: "peach embroidered Anarkali dress, joyful candid turn in sunlit Jaipur arches, natural wheatish skin tone, realistic DSLR photo" },
+          { label: "Beige Blazer & High-Waisted Jeans", spot: "Lakeside rooftop lounge in Udaipur", scene: "beige blazer over casual top, candid laugh on Udaipur lakeside terrace at sunset, natural skin tone, realistic photo" }
         ],
         boyLooks: [
-          {
-            label: "Tailored Cream Bandhgala & Rolled Sleeves",
-            spot: "Royal palace courtyard in Udaipur at twilight",
-            prompt: "Candid stylish three-quarter photograph of a handsome young North Indian man in his mid 20s wearing a modern tailored cream linen jacket over a dark shirt, warm natural skin tone, relaxed confident pose in a lively historic palace courtyard with warm lanterns at dusk, 35mm DSLR photo, realistic"
-          },
-          {
-            label: "Classic Denim Jacket & Hoodie Street Style",
-            spot: "Bustling Hauz Khas rooftop cafe at sunset",
-            prompt: "Candid lifestyle photograph of a charismatic young Indian man in his 20s wearing a vintage blue denim jacket over a grey hoodie, natural warm skin texture, smiling candidly while leaning on a rooftop balcony rail with warm golden sunset and city lights behind him, authentic 50mm street photography"
-          }
+          { label: "Cream Linen Bandhgala Jacket", spot: "Udaipur palace courtyard at twilight", scene: "tailored cream linen jacket over dark shirt, stylish pose in lit palace courtyard at dusk, natural skin tone, realistic DSLR photo" },
+          { label: "Denim Jacket & Charcoal Hoodie", spot: "Bustling rooftop cafe at sunset", scene: "blue denim jacket over grey hoodie, candid smile on a lively sunset rooftop, natural skin tone, realistic DSLR photo" }
         ]
       },
       te: {
-        girlNames: ["Sravani", "Harika", "Pranathi", "Vaishnavi", "Tejaswi", "Niharika", "Lasya"],
-        boyNames: ["Charan", "Varun", "Nikhil", "Sai", "Karthikeya", "Abhinav", "Tarun"],
+        girlNames: ["Sravani", "Harika", "Pranathi", "Vaishnavi", "Niharika", "Lasya"],
+        boyNames: ["Charan", "Varun", "Nikhil", "Sai", "Karthikeya", "Tarun"],
         girlLooks: [
-          {
-            label: "Handloom Pochampally Ikat Saree & Silver Jewelry",
-            spot: "Sunset lakeside promenade in Hyderabad",
-            prompt: "Candid stylish three-quarter photograph of a young Telugu woman in her mid 20s wearing a vibrant handloom Pochampally Ikat silk saree and oxidized silver jewelry, natural warm brown skin tone, bright genuine smile walking along a lively lakeside promenade at sunset with warm city lights, 35mm DSLR photo"
-          }
+          { label: "Handloom Pochampally Ikat Saree", spot: "Lakeside promenade in Hyderabad at dusk", scene: "handloom Ikat silk saree and silver jewelry, bright candid walk by Hyderabad lake at sunset, natural skin tone, realistic photo" }
         ],
         boyLooks: [
-          {
-            label: "Smart Casual Checkered Overshirt & Chinos",
-            spot: "Trendy Jubilee Hills outdoor garden cafe",
-            prompt: "Candid lifestyle photograph of a handsome young Telugu man in his mid 20s wearing a smart casual unbuttoned checkered overshirt over a crew-neck tee, natural warm skin tone, relaxed pose at a lush outdoor garden cafe with warm string lights, 50mm DSLR photography"
-          }
+          { label: "Checkered Overshirt & Chinos", spot: "Garden cafe in Jubilee Hills", scene: "unbuttoned checkered overshirt over tee, relaxed pose at a lively garden cafe, natural skin tone, realistic photo" }
         ]
       },
       ml: {
-        girlNames: ["Parvathy", "Malavika", "Aparna", "Nithya", "Gopika", "Aswathy", "Meenakshi"],
-        boyNames: ["Pranav", "Nivin", "Dulquer", "Adarsh", "Roshan", "Akhil", "Gokul"],
+        girlNames: ["Parvathy", "Malavika", "Aparna", "Nithya", "Gopika", "Meenakshi"],
+        boyNames: ["Pranav", "Nivin", "Adarsh", "Roshan", "Akhil", "Gokul"],
         girlLooks: [
-          {
-            label: "Elegant Kerala Kasavu Saree with Gold Border",
-            spot: "Misty green tea gardens of Munnar at sunrise",
-            prompt: "Candid three-quarter lifestyle photograph of a graceful young Malayali woman in her mid 20s wearing an off-white Kerala Kasavu saree with gold tissue border, natural warm skin tone, joyful candid smile standing amidst lush misty green tea plantations in Munnar during soft morning sunlight, 35mm DSLR photography"
-          }
+          { label: "Kerala Kasavu Saree with Gold Border", spot: "Misty tea gardens of Munnar at sunrise", scene: "off-white Kerala Kasavu saree with gold border, joyful pose in misty Munnar tea hills at sunrise, natural skin tone, realistic photo" }
         ],
         boyLooks: [
-          {
-            label: "Crisp White Shirt & Traditional Kasavu Mundu",
-            spot: "Scenic Alleppey backwaters wooden houseboat deck",
-            prompt: "Candid stylish photograph of a handsome young Malayali man in his mid 20s wearing a crisp white linen shirt with rolled sleeves and traditional Kerala kasavu mundu, warm natural skin tone, leaning casually on a wooden boat deck overlooking palm-fringed Alleppey backwaters at sunset, realistic DSLR photography"
-          }
+          { label: "White Linen Shirt & Kasavu Mundu", spot: "Alleppey backwaters wooden deck at sunset", scene: "white linen shirt and traditional mundu, casual pose on Alleppey backwater boat deck at sunset, natural skin tone, realistic photo" }
         ]
       },
       kn: {
-        girlNames: ["Ananya", "Spoorthi", "Rachana", "Aishwarya", "Chaitra", "Sahana", "Nidhi"],
-        boyNames: ["Rakshith", "Darshan", "Prajwal", "Chetan", "Sumanth", "Yashas", "Kiran"],
+        girlNames: ["Spoorthi", "Rachana", "Aishwarya", "Chaitra", "Sahana", "Nidhi"],
+        boyNames: ["Rakshith", "Prajwal", "Chetan", "Sumanth", "Yashas", "Kiran"],
         girlLooks: [
-          {
-            label: "Mysore Silk Saree & Contemporary Blouse",
-            spot: "Tree-lined coffee estate veranda in Coorg",
-            prompt: "Candid three-quarter lifestyle photograph of a stylish young Kannadiga woman in her mid 20s wearing a rich royal blue Mysore silk saree, natural warm skin tone, genuine laugh on a misty green Coorg coffee estate veranda surrounded by lush trees and golden sunlight, 35mm DSLR photo"
-          }
+          { label: "Royal Blue Mysore Silk Saree", spot: "Coffee estate veranda in Coorg", scene: "royal blue Mysore silk saree, genuine laugh on a sunlit Coorg coffee estate veranda, natural skin tone, realistic photo" }
         ],
         boyLooks: [
-          {
-            label: "Corduroy Jacket & Casual Tee",
-            spot: "Lively Indiranagar tree-lined street cafe in Bengaluru",
-            prompt: "Candid lifestyle photograph of a stylish young Kannadiga man in his mid 20s wearing a tan corduroy jacket over a black t-shirt, natural warm skin tone, candid smile leaning outside a vibrant tree-lined Bengaluru cafe with warm bokeh lights, 50mm DSLR photo"
-          }
+          { label: "Tan Corduroy Jacket & Tee", spot: "Indiranagar street cafe in Bengaluru", scene: "tan corduroy jacket over dark tee, candid smile at a lively Bengaluru street cafe, natural skin tone, realistic photo" }
         ]
       },
       es: {
-        girlNames: ["Sofia", "Camila", "Valeria", "Lucia", "Elena", "Matea", "Isabella"],
-        boyNames: ["Mateo", "Santiago", "Diego", "Lucas", "Alejandro", "Sebastian", "Carlos"],
+        girlNames: ["Sofia", "Camila", "Valeria", "Lucia", "Elena", "Isabella"],
+        boyNames: ["Mateo", "Santiago", "Diego", "Lucas", "Alejandro", "Carlos"],
         girlLooks: [
-          {
-            label: "Breezy Linen Wrap Dress & Sun Hat",
-            spot: "Sunlit cobblestone plaza in Barcelona at golden hour",
-            prompt: "Candid three-quarter lifestyle photograph of a stylish young Spanish woman in her mid 20s wearing a breezy terracotta linen wrap dress and layered gold necklaces, natural sun-kissed skin texture, laughing candidly in a lively sunlit cobblestone plaza in Barcelona with outdoor cafes, 35mm DSLR photography"
-          }
+          { label: "Terracotta Linen Wrap Dress", spot: "Sunlit plaza in Barcelona at golden hour", scene: "terracotta linen wrap dress, candid laugh in a lively sunlit Barcelona plaza, sun-kissed skin tone, realistic DSLR photo" }
         ],
         boyLooks: [
-          {
-            label: "Open Linen Shirt & Rolled Chinos",
-            spot: "Coastal terrace overlooking the Mediterranean sunset",
-            prompt: "Candid lifestyle photograph of a handsome young Spanish man in his mid 20s wearing a relaxed white linen button-down shirt, natural sun-kissed skin texture, leaning casually on a Mediterranean coastal balcony at golden hour sunset, 50mm DSLR photography"
-          }
+          { label: "Relaxed White Linen Shirt", spot: "Mediterranean coastal terrace at sunset", scene: "white linen button-down shirt, relaxed pose on a Mediterranean sunset balcony, sun-kissed skin tone, realistic DSLR photo" }
         ]
       },
       ar: {
-        girlNames: ["Layla", "Noor", "Amira", "Zara", "Yasmin", "Salma", "Hana"],
-        boyNames: ["Tariq", "Zayd", "Omar", "Kareem", "Rami", "Amir", "Faisal"],
+        girlNames: ["Layla", "Noor", "Amira", "Zara", "Yasmin", "Hana"],
+        boyNames: ["Tariq", "Zayd", "Omar", "Kareem", "Rami", "Faisal"],
         girlLooks: [
-          {
-            label: "Flowing Silk Abaya-inspired Kaftan & Gold Accents",
-            spot: "Lantern-lit waterfront promenade at twilight",
-            prompt: "Candid three-quarter lifestyle photograph of an elegant young Arab woman in her mid 20s wearing a modern flowing emerald silk kaftan dress with subtle gold embroidery, natural warm olive skin tone, radiant smile walking along a lively lantern-lit waterfront promenade at twilight, 35mm DSLR photography"
-          }
+          { label: "Emerald Silk Kaftan with Gold Trim", spot: "Lantern-lit waterfront at twilight", scene: "emerald silk kaftan with gold embroidery, warm smile along a lit waterfront promenade at dusk, warm olive skin tone, realistic photo" }
         ],
         boyLooks: [
-          {
-            label: "Tailored Sand-Colored Blazer & Crisp Shirt",
-            spot: "Rooftop lounge overlooking glittering city skyline",
-            prompt: "Candid stylish photograph of a handsome young Arab man in his mid 20s wearing a tailored sand-beige blazer over a crisp white shirt, natural warm olive skin tone, confident friendly smile on a lively rooftop terrace at sunset with city skyline lights behind him, 50mm DSLR photo"
-          }
+          { label: "Sand-Beige Blazer & Crisp Shirt", spot: "Rooftop lounge overlooking city lights", scene: "sand-beige blazer over white shirt, confident friendly smile on a lively sunset rooftop, warm olive skin tone, realistic photo" }
         ]
       },
       en: {
-        girlNames: ["Maya", "Chloe", "Sienna", "Aria", "Hannah", "Elena", "Nora", "Tara"],
-        boyNames: ["Liam", "Noah", "Ethan", "Julian", "Leo", "Aiden", "Daniel", "Ryan"],
+        girlNames: ["Maya", "Chloe", "Sienna", "Aria", "Hannah", "Nora", "Tara"],
+        boyNames: ["Liam", "Noah", "Ethan", "Julian", "Leo", "Daniel", "Ryan"],
         girlLooks: [
-          {
-            label: "Chic Olive Oversized Jacket & Denim",
-            spot: "Sunlit outdoor bookstore cafe with string lights",
-            prompt: "Candid three-quarter lifestyle photograph of a stylish young woman in her mid 20s wearing an olive green casual jacket over a knit top and jeans, natural realistic skin texture with subtle freckles, laughing warmly while holding a coffee cup at a lively sunlit outdoor bookstore cafe with fairy lights, 35mm DSLR photography"
-          },
-          {
-            label: "Flowy Floral Sundress & Leather Crossbody",
-            spot: "Golden hour boardwalk by the ocean",
-            prompt: "Candid lifestyle photograph of a radiant young woman in her 20s wearing a flowy summer sundress, natural glowing skin tone, wind gently blowing her hair as she smiles candidly along a lively coastal boardwalk at golden hour sunset, 50mm lens, realistic photo"
-          }
+          { label: "Olive Oversized Jacket & Denim", spot: "Outdoor bookstore cafe with fairy lights", scene: "olive green casual jacket and jeans, laughing candidly at a sunlit outdoor bookstore cafe with string lights, realistic skin texture, DSLR photo" },
+          { label: "Flowy Floral Sundress", spot: "Golden hour ocean boardwalk", scene: "flowy summer sundress, genuine smile walking along a lively coastal boardwalk at sunset, natural skin tone, realistic DSLR photo" }
         ],
         boyLooks: [
-          {
-            label: "Classic Blue Denim Jacket over Charcoal Hoodie",
-            spot: "Golden hour rooftop terrace overlooking the city",
-            prompt: "Candid three-quarter lifestyle photograph of a handsome young man in his mid 20s wearing a classic blue denim jacket layered over a charcoal hoodie, natural realistic skin texture, genuine warm smile leaning against a rooftop railing at sunset with warm string lights and city skyline, 35mm DSLR photo"
-          },
-          {
-            label: "Tailored Tan Overshirt & Wristwatch",
-            spot: "Bustling European-style outdoor street cafe",
-            prompt: "Candid lifestyle photograph of a charismatic young man in his 20s wearing a smart casual tan overshirt with rolled sleeves, natural skin texture, relaxed candid pose sitting at a lively sunlit outdoor street cafe, shallow depth of field, 50mm DSLR photography"
-          }
+          { label: "Classic Denim Jacket & Hoodie", spot: "Golden hour rooftop terrace", scene: "blue denim jacket over grey hoodie, warm smile leaning by a sunset rooftop railing with city lights, realistic skin texture, DSLR photo" },
+          { label: "Tan Overshirt & Wristwatch", spot: "Lively outdoor street cafe", scene: "tan casual overshirt with rolled sleeves, relaxed candid pose at a sunny street cafe, realistic skin texture, DSLR photo" }
         ]
       }
     };
@@ -943,16 +754,8 @@
       { emoji: "🦊✨", title: "Clever Fox & Starlight", desc: "Smart, magnetic, and always one step ahead of everyone else." }
     ];
 
-    // =========================================================
-    // 3. STATE & DETERMINISTIC HASH ENGINE
-    // =========================================================
-    let state = {
-      mode: "partner",
-      lang: "en",
-      pref: "girl",
-      name1: "",
-      name2: ""
-    };
+    let state = { mode: "partner", lang: "en", pref: "girl", name1: "", name2: "" };
+    let activePortraitJob = 0;
 
     function hashString(str) {
       let h = 2166136261;
@@ -964,9 +767,6 @@
       return Math.abs(h >>> 0);
     }
 
-    // =========================================================
-    // 4. DOM ELEMENTS & UI UPDATERS
-    // =========================================================
     const langSelect = document.getElementById("langSelect");
     const modeBtns = document.querySelectorAll(".mode-btn");
     const genderBtns = document.querySelectorAll(".gender-btn");
@@ -982,7 +782,7 @@
     const loaderText = document.getElementById("loaderText");
     const resultCard = document.getElementById("resultCard");
     const partnerImg = document.getElementById("partnerImg");
-    const imgSkeleton = document.getElementById("imgSkeleton");
+    const imgStatus = document.getElementById("imgStatus");
 
     function applyTranslations() {
       const t = I18N[state.lang] || I18N.en;
@@ -1016,26 +816,78 @@
       genderBtns.forEach(b => b.classList.toggle("active", b.dataset.pref === pref));
     }
 
-    // =========================================================
-    // 5. CARD GENERATION & HYPER-REALISTIC PORTRAIT BUILDER
-    // =========================================================
+    // Dynamic portrait loader with timeout + automatic retry
+    function loadDynamicPortrait(promptText, seedNum, attempt = 1) {
+      const jobId = ++activePortraitJob;
+      const t = I18N[state.lang] || I18N.en;
+      const subject = state.pref === "girl" ? "young woman" : "young man";
+      const fullPrompt = `Three-quarter candid lifestyle photo of a ${subject}, ${promptText}`;
+
+      partnerImg.classList.remove("loaded");
+      partnerImg.removeAttribute("src");
+      imgStatus.classList.remove("done");
+      imgStatus.innerHTML = `<span>✨ ${attempt > 1 ? t.retryingPortrait : t.genPortrait}</span>`;
+
+      const currentSeed = seedNum + (attempt - 1) * 7919;
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=512&height=576&seed=${currentSeed}&nologo=true`;
+
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (settled || jobId !== activePortraitJob) return;
+        if (attempt < 2) {
+          settled = true;
+          loadDynamicPortrait(promptText, seedNum, attempt + 1);
+        } else {
+          settled = true;
+          showRetryPrompt(promptText, seedNum);
+        }
+      }, 6500);
+
+      const probe = new Image();
+      probe.onload = () => {
+        if (settled || jobId !== activePortraitJob) return;
+        settled = true;
+        clearTimeout(timer);
+        partnerImg.src = probe.src;
+        partnerImg.classList.add("loaded");
+        imgStatus.classList.add("done");
+      };
+      probe.onerror = () => {
+        if (settled || jobId !== activePortraitJob) return;
+        clearTimeout(timer);
+        if (attempt < 2) {
+          settled = true;
+          loadDynamicPortrait(promptText, seedNum, attempt + 1);
+        } else {
+          settled = true;
+          showRetryPrompt(promptText, seedNum);
+        }
+      };
+      probe.src = url;
+    }
+
+    function showRetryPrompt(promptText, seedNum) {
+      const t = I18N[state.lang] || I18N.en;
+      imgStatus.classList.remove("done");
+      imgStatus.innerHTML = `
+        <span>${t.slowPortrait}</span>
+        <button type="button" class="retry-mini-btn" id="retryPhotoBtn">${t.retryBtn}</button>
+      `;
+      document.getElementById("retryPhotoBtn").addEventListener("click", () => {
+        loadDynamicPortrait(promptText, seedNum, 1);
+      });
+    }
+
     function generateCard(skipDelay = false) {
       const n1 = name1Input.value.trim();
       const n2 = name2Input.value.trim();
 
-      if (!n1) {
-        name1Input.focus();
-        return;
-      }
-      if ((state.mode === "couples" || state.mode === "partners") && !n2) {
-        name2Input.focus();
-        return;
-      }
+      if (!n1) { name1Input.focus(); return; }
+      if ((state.mode === "couples" || state.mode === "partners") && !n2) { name2Input.focus(); return; }
 
       state.name1 = n1;
       state.name2 = n2;
 
-      // Update URL for instant shareability
       const url = new URL(window.location.href);
       url.searchParams.set("mode", state.mode);
       url.searchParams.set("lang", state.lang);
@@ -1061,11 +913,10 @@
         populateResult();
       };
 
-      if (skipDelay) {
-        render();
-      } else {
+      if (skipDelay) render();
+      else {
         loaderBox.style.display = "flex";
-        setTimeout(render, 1350);
+        setTimeout(render, 650);
       }
     }
 
@@ -1079,10 +930,8 @@
         document.getElementById("portraitWrap").style.display = "block";
         document.getElementById("classicHero").style.display = "none";
 
-        const seedStr = `${state.name1}_${state.pref}_${state.lang}`;
-        const h = hashString(seedStr);
-        const matchPct = 91 + (h % 9); // 91% - 99%
-
+        const h = hashString(`${state.name1}_${state.pref}_${state.lang}`);
+        const matchPct = 91 + (h % 9);
         const namesPool = state.pref === "girl" ? culture.girlNames : culture.boyNames;
         const looksPool = state.pref === "girl" ? culture.girlLooks : culture.boyLooks;
 
@@ -1094,29 +943,14 @@
         document.getElementById("resSubtitle").textContent = `${state.name1.toUpperCase()} • ${matchPct}% DESTINY MATCH`;
         document.getElementById("portraitScore").textContent = `💘 ${matchPct}% Match`;
 
-        // Build deterministic photorealistic portrait URL
-        imgSkeleton.style.display = "flex";
-        partnerImg.style.opacity = "0";
-        const encodedPrompt = encodeURIComponent(look.prompt);
-        const imgUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=640&height=704&seed=${h % 999999}&nologo=true&model=flux`;
-
-        partnerImg.onload = () => {
-          imgSkeleton.style.display = "none";
-          partnerImg.style.opacity = "1";
-        };
-        partnerImg.onerror = () => {
-          // Graceful fallback if network blocks AI image endpoint
-          imgSkeleton.innerHTML = `<div style="font-size:3rem;">${state.pref === "girl" ? "💃✨" : "🕺✨"}</div><div>${partnerName}</div>`;
-        };
-        partnerImg.src = imgUrl;
-
         addDetailRow(detailsList, t.lblPartnerName, `${partnerName} (${state.pref === "girl" ? t.girl : t.boy})`);
         addDetailRow(detailsList, t.lblStyle, look.label);
         addDetailRow(detailsList, t.lblSpot, look.spot);
         addDetailRow(detailsList, t.lblVibe, vibe);
 
+        loadDynamicPortrait(look.scene, h % 999999, 1);
       } else {
-        // Classic Single / Couples / Partners Mode
+        activePortraitJob++;
         document.getElementById("portraitWrap").style.display = "none";
         document.getElementById("classicHero").style.display = "block";
 
@@ -1147,15 +981,10 @@
       container.appendChild(div);
     }
 
-    // =========================================================
-    // 6. EVENT LISTENERS & URL HYDRATION
-    // =========================================================
     langSelect.addEventListener("change", (e) => {
       state.lang = e.target.value;
       applyTranslations();
-      if (resultCard.style.display === "block") {
-        populateResult();
-      }
+      if (resultCard.style.display === "block") populateResult();
     });
 
     modeBtns.forEach(btn => {
@@ -1173,6 +1002,7 @@
     revealBtn.addEventListener("click", () => generateCard(false));
 
     document.getElementById("resetBtn").addEventListener("click", () => {
+      activePortraitJob++;
       resultCard.style.display = "none";
       inputPanel.style.display = "flex";
     });
@@ -1197,7 +1027,6 @@
       }
     });
 
-    // Hydrate from shared URL parameters on load
     (function initFromURL() {
       const params = new URLSearchParams(window.location.search);
       const lang = params.get("lang");
@@ -1206,22 +1035,11 @@
       const name2 = params.get("name2");
       const pref = params.get("pref");
 
-      if (lang && I18N[lang]) {
-        state.lang = lang;
-        langSelect.value = lang;
-      }
+      if (lang && I18N[lang]) { state.lang = lang; langSelect.value = lang; }
       applyTranslations();
-
-      if (mode && ["partner", "couples", "single", "partners"].includes(mode)) {
-        setMode(mode);
-      } else {
-        setMode("partner");
-      }
-
-      if (pref && (pref === "girl" || pref === "boy")) {
-        setPref(pref);
-      }
-
+      if (mode && ["partner", "couples", "single", "partners"].includes(mode)) setMode(mode);
+      else setMode("partner");
+      if (pref && (pref === "girl" || pref === "boy")) setPref(pref);
       if (name) {
         name1Input.value = name;
         if (name2) name2Input.value = name2;
