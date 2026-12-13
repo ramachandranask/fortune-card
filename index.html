@@ -2,1362 +2,1232 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Secret Single & Couples Predictor</title>
-  <meta property="og:title" content="🔮 2027 Single & Couples Secret Predictor" />
-  <meta property="og:description" content="Check your solo 2027 vibe or test your compatibility with a partner, crush, or bestie!" />
-  <meta property="og:type" content="website" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Destiny & Fortune Card ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- =========================================================
+       ADSTERRA POPUNDER & SOCIAL BAR PLACEHOLDER
+       Paste your Adsterra Popunder & Social Bar <script> tags below
+       ========================================================= -->
+  <!-- <script type='text/javascript' src='//plXXXXXXX.profitablegatecpm.com/XX/XX/XX/XXXXXXXXXXXXXXXX.js'></script> -->
+
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    :root {
+      --bg-deep: #0b0d17;
+      --bg-card: #13172a;
+      --gold: #e6c27a;
+      --gold-dim: rgba(230, 194, 122, 0.25);
+      --gold-glow: rgba(230, 194, 122, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-pink: #f43f5e;
+      --accent-blue: #3b82f6;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      margin: 0; padding: 16px; min-height: 100vh;
-      background: linear-gradient(135deg, #120428, #2b0a4d, #0f172a);
-      color: #fff; display: flex; flex-direction: column; align-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1b2240 0%, var(--bg-deep) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 14px 40px;
       overflow-x: hidden;
     }
-    .container { width: 100%; max-width: 440px; text-align: center; }
-    .ad-box {
-      width: 100%; min-height: 60px; margin: 10px 0;
-      background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.2);
-      border-radius: 10px; display: flex; align-items: center; justify-content: center;
-      font-size: 12px; color: #94a3b8; overflow: hidden;
-    }
-    .card-panel {
-      background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.15); border-radius: 22px;
-      padding: 20px 16px; margin-top: 10px; box-shadow: 0 14px 36px rgba(0,0,0,0.45);
-      position: relative; z-index: 5;
-      animation: panelFloat 3.5s ease-in-out infinite;
-    }
-    @keyframes panelFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    h1 { font-size: 21px; margin: 0 0 6px; color: #fde047; }
-    p.sub { font-size: 13px; color: #cbd5e1; margin: 0 0 12px; }
 
-    /* Mode Switcher Tabs */
-    .mode-tabs {
-      display: flex; gap: 8px; margin-bottom: 12px;
-      background: rgba(15, 23, 42, 0.75); padding: 5px; border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.12);
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select.lang-select {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--gold-dim);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select.lang-select option {
+      background: #13172a;
+      color: #fff;
+    }
+
+    /* Mode Tabs */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
     .mode-btn {
-      flex: 1; padding: 10px 8px; border-radius: 10px; border: none;
-      background: transparent; color: #cbd5e1; font-size: 14px; font-weight: 800;
-      cursor: pointer; transition: all 0.2s ease;
-    }
-    .mode-btn.active {
-      background: linear-gradient(90deg, #f59e0b, #ec4899);
-      color: #fff; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
-    }
-
-    .lang-grid {
-      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 12px;
-    }
-    .lang-btn {
-      flex: 1 0 28%; padding: 7px 6px; border-radius: 10px; border: 1px solid #475569;
-      background: #1e293b; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-    .lang-btn:active { transform: scale(0.96); }
-    .lang-btn.active { background: #eab308; color: #000; border-color: #eab308; }
-
-    input {
-      width: 100%; padding: 13px; border-radius: 12px; border: 2px solid #475569;
-      background: #0f172a; color: #fff; font-size: 16px; text-align: center;
-      margin-bottom: 10px; outline: none; position: relative; z-index: 6;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    input:focus {
-      border-color: #fde047;
-      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.2);
-    }
-    .main-btn {
-      width: 100%; padding: 15px; border-radius: 12px; border: none;
-      background: linear-gradient(90deg, #f59e0b, #ef4444, #ec4899);
-      background-size: 200% 200%;
-      color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 6px 22px rgba(239,68,68,0.45); position: relative; z-index: 6;
-      animation: btnShimmer 3s ease infinite;
-      transition: transform 0.12s ease;
-      margin-top: 4px;
-    }
-    .main-btn:active { transform: scale(0.97); }
-    @keyframes btnShimmer {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    .hidden { display: none; }
-    #gateBox { padding: 20px 10px; }
-    .spinner {
-      width: 44px; height: 44px; border: 4px solid rgba(255,255,255,0.2);
-      border-top-color: #fde047; border-right-color: #fb7185; border-radius: 50%;
-      margin: 0 auto 14px; animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    #resultCard {
-      background: linear-gradient(145deg, #fde047, #fb923c, #ef4444);
-      color: #111; border-radius: 20px; padding: 20px 16px; margin-top: 6px;
-      text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.5);
-      animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #resultCard.duo-theme {
-      background: linear-gradient(145deg, #f472b6, #fb7185, #f59e0b);
-    }
-    @keyframes cardPopIn {
-      0% { opacity: 0; transform: scale(0.86) rotate(-2deg); }
-      70% { opacity: 1; transform: scale(1.03) rotate(0.6deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
-    }
-
-    .motion-stage {
-      position: relative;
-      height: 76px;
-      margin: 4px auto 10px;
-      border-radius: 14px;
-      background: rgba(17, 17, 17, 0.14);
-      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .runner-track {
-      position: absolute;
-      left: 0; right: 0; bottom: 8px;
-      height: 4px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(17, 17, 17, 0.45) 0px,
-        rgba(17, 17, 17, 0.45) 14px,
-        transparent 14px,
-        transparent 24px
-      );
-      animation: trackScroll 0.8s linear infinite;
-    }
-    @keyframes trackScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-24px); }
-    }
-    .actor-sprite {
-      font-size: 38px;
-      line-height: 1;
-      position: relative;
-      z-index: 2;
-      animation: livelyRun 1.1s ease-in-out infinite;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
-      white-space: nowrap;
-    }
-    @keyframes livelyRun {
-      0%   { transform: translateX(-46px) translateY(0px) rotate(-6deg) scale(1); }
-      25%  { transform: translateX(-16px) translateY(-10px) rotate(5deg) scale(1.07); }
-      50%  { transform: translateX(16px) translateY(0px) rotate(-5deg) scale(1); }
-      75%  { transform: translateX(44px) translateY(-10px) rotate(6deg) scale(1.07); }
-      100% { transform: translateX(-46px) translateY(0px) rotate(-6deg) scale(1); }
-    }
-    .spark-left, .spark-right {
-      position: absolute;
-      top: 12px;
-      font-size: 18px;
-      animation: sparkPulse 1.2s ease-in-out infinite;
-    }
-    .spark-left { left: 14px; }
-    .spark-right { right: 14px; animation-delay: 0.6s; }
-    @keyframes sparkPulse {
-      0%, 100% { transform: scale(0.85) rotate(-10deg); opacity: 0.65; }
-      50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+      gap: 6px;
     }
 
-    .badge {
-      display: inline-block; background: #111; color: #fde047;
-      padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      margin-bottom: 8px; letter-spacing: 0.4px;
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(230, 194, 122, 0.2), rgba(230, 194, 122, 0.05));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 15px rgba(230, 194, 122, 0.15);
     }
-    .res-name {
-      font-size: 22px; font-weight: 900; margin: 2px 0 8px; text-transform: uppercase;
-      letter-spacing: 0.4px; word-break: break-word;
+
+    /* Input Panel */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .res-text {
-      font-size: 16px; font-weight: 700; line-height: 1.48; margin-bottom: 14px;
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .res-stats {
-      background: rgba(255,255,255,0.92); border-radius: 12px; padding: 10px;
-      font-size: 13px; font-weight: 800; color: #1e293b;
+
+    .input-group label {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
-    .wa-btn {
-      width: 100%; padding: 15px; border-radius: 12px; border: none;
-      background: #22c55e; color: #fff; font-size: 17px; font-weight: 800;
-      margin-top: 14px; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
-      transition: transform 0.12s ease;
+
+    input[type="text"] {
+      width: 100%;
+      background: rgba(11, 13, 23, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
-    .wa-btn:active { transform: scale(0.97); }
-    .copy-btn {
-      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #94a3b8;
-      background: rgba(30, 41, 59, 0.92); color: #fff; font-size: 14px; font-weight: 700;
-      margin-top: 8px; cursor: pointer;
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
     }
-    .retry-btn {
-      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #64748b;
-      background: transparent; color: #cbd5e1; font-size: 14px; font-weight: 600;
-      margin-top: 10px; cursor: pointer;
+
+    /* Gender Toggle */
+    .gender-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .status-note {
-      font-size: 12px; color: #fde047; min-height: 18px; margin-top: 6px;
+
+    .gender-btn {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(11, 13, 23, 0.6);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gender-btn.active[data-pref="girl"] {
+      border-color: var(--accent-pink);
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+    }
+
+    .gender-btn.active[data-pref="boy"] {
+      border-color: var(--accent-blue);
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+    }
+
+    .cta-btn {
+      margin-top: 4px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f3d48f 0%, #c89d4c 100%);
+      color: #141109;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(230, 194, 122, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Scanning Overlay */
+    .loader-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      text-align: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius);
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--gold-dim);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Destiny Result Card */
+    .result-card {
+      display: none;
+      position: relative;
+      background: linear-gradient(180deg, #161b33 0%, #0f1324 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(230, 194, 122, 0.1);
+      animation: revealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes revealPop {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .card-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Portrait Frame for Know Your Partner */
+    .portrait-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: #1d2442;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.4s ease;
+    }
+
+    .img-skeleton {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(110deg, #171d36 30%, #242d52 50%, #171d36 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      gap: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .match-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 13, 23, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Classic Emoji / Comparison Banner for Single, Couples, Partners */
+    .classic-hero {
+      text-align: center;
+      padding: 16px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .classic-emoji {
+      font-size: 3.1rem;
+      margin-bottom: 6px;
+      display: inline-block;
+      animation: floatAnim 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .score-pill {
+      display: inline-block;
+      background: rgba(230, 194, 122, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    /* Details List */
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .detail-row {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .detail-label {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Action Buttons */
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-whatsapp {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: rgba(230, 194, 122, 0.15);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      width: 100%;
+      margin-top: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Adsterra Native Banner Container */
+    .ad-slot {
+      width: 100%;
+      min-height: 90px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="ad-box" id="topAdSlot">Ad Space Top</div>
-
-    <div class="card-panel">
-      <div id="inputSection">
-        <h1 id="titleTxt">🔮 2027 Single & Couples Predictor</h1>
-        <p class="sub" id="subTxt">Check your solo vibe or test chemistry with a partner, crush & bestie!</p>
-
-        <!-- SINGLE vs COUPLES/PARTNERS MODE SWITCHER -->
-        <div class="mode-tabs">
-          <button type="button" class="mode-btn active" id="singleModeBtn" onclick="setMode('single')">🧑 Single Vibe</button>
-          <button type="button" class="mode-btn" id="duoModeBtn" onclick="setMode('duo')">💑 Couples & Partners</button>
-        </div>
-
-        <div class="lang-grid">
-          <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
-          <button type="button" class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
-          <button type="button" class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
-          <button type="button" class="lang-btn" onclick="setLang('te', this)">తెలుగు</button>
-          <button type="button" class="lang-btn" onclick="setLang('ml', this)">മലയാളം</button>
-          <button type="button" class="lang-btn" onclick="setLang('kn', this)">ಕನ್ನಡ</button>
-          <button type="button" class="lang-btn" onclick="setLang('es', this)">Español</button>
-        </div>
-
-        <input type="text" id="nameInput" placeholder="Type your first name..." maxlength="24" autocomplete="off" />
-        <input type="text" id="nameInput2" class="hidden" placeholder="Partner / Crush / Bestie name..." maxlength="24" autocomplete="off" />
-        <button type="button" class="main-btn" id="genBtn" onclick="startReveal()">Reveal My Card ⚡</button>
-      </div>
-
-      <!-- PRE-RESULT GATE: Native Banner inside gateAdSlot -->
-      <div id="gateBox" class="hidden">
-        <div class="spinner"></div>
-        <h2 id="waitTitle" style="margin:0 0 8px; color:#fde047;">Scanning Your Vibe...</h2>
-        <p id="waitSub" style="font-size:14px; color:#cbd5e1;"><span id="scanLine">Cooking up your 2027 file</span> (<span id="secCount">4</span>s)</p>
-        <div class="ad-box" id="gateAdSlot" style="min-height:180px;">
-          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/266001fbe4fc3facf2085378a3cf59af"></script>
-          <div id="container-266001fbe4fc3facf2085378a3cf59af"></div>
-        </div>
-      </div>
-
-      <!-- RESULT SECTION -->
-      <div id="resultSection" class="hidden">
-        <div id="resultCard">
-          <div class="badge" id="cardBadge">🎬 REALITY SHOW EDITION</div>
-
-          <div class="motion-stage" aria-hidden="true">
-            <span class="spark-left" id="sparkLeft">✨</span>
-            <span class="actor-sprite" id="actorSprite">🎬</span>
-            <span class="spark-right" id="sparkRight">🔥</span>
-            <div class="runner-track"></div>
-          </div>
-
-          <div class="res-name" id="outName">ALEX</div>
-          <div class="res-text" id="outQuote"></div>
-          <div class="res-stats" id="outStats"></div>
-        </div>
-        <button type="button" class="wa-btn" id="waShareBtn" onclick="shareCard()">📲 Send to Friends on WhatsApp</button>
-        <button type="button" class="copy-btn" id="copyBtn" onclick="copyCardText()">📋 Copy Prediction Text</button>
-        <div class="status-note" id="shareStatus"></div>
-        <button type="button" class="retry-btn" id="againBtn" onclick="resetApp()">Try Another Name / Mode ↻</button>
-      </div>
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="brand">✨ FORTUNE CARD</div>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="ml">മലയാളം (Malayalam)</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="es">Español</option>
+        <option value="ar">العربية</option>
+      </select>
     </div>
 
-    <div class="ad-box" id="bottomAdSlot">Ad Space Bottom</div>
+    <!-- Mode Switcher -->
+    <div class="mode-grid">
+      <button class="mode-btn active" data-mode="partner">💘 <span data-i18n="modePartner">Know Partner</span></button>
+      <button class="mode-btn" data-mode="couples">❤️ <span data-i18n="modeCouples">Couples</span></button>
+      <button class="mode-btn" data-mode="single">🔮 <span data-i18n="modeSingle">Single Vibe</span></button>
+      <button class="mode-btn" data-mode="partners">🤝 <span data-i18n="modeBusiness">Bestie / Duo</span></button>
+    </div>
+
+    <!-- Input Form -->
+    <div id="inputPanel" class="panel">
+      <div class="input-group">
+        <label id="name1Label" for="name1Input">Your Name</label>
+        <input type="text" id="name1Input" placeholder="Enter your name..." maxlength="30" />
+      </div>
+
+      <div id="name2Group" class="input-group" style="display:none;">
+        <label id="name2Label" for="name2Input">Partner / Friend Name</label>
+        <input type="text" id="name2Input" placeholder="Enter their name..." maxlength="30" />
+      </div>
+
+      <div id="genderGroup" class="input-group">
+        <label data-i18n="lookingFor">Show Future Partner As</label>
+        <div class="gender-row">
+          <button type="button" class="gender-btn active" data-pref="girl">👩 <span data-i18n="girl">Girl</span></button>
+          <button type="button" class="gender-btn" data-pref="boy">👨 <span data-i18n="boy">Boy</span></button>
+        </div>
+      </div>
+
+      <button id="revealBtn" class="cta-btn">✨ <span data-i18n="revealBtn">Reveal Destiny Card</span></button>
+    </div>
+
+    <!-- Animated Loading State -->
+    <div id="loaderBox" class="loader-box">
+      <div class="spinner"></div>
+      <div id="loaderText" style="color: var(--gold); font-weight: 600;">Reading name vibrations & destiny match...</div>
+    </div>
+
+    <!-- Result Card -->
+    <div id="resultCard" class="result-card">
+      <div class="card-header">
+        <div class="card-title" id="resTitle">KNOW YOUR PARTNER</div>
+        <div class="card-sub" id="resSubtitle">DESTINY MATCH</div>
+      </div>
+
+      <!-- Realistic Portrait Container (Know Your Partner Mode) -->
+      <div id="portraitWrap" class="portrait-wrap">
+        <div id="imgSkeleton" class="img-skeleton">
+          <span>✨ Capturing candid portrait...</span>
+        </div>
+        <img id="partnerImg" alt="Future Partner Portrait" />
+        <div class="match-badge" id="portraitScore">97% Match</div>
+      </div>
+
+      <!-- Classic Mode Visual (Single / Couples / Duo) -->
+      <div id="classicHero" class="classic-hero" style="display:none;">
+        <div class="classic-emoji" id="classicEmoji">🦁🔥</div>
+        <div id="classicDuoTitle" style="font-weight:700; font-size:1.05rem;"></div>
+        <div class="score-pill" id="classicScore">96%</div>
+      </div>
+
+      <!-- Dynamic Info Rows -->
+      <div class="details-list" id="detailsList"></div>
+
+      <!-- Share Buttons -->
+      <div class="share-actions">
+        <button id="whatsappBtn" class="btn-whatsapp">📲 WhatsApp</button>
+        <button id="copyBtn" class="btn-copy">🔗 Copy Link</button>
+      </div>
+      <button id="resetBtn" class="btn-reset" data-i18n="tryAnother">↻ Try Another Name</button>
+    </div>
+
+    <!-- =========================================================
+         ADSTERRA NATIVE BANNER PLACEHOLDER
+         Paste your Adsterra Native Banner container & script inside
+         ========================================================= -->
+    <div class="ad-slot" id="adsterra-native-slot">
+      <!-- Example:
+      <script async="async" data-cfasync="false" src="//plXXXXXXX.profitablegatecpm.com/XXXXXXXXXXXXXXXX/invoke.js"></script>
+      <div id="container-XXXXXXXXXXXXXXXX"></div>
+      -->
+      <span style="font-size:0.72rem; color:#475569;">Sponsored</span>
+    </div>
+
+    <div class="disclaimer" data-i18n="disclaimer">For fun & entertainment only • Share your destiny card with friends!</div>
   </div>
 
   <script>
-    const BASE_URL = 'https://fortune-card.ramachandran-ask.workers.dev/';
-    let currentLang = 'en';
-    let currentMode = 'single'; // 'single' or 'duo'
-    let lastGeneratedText = '';
-    let revealTimer = null;
-    const spinCounts = {};
-
-    const singleAngles = {
-      en: [
-        {
-          badge: "🎬 REALITY SHOW EDITION",
-          sprites: ["🎬", "🎭"],
-          sparks: ["✨", "🔥"],
-          lines: [
-            "Cast as the main character of a chaotic reality show—always 'just watching the drama' while secretly stirring the pot.",
-            "If 2027 were a reality show, you'd be the one everyone keeps in the house because your reactions are pure comedy."
-          ]
-        },
-        {
-          badge: "🐾 ANIMAL COMPARISON",
-          sprites: ["🐈", "🐼"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "Spirit animal: a dramatic cat knocking things off the table just to see who reacts—then acting innocent.",
-            "Spirit animal: a sleepy panda with sudden 2 AM zoomies—zero energy at 9 AM, full chaos after midnight."
-          ]
-        },
-        {
-          badge: "🧸 CARTOON & APOLOGY EDITION",
-          sprites: ["🧸", "😜"],
-          sparks: ["💫", "🥺"],
-          lines: [
-            "Cartoon energy: Tom & Jerry level mischief, followed by a puppy-eyed 'Sorry na 🥺' that melts everyone in 3 seconds.",
-            "Your 2027 apology style: 'I didn't mean it like that… okay maybe a little bit, come here 😂'—and somehow you still win."
-          ]
-        },
-        {
-          badge: "😂 JOKE & FUN EDITION",
-          sprites: ["🤣", "🤡"],
-          sparks: ["🎉", "😂"],
-          lines: [
-            "2027 forecast: 80% great plans, 15% forgetting why you walked into the room, and 5% accidental genius.",
-            "Warning: in 2027 you may laugh at a joke nobody said yet and then blame Wi-Fi."
-          ]
-        },
-        {
-          badge: "😈 NAUGHTY & TEASING EDITION",
-          sprites: ["😈", "😉"],
-          sparks: ["👀", "🔥"],
-          lines: [
-            "Innocent face, naughty thoughts—in 2027 people will ask 'How do you look so sweet while planning trouble?' 👀",
-            "Dangerous combo of sweet smile and bold teasing—2027 is going to have a lot of blush-worthy moments 😉"
-          ]
-        }
-      ],
-      ta: [
-        {
-          badge: "🎬 ஷோ & சீன் எடிஷன்",
-          sprites: ["🎬", "🎭"],
-          sparks: ["✨", "🔥"],
-          lines: [
-            "2027 ஒரு ரியாலிட்டி ஷோவா இருந்தா, 'நான் சும்மா தான் வேடிக்கை பார்த்தேன்'னு சொல்லிக்கிட்டே கதையை திருப்புற ஆள் நீங்க!",
-            "சீரியல் வில்லன்-வில்லி கூட உங்க ரியாக்ஷன் முன்னாடி தோத்துடும்—அந்த அளவுக்கு எக்ஸ்பிரஷன் கிங்/குயின்!"
-          ]
-        },
-        {
-          badge: "🐾 அனிமல் கம்பேரிசன்",
-          sprites: ["🐈", "🐶"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "உங்க அனிமல் வைப்: பகல்ல தூங்குற பூனை மாதிரி அமைதியா இருந்து, நைட் 12 மணிக்கு ஃபுல் ஆக்டிவ் ஆகுற ரகம்!",
-            "பார்க்க அப்பாவியா இருக்கிற குட்டி நாய் மாதிரி, ஆனா கடிச்சா வலிக்கும்—2027-ல ஜாக்கிரதை!"
-          ]
-        },
-        {
-          badge: "🧸 கார்ட்டூன் & சாரி எடிஷன்",
-          sprites: ["🧸", "😜"],
-          sparks: ["💫", "🥺"],
-          lines: [
-            "டாம் & ஜெர்ரி மாதிரி குறும்பு பண்ணிட்டு, கடைசியில ஒரு கியூட் 'சாரிப்பா 🥺' போட்டா எல்லாரும் சிரிச்சிருவாங்க!",
-            "2027-ல உங்க சாரி ஸ்டைல்: 'தெரியாம பண்ணிட்டேன்… சரி கொஞ்சம் தெரிஞ்சே தான், கோபப்படாதே 😂'!"
-          ]
-        },
-        {
-          badge: "😂 ஜோக் & ஃபன் எடிஷன்",
-          sprites: ["🤣", "🤪"],
-          sparks: ["🎉", "😂"],
-          lines: [
-            "2027 ரிப்போர்ட்: ஃப்ரிட்ஜ் திறந்து எதுக்கு வந்தோம்னு மறக்குறதுலயும் ஒரு ஸ்டைல் இருக்கு—அது உங்க கிட்ட தான் இருக்கு!",
-            "2027-ல நீங்க ஒரு ஜோக் சொல்ல, மத்தவங்க 'என்னடா இது?'னு முழிக்கிற சீன் நிச்சயம் உண்டு!"
-          ]
-        },
-        {
-          badge: "😈 நாட்டி & டீசிங் எடிஷன்",
-          sprites: ["😈", "😉"],
-          sparks: ["👀", "🔥"],
-          lines: [
-            "பார்க்க சாந்தமான முகம், உள்ளுக்குள்ள ஃபுல் குறும்பு—2027-ல 'இப்படி சிரிச்சிக்கிட்டே வம்பு இழுக்குறியே'னு எல்லாரும் சொல்வாங்க 👀",
-            "ஸ்வீட்டான பேச்சும், நாட்டியான கமெண்டும் சேர்ந்து 2027-ல பல பேரை வெட்கப்பட வைக்க போறீங்க 😉"
-          ]
-        }
-      ],
-      hi: [
-        {
-          badge: "🎬 शो & ड्रामा एडिशन",
-          sprites: ["🎬", "🎭"],
-          sparks: ["✨", "🔥"],
-          lines: [
-            "2027 अगर कोई शो होता तो आप होते—'मैं तो बस देख रहा था' बोलते-बोलते पूरा सीन पलटने वाले खिलाड़ी!",
-            "आपकी एक्सप्रेशन टाइमिंग इतनी तगड़ी है कि सीरियस मीटिंग में भी लोग हंस-हंस के लोटपोट हो जाएं!"
-          ]
-        },
-        {
-          badge: "🐾 एनिमल कंपैरिजन",
-          sprites: ["🐱", "🐶"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "आपका एनिमल वाइब: दिन में आलसी बिल्ली और रात को 2 बजे फुल एनर्जी वाला मूड!",
-            "बाहर से भोला-भाला पपी, लेकिन मूड आए तो फुल मस्ती—2027 में आपका स्वैग अलग ही लेवल पर है!"
-          ]
-        },
-        {
-          badge: "🧸 कार्टून & सॉरी एडिशन",
-          sprites: ["🧸", "😜"],
-          sparks: ["💫", "🥺"],
-          lines: [
-            "टॉम एंड जेरी जैसी शरारत करके, आखिर में 'सॉरी यार 🥺' बोलकर सबका दिल जीतने की कला आप में है!",
-            "2027 में आपकी सॉरी: 'गलती से हो गया… अच्छा थोड़ा जानबूझ के भी, अब हंस भी दे 😂'!"
-          ]
-        },
-        {
-          badge: "😂 जोक & फन एडिशन",
-          sprites: ["🤣", "🤪"],
-          sparks: ["🎉", "😂"],
-          lines: [
-            "2027 की रिपोर्ट: फ्रिज खोलकर भूल जाना कि क्या लेने आए थे—ये टैलेंट सिर्फ आपके पास है!",
-            "2027 में आप ऐसा जोक मारेंगे कि सामने वाला 5 सेकंड तक सोचेगा—'अरे कहना क्या चाहते हो?'"
-          ]
-        },
-        {
-          badge: "😈 नॉटी & टीज़िंग एडिशन",
-          sprites: ["😈", "😉"],
-          sparks: ["👀", "🔥"],
-          lines: [
-            "चेहरे पर मासूमियत और दिमाग में फुल नॉटी प्लान—2027 में लोग कहेंगे 'इतना मासूम बनके छेड़ते क्यों हो?' 👀",
-            "मीठी बातें और हल्की-सी नॉटी छेड़खानी—2027 में आपके चर्चे खूब होने वाले हैं 😉"
-          ]
-        }
-      ],
-      te: [
-        {
-          badge: "🎬 షో & డ్రామా ఎడిషన్",
-          sprites: ["🎬", "🎭"],
-          sparks: ["✨", "🔥"],
-          lines: [
-            "2027 ఒక రియాలిటీ షో అయితే, 'నేను ఊరికే చూస్తున్నా' అంటూ మొత్తం సీన్ మార్చేసే ప్లేయర్ మీరే!",
-            "మీ ఎక్స్‌ప్రెషన్స్ చూసి సీరియస్ మూడ్‌లో ఉన్నవాళ్లు కూడా నవ్వి నవ్వి పడిపోతారు!"
-          ]
-        },
-        {
-          badge: "🐾 యానిమల్ కంపారిజన్",
-          sprites: ["🐱", "🐶"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "మీ యానిమల్ వైబ్: పగలు నిద్రపోయే పిల్లిలా ఉండి, రాత్రి 12 తర్వాత ఫుల్ జోష్‌లో ఉండే రకం!",
-            "బయటికి అమాయక పప్పీలా కనిపిస్తారు, కానీ సరదా వస్తే ఫుల్ అల్లరి—2027లో మీ స్టైలే వేరు!"
-          ]
-        },
-        {
-          badge: "🧸 కార్టూన్ & సారీ ఎడిషన్",
-          sprites: ["🧸", "😜"],
-          sparks: ["💫", "🥺"],
-          lines: [
-            "టామ్ & జెర్రీలా అల్లరి చేసి, చివర్లో ఒక క్యూట్ 'సారీ రా 🥺' చెబితే అందరూ కరిగిపోతారు!",
-            "2027లో మీ సారీ: 'తెలియకుండా అయిపోయింది… సరే కొంచెం తెలిసేలే, ఇప్పుడు నవ్వు 😂'!"
-          ]
-        },
-        {
-          badge: "😂 జోక్ & ఫన్ ఎడిషన్",
-          sprites: ["🤣", "🤪"],
-          sparks: ["🎉", "😂"],
-          lines: [
-            "2027 రిపోర్ట్: ఫ్రిజ్ తీసి ఎందుకు వచ్చామో మర్చిపోయే స్టైల్ మీకే సొంతం!",
-            "2027లో మీరు వేసే జోక్‌కి జనాలు 5 సెకన్లు ఆగి 'అరే ఏమంటున్నావు?' అని ఆలోచిస్తారు!"
-          ]
-        },
-        {
-          badge: "😈 నాటీ & టీజింగ్ ఎడిషన్",
-          sprites: ["😈", "😉"],
-          sparks: ["👀", "🔥"],
-          lines: [
-            "అమాయకమైన ముఖం, లోపల ఫుల్ నాటీ ప్లాన్—2027లో 'ఇలా నవ్వుతూ ఏడిపిస్తావేంటి?' అంటారు 👀",
-            "తీపి మాటలు, చిలిపి టీజింగ్—2027లో మీ గురించి చాలా కబుర్లు వినిపిస్తాయి 😉"
-          ]
-        }
-      ],
-      ml: [
-        {
-          badge: "🎬 ഷോ & സീൻ എഡിഷൻ",
-          sprites: ["🎬", "🎭"],
-          sparks: ["✨", "🔥"],
-          lines: [
-            "2027 ഒരു റിയാലിറ്റി ഷോ ആണെങ്കിൽ, 'ഞാൻ വെറുതെ കണ്ടോണ്ടിരുന്നതാ' എന്ന് പറഞ്ഞ് കളി മാറ്റുന്ന ആൾ നിങ്ങളാണ്!",
-            "നിങ്ങളുടെ എക്സ്പ്രഷൻ കണ്ടാൽ സീരിയസ് ആയിരിക്കുന്നവരും ചിരിച്ച് മറിയും!"
-          ]
-        },
-        {
-          badge: "🐾 അനിമൽ കമ്പാരിസൺ",
-          sprites: ["🐱", "🐶"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "നിങ്ങളുടെ അനിമൽ വൈബ്: പകൽ ഉറങ്ങുന്ന പൂച്ചയെപ്പോലെ ശാന്തമായിട്ട് രാത്രി 12-ന് ഫുൾ ആക്ടീവ് ആകുന്ന ടൈപ്പ്!",
-            "കാണാൻ പാവം പപ്പി പോലെ തോന്നും, പക്ഷേ തമാശയ്ക്ക് ഇറങ്ങിയാൽ ഫുൾ കലപില!"
-          ]
-        },
-        {
-          badge: "🧸 കാർട്ടൂൺ & സോറി എഡിഷൻ",
-          sprites: ["🧸", "😜"],
-          sparks: ["💫", "🥺"],
-          lines: [
-            "ടോം & ജെറി പോലെ കുറുമ്പ് കാണിച്ച് അവസാനം ഒരു ക്യൂട്ട് 'സോറി ചേട്ടാ/അളിയാ 🥺' പറഞ്ഞാൽ എല്ലാവരും വീഴും!",
-            "2027-ലെ നിങ്ങളുടെ സോറി: 'അറിയാതെ പറ്റിയതാ… ശരി കുറച്ച് അറിഞ്ഞിട്ട് തന്നെയാ, ഇനി ചിരിക്ക് 😂'!"
-          ]
-        },
-        {
-          badge: "😂 ജോക്ക് & ഫൺ എഡിഷൻ",
-          sprites: ["🤣", "🤪"],
-          sparks: ["🎉", "😂"],
-          lines: [
-            "2027 റിപ്പോർട്ട്: ഫ്രിഡ്ജ് തുറന്നിട്ട് എന്തിനാ വന്നതെന്ന് മറക്കുന്ന സ്കിൽ നിങ്ങൾക്ക് തന്നെയാണ്!",
-            "2027-ൽ നിങ്ങൾ പറയുന്ന ജോക്ക് കേട്ട് ആളുകൾ 'ഇതെന്ത് തമാശ?' എന്ന് നോക്കി നിൽക്കും!"
-          ]
-        },
-        {
-          badge: "😈 നോട്ടി & ടീസേഴ്സ് എഡിഷൻ",
-          sprites: ["😈", "😉"],
-          sparks: ["👀", "🔥"],
-          lines: [
-            "നിഷ്കളങ്കമായ മുഖവും ഉള്ളിൽ ഫുൾ നോട്ടി പ്ലാനും—2027-ൽ 'ഇങ്ങനെ ചിരിച്ച് കളിപ്പിക്കല്ലേ' എന്ന് പറയും 👀",
-            "മധുരമുള്ള വാക്കും കുറുമ്പ് കളിയാക്കലും—2027-ൽ നിങ്ങൾ തന്നെയാണ് താരം 😉"
-          ]
-        }
-      ],
-      kn: [
-        {
-          badge: "🎬 ಶೋ & ಡ್ರಾಮಾ ಎಡಿಷನ್",
-          sprites: ["🎬", "🎭"],
-          sparks: ["✨", "🔥"],
-          lines: [
-            "2027 ಒಂದು ರಿಯಾಲಿಟಿ ಶೋ ಆದ್ರೆ, 'ನಾನು ಸುಮ್ನೆ ನೋಡ್ತಾ ಇದ್ದೆ' ಅಂತಾನೇ ಕಥೆ ಬದಲಾಯಿಸೋ ಪ್ಲೇಯರ್ ನೀವೇ!",
-            "ನಿಮ್ಮ ಎಕ್ಸ್‌ಪ್ರೆಷನ್ ನೋಡಿ ಸೀರಿಯಸ್ ಆಗಿರೋರೂ ನಕ್ಕು ನಕ್ಕು ಸುಸ್ತಾಗ್ತಾರೆ!"
-          ]
-        },
-        {
-          badge: "🐾 ಅನಿಮಲ್ ಕಂಪ್ಯಾರಿಸನ್",
-          sprites: ["🐱", "🐶"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "ನಿಮ್ಮ ಅನಿಮಲ್ ವೈಬ್: ಹಗಲು ನಿದ್ದೆ ಮಾಡೋ ಬೆಕ್ಕಿನ ತರ ಇದ್ದು, ರಾತ್ರಿ 12ಕ್ಕೆ ಫುಲ್ ಆಕ್ಟಿವ್ ಆಗೋ ಟೈಪ್!",
-            "ಹೊರಗೆ ಮುಗ್ಧ ಪಪ್ಪಿ ತರ ಕಾಣ್ತೀರಾ, ಆದ್ರೆ ತಮಾಷೆ ಶುರು ಮಾಡಿದ್ರೆ ಸಖತ್ ಮಜಾ!"
-          ]
-        },
-        {
-          badge: "🧸 ಕಾರ್ಟೂನ್ & ಸಾರಿ ಎಡಿಷನ್",
-          sprites: ["🧸", "😜"],
-          sparks: ["💫", "🥺"],
-          lines: [
-            "ಟಾಮ್ & ಜೆರ್ರಿ ತರ ತುಂಟಾಟ ಮಾಡಿ, ಕೊನೆಯಲ್ಲಿ ಒಂದು ಕ್ಯೂಟ್ 'ಸಾರಿ ಕಣೋ 🥺' ಹಾಕಿದ್ರೆ ಎಲ್ಲರೂ ಕರಗ್ತಾರೆ!",
-            "2027ರಲ್ಲಿ ನಿಮ್ಮ ಸಾರಿ: 'ಗೊತ್ತಿಲ್ಲದೆ ಆಗೋಯ್ತು… ಸರಿ ಸ್ವಲ್ಪ ಗೊತ್ತಿದ್ದೇ, ಈಗ ನಗು 😂'!"
-          ]
-        },
-        {
-          badge: "😂 ಜೋಕ್ & ಫನ್ ಎಡಿಷನ್",
-          sprites: ["🤣", "🤪"],
-          sparks: ["🎉", "😂"],
-          lines: [
-            "2027 ರಿಪೋರ್ಟ್: ಫ್ರಿಡ್ಜ್ ಓಪನ್ ಮಾಡಿ ಯಾಕೆ ಬಂದ್ವಿ ಅಂತ ಮರೆಯೋ ಟ್ಯಾಲೆಂಟ್ ನಿಮ್ಮಲ್ಲೇ ಇದೆ!",
-            "2027ರಲ್ಲಿ ನೀವು ಹೇಳೋ ಜೋಕ್‌ಗೆ ಜನ 5 ಸೆಕೆಂಡ್ 'ಏನು ಹೇಳ್ತಾ ಇದ್ದಾರೆ?' ಅಂತ ಯೋಚಿಸ್ತಾರೆ!"
-          ]
-        },
-        {
-          badge: "😈 ನಾಟಿ & ಟೀಸಿಂಗ್ ಎಡಿಷನ್",
-          sprites: ["😈", "😉"],
-          sparks: ["👀", "🔥"],
-          lines: [
-            "ಮುಗ್ಧ ಮುಖ, ಒಳಗೆ ಫುಲ್ ನಾಟಿ ಪ್ಲಾನ್—2027ರಲ್ಲಿ 'ಹೀಗೆ ನಗ್ತಾ ಯಾಕೆ ರೇಗಿಸ್ತೀಯ?' ಅಂತಾರೆ 👀",
-            "ಸಿಹಿ ಮಾತು ಮತ್ತು ತುಂಟಾಟದ ಕಾಲೆಳೆಯೋದು—2027ರಲ್ಲಿ ನಿಮ್ಮದೇ ಹವಾ 😉"
-          ]
-        }
-      ],
-      es: [
-        {
-          badge: "🎬 EDICIÓN REALITY SHOW",
-          sprites: ["🎬", "🎭"],
-          sparks: ["✨", "🔥"],
-          lines: [
-            "Si 2027 fuera un reality show, serías el que dice 'yo solo estaba mirando' mientras arma todo el drama.",
-            "Con tus reacciones en 2027, hasta las reuniones serias se vuelven pura comedia."
-          ]
-        },
-        {
-          badge: "🐾 COMPARACIÓN ANIMAL",
-          sprites: ["🐱", "🐼"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "Tu espíritu animal: un gato dramático que tira cosas para ver quién reacciona y luego se hace el inocente.",
-            "Modo panda dormilón de día y modo energía máxima a las 2 de la madrugada."
-          ]
-        },
-        {
-          badge: "🧸 CARICATURA & PERDÓN",
-          sprites: ["🧸", "😜"],
-          sparks: ["💫", "🥺"],
-          lines: [
-            "Travesuras nivel Tom y Jerry seguidas de un 'perdón 🥺' que derrite a cualquiera en segundos.",
-            "Tu estilo de disculpa en 2027: 'no fue así… bueno, un poquito sí, ven acá 😂'."
-          ]
-        },
-        {
-          badge: "😂 CHISTE & DIVERSIÓN",
-          sprites: ["🤣", "🤪"],
-          sparks: ["🎉", "😂"],
-          lines: [
-            "Pronóstico 2027: 80% grandes planes, 15% olvidar a qué entraste a la cocina y 5% genialidad pura.",
-            "En 2027 podrías reírte de un chiste que nadie contó y culpar al Wi-Fi."
-          ]
-        },
-        {
-          badge: "😈 EDICIÓN TRAVIESA",
-          sprites: ["😈", "😉"],
-          sparks: ["👀", "🔥"],
-          lines: [
-            "Cara de ángel y mente traviesa—en 2027 te preguntarán cómo te ves tan dulce planeando líos 👀",
-            "Sonrisa dulce y bromas atrevidas: 2027 viene cargado de momentos para sonrojarse 😉"
-          ]
-        }
-      ]
-    };
-
-    const duoAngles = {
-      en: [
-        {
-          badge: "💑 COUPLES & CRUSH EDITION",
-          sprites: ["💑", "💘"],
-          sparks: ["💖", "✨"],
-          lines: [
-            "Dangerous chemistry! One starts the teasing, the other blushes and pretends to be angry for 10 seconds 😉",
-            "2027 duo forecast: endless late-night talks, shared snacks, and secret glances nobody else catches 👀"
-          ]
-        },
-        {
-          badge: "🐾 ANIMAL DUO EDITION",
-          sprites: ["🐈‍⬛🐕", "🐼🦊"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "Classic golden retriever + sassy cat combo—one has non-stop excitement, the other acts cool but loves every minute.",
-            "Two playful pandas sharing one braincell in 2027—zero logic, maximum laughs!"
-          ]
-        },
-        {
-          badge: "🧸 TOM & JERRY PARTNERS",
-          sprites: ["🧸💥", "😜🤝"],
-          sparks: ["💫", "😂"],
-          lines: [
-            "You two fight over the smallest things and team up 5 minutes later against everyone else 😂",
-            "One makes the trouble, the other delivers the cute 'Sorry na 🥺'—unstoppable 2027 duo!"
-          ]
-        },
-        {
-          badge: "😈 NAUGHTY PARTNER VIBE",
-          sprites: ["😈😉", "🔥👀"],
-          sparks: ["🌶️", "💋"],
-          lines: [
-            "Too much naughty energy in one pair—when you two whisper and laugh, everyone knows trouble is coming 👀",
-            "Sweet in public, super cheeky in private—2027 is going to be spicy for this duo 😉"
-          ]
-        },
-        {
-          badge: "🎬 BLOCKBUSTER JODI",
-          sprites: ["🎬🌟", "🍿🎭"],
-          sparks: ["🏆", "🔥"],
-          lines: [
-            "If 2027 had an award for Most Entertaining Pair, you two would win without even trying!",
-            "One look between you two is enough to start laughing in the middle of a serious room 😂"
-          ]
-        }
-      ],
-      ta: [
-        {
-          badge: "💑 கப்பிள்ஸ் & கிரஷ் எடிஷன்",
-          sprites: ["💑", "💘"],
-          sparks: ["💖", "✨"],
-          lines: [
-            "செம கெமிஸ்ட்ரி! ஒருவர் வம்பு இழுக்க, இன்னொருவர் கோபப்படுற மாதிரி நடிச்சு சிரிச்சிடுவாங்க 😉",
-            "2027 ஜோடி ரிப்போர்ட்: நைட் லேட் சாட்டிங், சீக்ரெட் லுக்ஸ், ஃபுல் ரொமான்ஸ் & ஃபன் வைப் 👀"
-          ]
-        },
-        {
-          badge: "🐾 அனிமல் ஜோடி எடிஷன்",
-          sprites: ["🐈🐕", "🐼🦊"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "ஒருத்தர் எனர்ஜிடிக் பப்பி, இன்னொருத்தர் கூல் பூனை—ஆனா சேர்ந்துட்டா 2027-ல செம கலாட்டா!",
-            "ரெண்டு பேருக்கும் சேர்த்து ஒரே மூளை தான் போல—லாஜிக் கம்மி, சிரிப்பு ஜாஸ்தி 😂"
-          ]
-        },
-        {
-          badge: "🧸 டாம் & ஜெர்ரி பார்ட்னர்ஸ்",
-          sprites: ["🧸💥", "😜🤝"],
-          sparks: ["💫", "😂"],
-          lines: [
-            "சின்ன விஷயத்துக்கு சண்டை போட்டு, 5 நிமிஷத்துல மத்தவங்களை ஓட்ட ஒண்ணா சேர்ந்துடுவீங்க 😂",
-            "ஒருத்தர் குறும்பு பண்ண, இன்னொருத்தர் 'சாரிப்பா 🥺' போட்டு சமாளிக்கிற சூப்பர் பார்ட்னர்ஸ்!"
-          ]
-        },
-        {
-          badge: "😈 நாட்டி பார்ட்னர் வைப்",
-          sprites: ["😈😉", "🔥👀"],
-          sparks: ["🌶️", "💋"],
-          lines: [
-            "ரெண்டு பேரும் சேர்ந்து ரகசியமா சிரிச்சாலே ஏதோ நாட்டி பிளான் ஓடுதுன்னு அர்த்தம் 👀",
-            "வெளியில சாது, உள்ளுக்குள்ள ஃபுல் குறும்பு—2027-ல உங்க ஜோடிக்கு செம ஹவா 😉"
-          ]
-        },
-        {
-          badge: "🎬 பிளாக்பஸ்டர் ஜோடி",
-          sprites: ["🎬🌟", "🍿🎭"],
-          sparks: ["🏆", "🔥"],
-          lines: [
-            "2027-ல பெஸ்ட் என்டர்டெயினிங் ஜோடி அவார்டு கொடுத்தா, கண்ணை மூடிட்டு உங்களுக்கு தான்!",
-            "சீரியஸான இடத்துல கூட ஒருத்தரை ஒருத்தர் பார்த்துக்கிட்டாலே சிரிப்பு வெடிச்சிடும் 😂"
-          ]
-        }
-      ],
-      hi: [
-        {
-          badge: "💑 कपल्स & क्रश एडिशन",
-          sprites: ["💑", "💘"],
-          sparks: ["💖", "✨"],
-          lines: [
-            "कमाल की केमिस्ट्री! एक छेड़ता है और दूसरा गुस्से का नाटक करके 10 सेकंड में हंस देता है 😉",
-            "2027 जोड़ी रिपोर्ट: देर रात तक बातें, सीक्रेट इशारे और फुल मस्ती वाला कनेक्शन 👀"
-          ]
-        },
-        {
-          badge: "🐾 एनिमल जोड़ी एडिशन",
-          sprites: ["🐱🐶", "🐼🦊"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "एक फुल एनर्जी वाला पपी और दूसरा कूल बिल्ली—साथ मिल जाएं तो 2027 में धमाल पक्का!",
-            "दोनों के पास मिलाकर एक ही ब्रेनसेल है—लॉजिक कम, हंसी अनलिमिटेड 😂"
-          ]
-        },
-        {
-          badge: "🧸 टॉम & जेरी पार्टनर्स",
-          sprites: ["🧸💥", "😜🤝"],
-          sparks: ["💫", "😂"],
-          lines: [
-            "छोटी बात पर लड़ते हैं और 5 मिनट बाद पूरी दुनिया के खिलाफ एक टीम बन जाते हैं 😂",
-            "एक शरारत करता है, दूसरा क्यूट 'सॉरी यार 🥺' बोलकर सब संभाल लेता है!"
-          ]
-        },
-        {
-          badge: "😈 नॉटी पार्टनर वाइब",
-          sprites: ["😈😉", "🔥👀"],
-          sparks: ["🌶️", "💋"],
-          lines: [
-            "जब आप दोनों धीरे से हंसते हैं तो सबको समझ आ जाता है कि कोई नॉटी प्लान बन रहा है 👀",
-            "बाहर से स्वीट, अंदर से फुल शरारती—2027 में इस जोड़ी के चर्चे खूब होंगे 😉"
-          ]
-        },
-        {
-          badge: "🎬 ब्लॉकबस्टर जोड़ी",
-          sprites: ["🎬🌟", "🍿🎭"],
-          sparks: ["🏆", "🔥"],
-          lines: [
-            "2027 में सबसे मजेदार जोड़ी का अवॉर्ड मिले तो बिना शक आप दोनों ही जीतेंगे!",
-            "सीरियस माहौल में भी एक-दूसरे को देखते ही हंसी छूट जाती है 😂"
-          ]
-        }
-      ],
-      te: [
-        {
-          badge: "💑 కపుల్స్ & క్రష్ ఎడిషన్",
-          sprites: ["💑", "💘"],
-          sparks: ["💖", "✨"],
-          lines: [
-            "సూపర్ కెమిస్ట్రీ! ఒకరు ఏడిపిస్తే, మరొకరు కోపం నటించి 10 సెకన్లలో నవ్వేస్తారు 😉",
-            "2027 జోడీ రిపోర్ట్: లేట్ నైట్ కబుర్లు, సీక్రెట్ లుక్స్, ఫుల్ ఫన్ & రొమాన్స్ వైబ్ 👀"
-          ]
-        },
-        {
-          badge: "🐾 యానిమల్ జోడీ ఎడిషన్",
-          sprites: ["🐱🐶", "🐼🦊"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "ఒకరు ఫుల్ ఎనర్జీ పప్పీ, మరొకరు కూల్ పిల్లి—ఇద్దరూ కలిస్తే 2027లో రచ్చ రచ్చే!",
-            "ఇద్దరికీ కలిపి ఒకే బ్రెయిన్ సెల్ ఉంది—లాజిక్ తక్కువ, నవ్వులు ఎక్కువ 😂"
-          ]
-        },
-        {
-          badge: "🧸 టామ్ & జెర్రీ పార్ట్‌నర్స్",
-          sprites: ["🧸💥", "😜🤝"],
-          sparks: ["💫", "😂"],
-          lines: [
-            "చిన్న విషయాలకు గొడవపడి, 5 నిమిషాల్లో మళ్లీ ఒక్కటై అందరినీ ఆటపట్టిస్తారు 😂",
-            "ఒకరు అల్లరి చేస్తే, మరొకరు క్యూట్ 'సారీ రా 🥺' చెప్పి మేనేజ్ చేసే బెస్ట్ పార్ట్‌నర్స్!"
-          ]
-        },
-        {
-          badge: "😈 నాటీ పార్ట్‌నర్ వైబ్",
-          sprites: ["😈😉", "🔥👀"],
-          sparks: ["🌶️", "💋"],
-          lines: [
-            "మీ ఇద్దరూ గుసగుసలాడుతూ నవ్వితే ఏదో నాటీ ప్లాన్ జరుగుతోందని అందరికీ అర్థమైపోతుంది 👀",
-            "బయటికి స్వీట్, లోపల ఫుల్ చిలిపి—2027లో మీ జోడీ హవా మామూలుగా ఉండదు 😉"
-          ]
-        },
-        {
-          badge: "🎬 బ్లాక్‌బస్టర్ జోడీ",
-          sprites: ["🎬🌟", "🍿🎭"],
-          sparks: ["🏆", "🔥"],
-          lines: [
-            "2027లో మోస్ట్ ఎంటర్‌టైనింగ్ జోడీ అవార్డ్ ఇస్తే కచ్చితంగా మీ ఇద్దరికే వస్తుంది!",
-            "సీరియస్ చోట కూడా ఒకరినొకరు చూసుకుంటే చాలు నవ్వు ఆగదు 😂"
-          ]
-        }
-      ],
-      ml: [
-        {
-          badge: "💑 കപ്പിൾസ് & ക്രഷ് എഡിഷൻ",
-          sprites: ["💑", "💘"],
-          sparks: ["💖", "✨"],
-          lines: [
-            "കിടിലൻ കെമിസ്ട്രി! ഒരാൾ കളിയാക്കുമ്പോൾ മറ്റേയാൾ പിണക്കം നടിച്ച് 10 സെക്കൻഡിൽ ചിരിക്കും 😉",
-            "2027 ജോഡി റിപ്പോർട്ട്: ലേറ്റ് നൈറ്റ് ചാറ്റിംഗ്, സീക്രട്ട് നോട്ടങ്ങൾ, ഫുൾ ഫൺ വൈബ് 👀"
-          ]
-        },
-        {
-          badge: "🐾 അനിമൽ ജോഡി എഡിഷൻ",
-          sprites: ["🐱🐶", "🐼🦊"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "ഒരാൾ ഫുൾ എനർജി പപ്പി, മറ്റേയാൾ കൂൾ പൂച്ച—രണ്ടും കൂടിയാൽ 2027-ൽ പൊളിക്കും!",
-            "രണ്ടുപേർക്കും കൂടി ഒരൊറ്റ ബ്രെയിൻ സെൽ മാത്രമേ ഉള്ളൂ—ചിരിക്ക് ഒരു കുറവുമില്ല 😂"
-          ]
-        },
-        {
-          badge: "🧸 ടോം & ജെറി പാർട്ണേഴ്സ്",
-          sprites: ["🧸💥", "😜🤝"],
-          sparks: ["💫", "😂"],
-          lines: [
-            "ചെറിയ കാര്യത്തിന് വഴക്കിട്ട് 5 മിനിറ്റിനുള്ളിൽ ഒന്നായി മറ്റുള്ളവരെ കളിയാക്കുന്ന ടീം 😂",
-            "ഒരാൾ കുറുമ്പ് കാണിക്കുമ്പോൾ മറ്റേയാൾ 'സോറി 🥺' പറഞ്ഞ് രക്ഷിക്കുന്ന സൂപ്പർ പാർട്ണേഴ്സ്!"
-          ]
-        },
-        {
-          badge: "😈 നോട്ടി പാർട്ണർ വൈബ്",
-          sprites: ["😈😉", "🔥👀"],
-          sparks: ["🌶️", "💋"],
-          lines: [
-            "നിങ്ങൾ രണ്ടുപേരും രഹസ്യമായി ചിരിച്ചാൽ തന്നെ എന്തോ നോട്ടി പ്ലാൻ ഉണ്ടെന്ന് ഉറപ്പാണ് 👀",
-            "പുറത്ത് പാവം, ഉള്ളിൽ ഫുൾ കുറുമ്പ്—2027-ൽ നിങ്ങളുടെ ജോഡി സൂപ്പർ ഹിറ്റ് 😉"
-          ]
-        },
-        {
-          badge: "🎬 ബ്ലോക്ക്ബസ്റ്റർ ജോഡി",
-          sprites: ["🎬🌟", "🍿🎭"],
-          sparks: ["🏆", "🔥"],
-          lines: [
-            "2027-ലെ ബെസ്റ്റ് എന്റർടൈനിംഗ് ജോഡി അവാർഡ് നിങ്ങൾക്കു തന്നെ!",
-            "സീരിയസ് ആയിരിക്കുന്ന സ്ഥലത്ത് പോലും പരസ്പരം നോക്കിയാൽ ചിരി പൊട്ടും 😂"
-          ]
-        }
-      ],
-      kn: [
-        {
-          badge: "💑 ಕಪಲ್ಸ್ & ಕ್ರಶ್ ಎಡಿಷನ್",
-          sprites: ["💑", "💘"],
-          sparks: ["💖", "✨"],
-          lines: [
-            "ಸಖತ್ ಕೆಮಿಸ್ಟ್ರಿ! ಒಬ್ಬರು ರೇಗಿಸಿದ್ರೆ ಇನ್ನೊಬ್ಬರು ಕೋಪ ನಟಿಸಿ 10 ಸೆಕೆಂಡ್‌ನಲ್ಲಿ ನಗ್ತಾರೆ 😉",
-            "2027 ಜೋಡಿ ರಿಪೋರ್ಟ್: ಲೇಟ್ ನೈಟ್ ಮಾತುಗಳು, ಸೀಕ್ರೆಟ್ ಲುಕ್ಸ್, ಫುಲ್ ಮಜಾ ವೈಬ್ 👀"
-          ]
-        },
-        {
-          badge: "🐾 ಅನಿಮಲ್ ಜೋಡಿ ಎಡಿಷನ್",
-          sprites: ["🐱🐶", "🐼🦊"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "ಒಬ್ಬರು ಫುಲ್ ಎನರ್ಜಿ ಪಪ್ಪಿ, ಇನ್ನೊಬ್ಬರು ಕೂಲ್ ಬೆಕ್ಕು—ಇಬ್ಬರೂ ಸೇರಿದ್ರೆ 2027ರಲ್ಲಿ ಧಮಾಲ್!",
-            "ಇಬ್ಬರಿಗೂ ಸೇರಿ ಒಂದೇ ಬ್ರೈನ್ ಸೆಲ್ ಇದೆ—ಲಾಜಿಕ್ ಕಡಿಮೆ, ನಗು ಜಾಸ್ತಿ 😂"
-          ]
-        },
-        {
-          badge: "🧸 ಟಾಮ್ & ಜೆರ್ರಿ ಪಾರ್ಟ್‌ನರ್ಸ್",
-          sprites: ["🧸💥", "😜🤝"],
-          sparks: ["💫", "😂"],
-          lines: [
-            "ಸಣ್ಣ ವಿಷಯಕ್ಕೆ ಜಗಳ ಆಡಿ 5 ನಿಮಿಷದಲ್ಲಿ ಒಂದಾಗಿ ಬೇರೆಯವರ ಕಾಲೆಳೆಯೋ ಜೋಡಿ 😂",
-            "ಒಬ್ಬರು ತುಂಟಾಟ ಮಾಡಿದ್ರೆ, ಇನ್ನೊಬ್ಬರು ಕ್ಯೂಟ್ 'ಸಾರಿ 🥺' ಹೇಳಿ ಸಂಭಾಳಿಸ್ತಾರೆ!"
-          ]
-        },
-        {
-          badge: "😈 ನಾಟಿ ಪಾರ್ಟ್‌ನರ್ ವೈಬ್",
-          sprites: ["😈😉", "🔥👀"],
-          sparks: ["🌶️", "💋"],
-          lines: [
-            "ನೀವಿಬ್ಬರೂ ಪಿಸುಗುಟ್ಟಿ ನಕ್ಕರೆ ಏನೋ ನಾಟಿ ಪ್ಲಾನ್ ನಡೀತಿದೆ ಅಂತ ಎಲ್ಲರಿಗೂ ಗೊತ್ತಾಗುತ್ತೆ 👀",
-            "ಹೊರಗೆ ಸ್ವೀಟ್, ಒಳಗೆ ಫುಲ್ ತುಂಟಾಟ—2027ರಲ್ಲಿ ನಿಮ್ಮ ಜೋಡಿ ಹವಾ 😉"
-          ]
-        },
-        {
-          badge: "🎬 ಬ್ಲಾಕ್‌ಬಸ್ಟರ್ ಜೋಡಿ",
-          sprites: ["🎬🌟", "🍿🎭"],
-          sparks: ["🏆", "🔥"],
-          lines: [
-            "2027ರ ಬೆಸ್ಟ್ ಎಂಟರ್‌ಟೈನಿಂಗ್ ಜೋಡಿ ಅವಾರ್ಡ್ ನಿಮಗೇ ಫಿಕ್ಸ್!",
-            "ಸೀರಿಯಸ್ ಜಾಗದಲ್ಲೂ ಒಬ್ಬರನ್ನೊಬ್ಬರು ನೋಡಿದ್ರೆ ಸಾಕು ನಗು ತಡೆಯೋಕೆ ಆಗಲ್ಲ 😂"
-          ]
-        }
-      ],
-      es: [
-        {
-          badge: "💑 EDICIÓN PAREJAS & CRUSH",
-          sprites: ["💑", "💘"],
-          sparks: ["💖", "✨"],
-          lines: [
-            "¡Química peligrosa! Uno empieza las bromas y el otro finge enojo por 10 segundos antes de reírse 😉",
-            "Pronóstico 2027: charlas hasta madrugada, miradas cómplices y cero aburrimiento 👀"
-          ]
-        },
-        {
-          badge: "🐾 DÚO ANIMAL",
-          sprites: ["🐱🐶", "🐼🦊"],
-          sparks: ["🐾", "⚡"],
-          lines: [
-            "Combinación clásica de perrito hiperactivo y gato elegante: juntos son puro caos divertido en 2027.",
-            "Dos pandas compartiendo una sola neurona: poca lógica y risas infinitas 😂"
-          ]
-        },
-        {
-          badge: "🧸 TOM Y JERRY",
-          sprites: ["🧸💥", "😜🤝"],
-          sparks: ["💫", "😂"],
-          lines: [
-            "Pelean por tonterías y a los 5 minutos hacen equipo contra todo el mundo 😂",
-            "Uno arma el lío y el otro pone cara de 'perdón 🥺'—dúo imparable en 2027."
-          ]
-        },
-        {
-          badge: "😈 VIBRA TRAVIESA",
-          sprites: ["😈😉", "🔥👀"],
-          sparks: ["🌶️", "💋"],
-          lines: [
-            "Cuando ustedes dos se ríen en secreto, todos saben que viene travesura 👀",
-            "Tiernos en público y súper atrevidos en privado: 2027 viene picante para este dúo 😉"
-          ]
-        },
-        {
-          badge: "🎬 PAREJA DE PELÍCULA",
-          sprites: ["🎬🌟", "🍿🎭"],
-          sparks: ["🏆", "🔥"],
-          lines: [
-            "Si hubiera premio al dúo más divertido de 2027, ganarían sin esfuerzo.",
-            "Les basta mirarse en un lugar serio para soltar la carcajada 😂"
-          ]
-        }
-      ]
-    };
-
-    const uiText = {
+    // =========================================================
+    // 1. MULTI-LANGUAGE UI STRINGS
+    // =========================================================
+    const I18N = {
       en: {
-        title: "🔮 2027 Single & Couples Predictor",
-        sub: "Check your solo vibe or test chemistry with a partner, crush & bestie!",
-        singleTab: "🧑 Single Vibe",
-        duoTab: "💑 Couples & Partners",
-        p1: "Type your first name...",
-        p2: "Partner / Crush / Bestie name...",
-        btnSingle: "Reveal My Card ⚡",
-        btnDuo: "Check Pair Vibe 💘",
-        wait: "Scanning Your Vibe...",
-        scanSingle: "Matching show, animal & naughty angle",
-        scanDuo: "Calculating chemistry, mischief & duo vibe",
-        waSingle: "📲 Send to Friends on WhatsApp",
-        waDuo: "📲 Send to Partner / Friend on WhatsApp",
-        copy: "📋 Copy Prediction Text",
-        again: "Try Another Name / Mode ↻"
+        modePartner: "Know Partner",
+        modeCouples: "Couples",
+        modeSingle: "Single Vibe",
+        modeBusiness: "Bestie / Duo",
+        yourName: "Your Name",
+        partnerName: "Partner / Friend Name",
+        lookingFor: "Show Future Partner As",
+        girl: "Girl",
+        boy: "Boy",
+        revealBtn: "Reveal Destiny Card",
+        scanning: "Matching name energy, outfit & destiny spot...",
+        tryAnother: "↻ Try Another Name",
+        disclaimer: "For fun & entertainment only • Share your destiny card with friends!",
+        lblPartnerName: "Future Partner",
+        lblStyle: "Outfit & Style",
+        lblSpot: "Destiny Spot",
+        lblVibe: "Personality & Traits",
+        lblAnimal: "Spirit Duo",
+        lblPrediction: "Destiny Prediction"
       },
       ta: {
-        title: "🔮 2027 சிங்கிள் & கப்பிள்ஸ் கணிப்பு",
-        sub: "உங்க சோலோ வைப் அல்லது பார்ட்னர் / கிரஷ் / பெஸ்டி கெமிஸ்ட்ரி பாருங்க!",
-        singleTab: "🧑 சிங்கிள் வைப்",
-        duoTab: "💑 கப்பிள்ஸ் & பார்ட்னர்ஸ்",
-        p1: "உங்கள் பெயரை டைப் செய்யவும்...",
-        p2: "பார்ட்னர் / கிரஷ் / நண்பர் பெயர்...",
-        btnSingle: "என் கார்டை காட்டு ⚡",
-        btnDuo: "ஜோடி பொருத்தம் பார் 💘",
-        wait: "உங்கள் வைப் ஸ்கேன் ஆகுது...",
-        scanSingle: "ஷோ, அனிமல் & நாட்டி மேட்ச் பார்க்கிறோம்",
-        scanDuo: "ஜோடி கெமிஸ்ட்ரி & குறும்பு ஸ்கோர் கணக்கிடுகிறோம்",
-        waSingle: "📲 வாட்ஸ்அப்பில் நண்பர்களுக்கு அனுப்பு",
-        waDuo: "📲 பார்ட்னர் / நண்பருக்கு வாட்ஸ்அப்பில் அனுப்பு",
-        copy: "📋 கருத்தை காப்பி செய்",
-        again: "வேறு பெயர் / மோடு பார்க்க ↻"
+        modePartner: "துணை யார்?",
+        modeCouples: "காதலர்கள்",
+        modeSingle: "சிங்கிள் வைப்",
+        modeBusiness: "நண்பர்கள்",
+        yourName: "உங்கள் பெயர்",
+        partnerName: "துணை / நண்பர் பெயர்",
+        lookingFor: "யாரை பார்க்க விரும்புகிறீர்கள்?",
+        girl: "பெண் (Girl)",
+        boy: "ஆண் (Boy)",
+        revealBtn: "விதி கார்டை திறக்கவும்",
+        scanning: "உங்கள் பெயருக்கு ஏற்ற துணையை தேடுகிறது...",
+        tryAnother: "↻ வேறு பெயர் பார்க்க",
+        disclaimer: "பொழுதுபோக்கிற்காக மட்டுமே • நண்பர்களுடன் பகிரவும்!",
+        lblPartnerName: "எதிர்கால துணை",
+        lblStyle: "உடை & தோற்றம்",
+        lblSpot: "சந்திக்கும் இடம்",
+        lblVibe: "குணாதிசயம்",
+        lblAnimal: "ராசி ஜோடி",
+        lblPrediction: "விதி கணிப்பு"
       },
       hi: {
-        title: "🔮 2027 सिंगल & कपल्स प्रेडिक्टर",
-        sub: "अपना सोलो वाइब या पार्टनर, क्रश और बेस्टी के साथ केमिस्ट्री देखें!",
-        singleTab: "🧑 सिंगल वाइब",
-        duoTab: "💑 कपल्स & पार्टनर्स",
-        p1: "अपना नाम लिखें...",
-        p2: "पार्टनर / क्रश / दोस्त का नाम...",
-        btnSingle: "मेरा कार्ड देखें ⚡",
-        btnDuo: "जोड़ी वाइब देखें 💘",
-        wait: "आपका वाइब स्कैन हो रहा है...",
-        scanSingle: "शो, एनिमल और नॉटी एंगल निकाल रहे हैं",
-        scanDuo: "जोड़ी की केमिस्ट्री और शरारत स्कैन हो रही है",
-        waSingle: "📲 WhatsApp पर दोस्तों को भेजें",
-        waDuo: "📲 पार्टनर / दोस्त को WhatsApp पर भेजें",
-        copy: "📋 भविष्यवाणी कॉपी करें",
-        again: "नया नाम / मोड देखें ↻"
+        modePartner: "पार्टनर जानें",
+        modeCouples: "कपल्स",
+        modeSingle: "सिंगल वाइब",
+        modeBusiness: "बेस्ट फ्रेंड",
+        yourName: "आपका नाम",
+        partnerName: "पार्टनर / दोस्त का नाम",
+        lookingFor: "किसकी तस्वीर देखना चाहते हैं?",
+        girl: "लड़की (Girl)",
+        boy: "लड़का (Boy)",
+        revealBtn: "किस्मत कार्ड देखें",
+        scanning: "आपके नाम के अनुसार पार्टनर ढूंढा जा रहा है...",
+        tryAnother: "↻ दूसरा नाम आज़माएं",
+        disclaimer: "केवल मनोरंजन के लिए • दोस्तों के साथ शेयर करें!",
+        lblPartnerName: "भावी पार्टनर",
+        lblStyle: "पहनावा और स्टाइल",
+        lblSpot: "मुलाकात की जगह",
+        lblVibe: "स्वभाव और खासियत",
+        lblAnimal: "स्पिरिट जोड़ी",
+        lblPrediction: "भविष्यवाणी"
       },
       te: {
-        title: "🔮 2027 సింగిల్ & కపుల్స్ ప్రిడిక్టర్",
-        sub: "మీ సోలో వైబ్ లేదా పార్ట్‌నర్, క్రష్ & బెస్టీతో కెమిస్ట్రీ చూడండి!",
-        singleTab: "🧑 సింగిల్ వైబ్",
-        duoTab: "💑 కపుల్స్ & పార్ట్‌నర్స్",
-        p1: "మీ పేరు టైప్ చేయండి...",
-        p2: "పార్ట్‌నర్ / క్రష్ / ఫ్రెండ్ పేరు...",
-        btnSingle: "నా కార్డ్ చూపించు ⚡",
-        btnDuo: "జోడీ వైబ్ చూడు 💘",
-        wait: "మీ వైబ్ స్కాన్ అవుతోంది...",
-        scanSingle: "షో, యానిమల్ & నాటీ యాంగిల్ చూస్తున్నాం",
-        scanDuo: "జోడీ కెమిస్ట్రీ & అల్లరి స్కోర్ లెక్కిస్తున్నాం",
-        waSingle: "📲 WhatsApp లో ఫ్రెండ్స్‌కి పంపండి",
-        waDuo: "📲 పార్ట్‌నర్ / ఫ్రెండ్‌కి WhatsApp లో పంపండి",
-        copy: "📋 టెక్స్ట్ కాపీ చేయండి",
-        again: "మరో పేరు / మోడ్ చూడండి ↻"
+        modePartner: "పార్ట్‌నర్ ఎవరు?",
+        modeCouples: "కపుల్స్",
+        modeSingle: "సింగిల్ వైబ్",
+        modeBusiness: "బెస్ట్ ఫ్రెండ్",
+        yourName: "మీ పేరు",
+        partnerName: "పార్ట్‌నర్ / ఫ్రెండ్ పేరు",
+        lookingFor: "ఎవరిని చూడాలనుకుంటున్నారు?",
+        girl: "అమ్మాయి (Girl)",
+        boy: "అబ్బాయి (Boy)",
+        revealBtn: "డెస్టినీ కార్డ్ చూడండి",
+        scanning: "మీ పేరుకు తగ్గ పార్ట్‌నర్‌ను వెతుకుతోంది...",
+        tryAnother: "↻ మరో పేరు ప్రయత్నించండి",
+        disclaimer: "వినోదం కోసం మాత్రమే • స్నేహితులతో షేర్ చేయండి!",
+        lblPartnerName: "భవిష్యత్ భాగస్వామి",
+        lblStyle: "డ్రెస్సింగ్ & స్టైల్",
+        lblSpot: "కలిసే ప్రదేశం",
+        lblVibe: "వ్యక్తిత్వం",
+        lblAnimal: "స్పిరిట్ జోడీ",
+        lblPrediction: "విధి అంచనా"
       },
       ml: {
-        title: "🔮 2027 സിംഗിൾ & കപ്പിൾസ് പ്രെഡിക്ടർ",
-        sub: "നിങ്ങളുടെ സോളോ വൈബ് അല്ലെങ്കിൽ പാർട്ണർ / ക്രഷ് കെമിസ്ട്രി നോക്കൂ!",
-        singleTab: "🧑 സിംഗിൾ വൈബ്",
-        duoTab: "💑 കപ്പിൾസ് & പാർട്ണേഴ്സ്",
-        p1: "നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക...",
-        p2: "പാർട്ണർ / ക്രഷ് / കൂട്ടുകാരന്റെ പേര്...",
-        btnSingle: "എന്റെ കാർഡ് കാണൂ ⚡",
-        btnDuo: "ജോഡി വൈബ് നോക്കൂ 💘",
-        wait: "നിങ്ങളുടെ വൈബ് സ്കാൻ ചെയ്യുന്നു...",
-        scanSingle: "ഷോ, അനിമൽ & നോട്ടി ആംഗിൾ നോക്കുന്നു",
-        scanDuo: "ജോഡി കെമിസ്ട്രിയും കുറുമ്പും നോക്കുന്നു",
-        waSingle: "📲 WhatsApp-ൽ കൂട്ടുകാർക്ക് അയക്കൂ",
-        waDuo: "📲 പാർട്ണർക്ക് / കൂട്ടുകാരന് WhatsApp-ൽ അയക്കൂ",
-        copy: "📋 ടെക്സ്റ്റ് കോപ്പി ചെയ്യൂ",
-        again: "മറ്റൊരു പേര് / മോഡ് നോക്കൂ ↻"
+        modePartner: "പങ്കാളി ആര്?",
+        modeCouples: "കപ്പിൾസ്",
+        modeSingle: "സിംഗിൾ വൈബ്",
+        modeBusiness: "ബെസ്റ്റ് ഫ്രണ്ട്",
+        yourName: "നിങ്ങളുടെ പേര്",
+        partnerName: "പങ്കാളിയുടെ / സുഹൃത്തിന്റെ പേര്",
+        lookingFor: "ആരെ കാണാനാണ് ആഗ്രഹിക്കുന്നത്?",
+        girl: "പെൺകുട്ടി (Girl)",
+        boy: "ആൺകുട്ടി (Boy)",
+        revealBtn: "ഭാഗ്യ കാർഡ് തുറക്കുക",
+        scanning: "നിങ്ങളുടെ പേരിന് ചേരുന്ന പങ്കാളിയെ തിരയുന്നു...",
+        tryAnother: "↻ മറ്റൊരു പേര് നോക്കുക",
+        disclaimer: "വിനോദത്തിന് വേണ്ടി മാത്രം • കൂട്ടുകാരുമായി പങ്കിടുക!",
+        lblPartnerName: "ഭാവി പങ്കാളി",
+        lblStyle: "വേഷവിധാനം & സ്റ്റൈൽ",
+        lblSpot: "കണ്ടുമുട്ടുന്ന സ്ഥലം",
+        lblVibe: "സ്വഭാവം",
+        lblAnimal: "സ്പിരിറ്റ് ജോഡി",
+        lblPrediction: "പ്രവചനം"
       },
       kn: {
-        title: "🔮 2027 ಸಿಂಗಲ್ & ಕಪಲ್ಸ್ ಪ್ರೆಡಿಕ್ಟರ್",
-        sub: "ನಿಮ್ಮ ಸೋಲೋ ವೈಬ್ ಅಥವಾ ಪಾರ್ಟ್‌ನರ್, ಕ್ರಶ್ & ಬೆಸ್ಟಿ ಕೆಮಿಸ್ಟ್ರಿ ನೋಡಿ!",
-        singleTab: "🧑 ಸಿಂಗಲ್ ವೈಬ್",
-        duoTab: "💑 ಕಪಲ್ಸ್ & ಪಾರ್ಟ್‌ನರ್ಸ್",
-        p1: "ನಿಮ್ಮ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ...",
-        p2: "ಪಾರ್ಟ್‌ನರ್ / ಕ್ರಶ್ / ಫ್ರೆಂಡ್ ಹೆಸರು...",
-        btnSingle: "ನನ್ನ ಕಾರ್ಡ್ ತೋರಿಸಿ ⚡",
-        btnDuo: "ಜೋಡಿ ವೈಬ್ ನೋಡಿ 💘",
-        wait: "ನಿಮ್ಮ ವೈಬ್ ಸ್ಕ್ಯಾನ್ ಆಗ್ತಿದೆ...",
-        scanSingle: "ಶೋ, ಅನಿಮಲ್ & ನಾಟಿ ಆಂಗಲ್ ನೋಡ್ತಿದ್ದೇವೆ",
-        scanDuo: "ಜೋಡಿ ಕೆಮಿಸ್ಟ್ರಿ ಮತ್ತು ತುಂಟಾಟ ನೋಡ್ತಿದ್ದೇವೆ",
-        waSingle: "📲 WhatsApp ನಲ್ಲಿ ಫ್ರೆಂಡ್ಸ್‌ಗೆ ಕಳುಹಿಸಿ",
-        waDuo: "📲 ಪಾರ್ಟ್‌ನರ್ / ಫ್ರೆಂಡ್‌ಗೆ WhatsApp ಕಳುಹಿಸಿ",
-        copy: "📋 ಟೆಕ್ಸ್ಟ್ ಕಾಪಿ ಮಾಡಿ",
-        again: "ಬೇರೆ ಹೆಸರು / ಮೋಡ್ ನೋಡಿ ↻"
+        modePartner: "ಸಂಗಾತಿ ಯಾರು?",
+        modeCouples: "ಜೋಡಿಗಳು",
+        modeSingle: "ಸಿಂಗಲ್ ವೈಬ್",
+        modeBusiness: "ಬೆಸ್ಟ್ ಫ್ರೆಂಡ್",
+        yourName: "ನಿಮ್ಮ ಹೆಸರು",
+        partnerName: "ಸಂಗಾತಿ / ಸ್ನೇಹಿತರ ಹೆಸರು",
+        lookingFor: "ಯಾರನ್ನು ನೋಡಲು ಬಯಸುತ್ತೀರಿ?",
+        girl: "ಹುಡುಗಿ (Girl)",
+        boy: "ಹುಡುಗ (Boy)",
+        revealBtn: "ಭವಿಷ್ಯದ ಕಾರ್ಡ್ ತೆರೆಯಿರಿ",
+        scanning: "ನಿಮ್ಮ ಹೆಸರಿಗೆ ತಕ್ಕ ಸಂಗಾತಿಯನ್ನು ಹುಡುಕುತ್ತಿದೆ...",
+        tryAnother: "↻ ಬೇರೆ ಹೆಸರು ಪ್ರಯತ್ನಿಸಿ",
+        disclaimer: "ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ • ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ!",
+        lblPartnerName: "ಭಾವಿ ಸಂಗಾತಿ",
+        lblStyle: "ಉಡುಪು ಮತ್ತು ಶೈಲಿ",
+        lblSpot: "ಭೇಟಿಯಾಗುವ ಸ್ಥಳ",
+        lblVibe: "ವ್ಯಕ್ತಿತ್ವ",
+        lblAnimal: "ಸ್ಪಿರಿಟ್ ಜೋಡಿ",
+        lblPrediction: "ಭವಿಷ್ಯವಾಣಿ"
       },
       es: {
-        title: "🔮 Predictor 2027 Solteros y Parejas",
-        sub: "¡Mira tu vibra solo o prueba tu química con pareja, crush o bestie!",
-        singleTab: "🧑 Modo Individual",
-        duoTab: "💑 Parejas y Socios",
-        p1: "Escribe tu nombre...",
-        p2: "Nombre de pareja / crush / bestie...",
-        btnSingle: "Revelar Mi Carta ⚡",
-        btnDuo: "Ver Química 💘",
-        wait: "Escaneando tu vibra...",
-        scanSingle: "Buscando ángulo de show, animal y travieso",
-        scanDuo: "Calculando química y travesuras del dúo",
-        waSingle: "📲 Enviar por WhatsApp",
-        waDuo: "📲 Enviar a tu pareja / amigo",
-        copy: "📋 Copiar texto",
-        again: "Probar otro nombre / modo ↻"
+        modePartner: "Tu Pareja Ideal",
+        modeCouples: "Parejas",
+        modeSingle: "Vibra Soltero",
+        modeBusiness: "Dúo / Amigos",
+        yourName: "Tu Nombre",
+        partnerName: "Nombre de Pareja / Amigo",
+        lookingFor: "Mostrar Pareja Como",
+        girl: "Chica",
+        boy: "Chico",
+        revealBtn: "Revelar Carta del Destino",
+        scanning: "Analizando vibración del nombre y estilo...",
+        tryAnother: "↻ Probar Otro Nombre",
+        disclaimer: "Solo por diversión • ¡Comparte tu carta con amigos!",
+        lblPartnerName: "Futura Pareja",
+        lblStyle: "Estilo y Atuendo",
+        lblSpot: "Lugar del Encuentro",
+        lblVibe: "Personalidad",
+        lblAnimal: "Dúo Espiritual",
+        lblPrediction: "Predicción"
+      },
+      ar: {
+        modePartner: "شريك المستقبل",
+        modeCouples: "الأزواج",
+        modeSingle: "طاقة العزوبية",
+        modeBusiness: "أفضل ثنائي",
+        yourName: "اسمك",
+        partnerName: "اسم الشريك / الصديق",
+        lookingFor: "إظهار الشريك كـ",
+        girl: "فتاة",
+        boy: "شاب",
+        revealBtn: "اكشف بطاقة القدر",
+        scanning: "جاري مطابقة طاقة الاسم والأسلوب...",
+        tryAnother: "↻ جرب اسماً آخر",
+        disclaimer: "للترفيه فقط • شارك بطاقتك مع أصدقائك!",
+        lblPartnerName: "شريك المستقبل",
+        lblStyle: "الإطلالة والأناقة",
+        lblSpot: "مكان اللقاء",
+        lblVibe: "الشخصية",
+        lblAnimal: "الثنائي الروحي",
+        lblPrediction: "توقعات القدر"
       }
     };
 
-    function setMode(mode) {
-      currentMode = mode === 'duo' ? 'duo' : 'single';
-      document.getElementById('singleModeBtn').classList.toggle('active', currentMode === 'single');
-      document.getElementById('duoModeBtn').classList.toggle('active', currentMode === 'duo');
-      document.getElementById('nameInput2').classList.toggle('hidden', currentMode === 'single');
-      refreshUIText();
-    }
-
-    function refreshUIText() {
-      const u = uiText[currentLang] || uiText.en;
-      document.getElementById('titleTxt').innerText = u.title;
-      document.getElementById('subTxt').innerText = u.sub;
-      document.getElementById('singleModeBtn').innerText = u.singleTab;
-      document.getElementById('duoModeBtn').innerText = u.duoTab;
-      document.getElementById('nameInput').placeholder = u.p1;
-      document.getElementById('nameInput2').placeholder = u.p2;
-      document.getElementById('genBtn').innerText = currentMode === 'duo' ? u.btnDuo : u.btnSingle;
-      document.getElementById('waitTitle').innerText = u.wait;
-      document.getElementById('scanLine').innerText = currentMode === 'duo' ? u.scanDuo : u.scanSingle;
-      document.getElementById('waShareBtn').innerText = currentMode === 'duo' ? u.waDuo : u.waSingle;
-      document.getElementById('copyBtn').innerText = u.copy;
-      document.getElementById('againBtn').innerText = u.again;
-    }
-
-    function applyLangUI(lang, activeBtn) {
-      currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      if (activeBtn) {
-        activeBtn.classList.add('active');
-      } else {
-        const idx = ['en', 'ta', 'hi', 'te', 'ml', 'kn', 'es'].indexOf(lang);
-        const btns = document.querySelectorAll('.lang-btn');
-        if (idx >= 0 && btns[idx]) btns[idx].classList.add('active');
+    // =========================================================
+    // 2. CULTURAL PROFILES (COSTUMES, BACKGROUNDS & NAMES BY LANGUAGE)
+    // =========================================================
+    const CULTURE_PROFILES = {
+      ta: {
+        girlNames: ["Ananya", "Kavya", "Meera", "Nandini", "Divya", "Keerthi", "Aaradhya", "Shruthi"],
+        boyNames: ["Karthik", "Vikram", "Arjun", "Siddharth", "Pranav", "Harish", "Surya", "Gautam"],
+        girlLooks: [
+          {
+            label: "Emerald Kanjeevaram Silk Saree & Jasmine Flowers",
+            spot: "Golden sunset walk along Marina Beach, Chennai",
+            prompt: "Candid full-length lifestyle photograph of a stylish young South Indian woman in her mid 20s wearing a vibrant emerald green Kanjeevaram silk saree with gold border and fresh jasmine flowers in her wavy hair, natural warm skin tone, laughing candidly while walking along a breezy tropical beach promenade at golden hour sunset, palm trees and ocean waves in background, shot on 35mm DSLR, natural lighting, authentic candid pose"
+          },
+          {
+            label: "Pastel Kurti, Silver Jhumkas & Denim Jacket",
+            spot: "Cozy filter-coffee courtyard cafe in Pondicherry",
+            prompt: "Candid three-quarter body photograph of a charming young Tamil woman in her 20s wearing a stylish pastel mustard cotton kurti layered with a casual denim jacket and oxidized silver jhumka earrings, warm natural brown skin tone, relaxed smile holding a brass coffee cup, sitting in a sunlit French-colonial Pondicherry courtyard cafe with bougainvillea flowers, shallow depth of field, natural photography"
+          },
+          {
+            label: "Royal Maroon Half-Saree (Pattu Pavadai)",
+            spot: "Ancient stone pillars of Mahabalipuram at dusk",
+            prompt: "Candid stylish photograph of a radiant young South Indian woman wearing a traditional maroon and gold silk half-saree lehenga, natural glowing skin texture, graceful candid pose leaning near ancient carved stone temple pillars by the coast at sunset, warm golden light, 50mm lens photography, ultra realistic"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Crisp Linen Shirt & Classic White Veshti",
+            spot: "Heritage temple courtyard during evening festival lights",
+            prompt: "Candid stylish three-quarter photograph of a handsome young South Indian man in his mid 20s wearing a tailored pastel blue linen shirt and traditional crisp white silk veshti with gold border, natural warm brown skin tone, confident friendly smile, standing in a lively sunlit heritage courtyard with warm festive string lights and palm trees, shot on 35mm DSLR, natural candid photography"
+          },
+          {
+            label: "Olive Casual Jacket, Watch & Rolled Sleeves",
+            spot: "Breezy coastal road overlooking the Bay of Bengal",
+            prompt: "Candid lifestyle photograph of a stylish young Tamil man in his 20s wearing an olive green casual overshirt over a white t-shirt, leather strap watch, warm natural skin tone, leaning casually against a coastal railing with ocean waves and sunset sky behind him, wind in hair, candid genuine laugh, realistic DSLR photo"
+          },
+          {
+            label: "Royal Navy Kurta with Rolled Cuffs",
+            spot: "Rooftop terrace cafe under warm fairy lights",
+            prompt: "Candid portrait of a charismatic young South Indian man wearing a tailored navy blue cotton kurta, warm realistic skin texture, relaxed natural pose on a lively rooftop terrace cafe at twilight with warm bokeh lights and city skyline, 50mm lens, authentic lifestyle photography"
+          }
+        ]
+      },
+      hi: {
+        girlNames: ["Aarohi", "Kiara", "Riya", "Anushka", "Ishita", "Sanya", "Tara", "Zoya"],
+        boyNames: ["Rohan", "Kabir", "Aryan", "Aditya", "Dev", "Vivaan", "Rehan", "Yash"],
+        girlLooks: [
+          {
+            label: "Flowy Peach Anarkali Suit & Dupatta",
+            spot: "Pink sandstone arches of Jaipur at golden hour",
+            prompt: "Candid three-quarter lifestyle photograph of a stylish young North Indian woman in her mid 20s wearing a flowy peach embroidered Anarkali dress with a sheer dupatta catching the breeze, warm natural wheatish skin tone, joyful candid smile turning toward camera, vibrant Jaipur heritage sandstone arches and warm sunlight in background, 35mm DSLR photography, realistic"
+          },
+          {
+            label: "Oversized Beige Blazer, Jeans & Gold Hoops",
+            spot: "Lively rooftop lounge overlooking Udaipur Lake",
+            prompt: "Candid fashion lifestyle photograph of a trendy young Indian woman in her 20s wearing a chic beige blazer over a black top and high-waisted jeans, warm natural skin tone, leaning on a lakeside terrace railing in Udaipur at sunset with water and palace lights behind her, candid laugh, natural DSLR photography"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Tailored Cream Bandhgala & Rolled Sleeves",
+            spot: "Royal palace courtyard in Udaipur at twilight",
+            prompt: "Candid stylish three-quarter photograph of a handsome young North Indian man in his mid 20s wearing a modern tailored cream linen jacket over a dark shirt, warm natural skin tone, relaxed confident pose in a lively historic palace courtyard with warm lanterns at dusk, 35mm DSLR photo, realistic"
+          },
+          {
+            label: "Classic Denim Jacket & Hoodie Street Style",
+            spot: "Bustling Hauz Khas rooftop cafe at sunset",
+            prompt: "Candid lifestyle photograph of a charismatic young Indian man in his 20s wearing a vintage blue denim jacket over a grey hoodie, natural warm skin texture, smiling candidly while leaning on a rooftop balcony rail with warm golden sunset and city lights behind him, authentic 50mm street photography"
+          }
+        ]
+      },
+      te: {
+        girlNames: ["Sravani", "Harika", "Pranathi", "Vaishnavi", "Tejaswi", "Niharika", "Lasya"],
+        boyNames: ["Charan", "Varun", "Nikhil", "Sai", "Karthikeya", "Abhinav", "Tarun"],
+        girlLooks: [
+          {
+            label: "Handloom Pochampally Ikat Saree & Silver Jewelry",
+            spot: "Sunset lakeside promenade in Hyderabad",
+            prompt: "Candid stylish three-quarter photograph of a young Telugu woman in her mid 20s wearing a vibrant handloom Pochampally Ikat silk saree and oxidized silver jewelry, natural warm brown skin tone, bright genuine smile walking along a lively lakeside promenade at sunset with warm city lights, 35mm DSLR photo"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Smart Casual Checkered Overshirt & Chinos",
+            spot: "Trendy Jubilee Hills outdoor garden cafe",
+            prompt: "Candid lifestyle photograph of a handsome young Telugu man in his mid 20s wearing a smart casual unbuttoned checkered overshirt over a crew-neck tee, natural warm skin tone, relaxed pose at a lush outdoor garden cafe with warm string lights, 50mm DSLR photography"
+          }
+        ]
+      },
+      ml: {
+        girlNames: ["Parvathy", "Malavika", "Aparna", "Nithya", "Gopika", "Aswathy", "Meenakshi"],
+        boyNames: ["Pranav", "Nivin", "Dulquer", "Adarsh", "Roshan", "Akhil", "Gokul"],
+        girlLooks: [
+          {
+            label: "Elegant Kerala Kasavu Saree with Gold Border",
+            spot: "Misty green tea gardens of Munnar at sunrise",
+            prompt: "Candid three-quarter lifestyle photograph of a graceful young Malayali woman in her mid 20s wearing an off-white Kerala Kasavu saree with gold tissue border, natural warm skin tone, joyful candid smile standing amidst lush misty green tea plantations in Munnar during soft morning sunlight, 35mm DSLR photography"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Crisp White Shirt & Traditional Kasavu Mundu",
+            spot: "Scenic Alleppey backwaters wooden houseboat deck",
+            prompt: "Candid stylish photograph of a handsome young Malayali man in his mid 20s wearing a crisp white linen shirt with rolled sleeves and traditional Kerala kasavu mundu, warm natural skin tone, leaning casually on a wooden boat deck overlooking palm-fringed Alleppey backwaters at sunset, realistic DSLR photography"
+          }
+        ]
+      },
+      kn: {
+        girlNames: ["Ananya", "Spoorthi", "Rachana", "Aishwarya", "Chaitra", "Sahana", "Nidhi"],
+        boyNames: ["Rakshith", "Darshan", "Prajwal", "Chetan", "Sumanth", "Yashas", "Kiran"],
+        girlLooks: [
+          {
+            label: "Mysore Silk Saree & Contemporary Blouse",
+            spot: "Tree-lined coffee estate veranda in Coorg",
+            prompt: "Candid three-quarter lifestyle photograph of a stylish young Kannadiga woman in her mid 20s wearing a rich royal blue Mysore silk saree, natural warm skin tone, genuine laugh on a misty green Coorg coffee estate veranda surrounded by lush trees and golden sunlight, 35mm DSLR photo"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Corduroy Jacket & Casual Tee",
+            spot: "Lively Indiranagar tree-lined street cafe in Bengaluru",
+            prompt: "Candid lifestyle photograph of a stylish young Kannadiga man in his mid 20s wearing a tan corduroy jacket over a black t-shirt, natural warm skin tone, candid smile leaning outside a vibrant tree-lined Bengaluru cafe with warm bokeh lights, 50mm DSLR photo"
+          }
+        ]
+      },
+      es: {
+        girlNames: ["Sofia", "Camila", "Valeria", "Lucia", "Elena", "Matea", "Isabella"],
+        boyNames: ["Mateo", "Santiago", "Diego", "Lucas", "Alejandro", "Sebastian", "Carlos"],
+        girlLooks: [
+          {
+            label: "Breezy Linen Wrap Dress & Sun Hat",
+            spot: "Sunlit cobblestone plaza in Barcelona at golden hour",
+            prompt: "Candid three-quarter lifestyle photograph of a stylish young Spanish woman in her mid 20s wearing a breezy terracotta linen wrap dress and layered gold necklaces, natural sun-kissed skin texture, laughing candidly in a lively sunlit cobblestone plaza in Barcelona with outdoor cafes, 35mm DSLR photography"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Open Linen Shirt & Rolled Chinos",
+            spot: "Coastal terrace overlooking the Mediterranean sunset",
+            prompt: "Candid lifestyle photograph of a handsome young Spanish man in his mid 20s wearing a relaxed white linen button-down shirt, natural sun-kissed skin texture, leaning casually on a Mediterranean coastal balcony at golden hour sunset, 50mm DSLR photography"
+          }
+        ]
+      },
+      ar: {
+        girlNames: ["Layla", "Noor", "Amira", "Zara", "Yasmin", "Salma", "Hana"],
+        boyNames: ["Tariq", "Zayd", "Omar", "Kareem", "Rami", "Amir", "Faisal"],
+        girlLooks: [
+          {
+            label: "Flowing Silk Abaya-inspired Kaftan & Gold Accents",
+            spot: "Lantern-lit waterfront promenade at twilight",
+            prompt: "Candid three-quarter lifestyle photograph of an elegant young Arab woman in her mid 20s wearing a modern flowing emerald silk kaftan dress with subtle gold embroidery, natural warm olive skin tone, radiant smile walking along a lively lantern-lit waterfront promenade at twilight, 35mm DSLR photography"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Tailored Sand-Colored Blazer & Crisp Shirt",
+            spot: "Rooftop lounge overlooking glittering city skyline",
+            prompt: "Candid stylish photograph of a handsome young Arab man in his mid 20s wearing a tailored sand-beige blazer over a crisp white shirt, natural warm olive skin tone, confident friendly smile on a lively rooftop terrace at sunset with city skyline lights behind him, 50mm DSLR photo"
+          }
+        ]
+      },
+      en: {
+        girlNames: ["Maya", "Chloe", "Sienna", "Aria", "Hannah", "Elena", "Nora", "Tara"],
+        boyNames: ["Liam", "Noah", "Ethan", "Julian", "Leo", "Aiden", "Daniel", "Ryan"],
+        girlLooks: [
+          {
+            label: "Chic Olive Oversized Jacket & Denim",
+            spot: "Sunlit outdoor bookstore cafe with string lights",
+            prompt: "Candid three-quarter lifestyle photograph of a stylish young woman in her mid 20s wearing an olive green casual jacket over a knit top and jeans, natural realistic skin texture with subtle freckles, laughing warmly while holding a coffee cup at a lively sunlit outdoor bookstore cafe with fairy lights, 35mm DSLR photography"
+          },
+          {
+            label: "Flowy Floral Sundress & Leather Crossbody",
+            spot: "Golden hour boardwalk by the ocean",
+            prompt: "Candid lifestyle photograph of a radiant young woman in her 20s wearing a flowy summer sundress, natural glowing skin tone, wind gently blowing her hair as she smiles candidly along a lively coastal boardwalk at golden hour sunset, 50mm lens, realistic photo"
+          }
+        ],
+        boyLooks: [
+          {
+            label: "Classic Blue Denim Jacket over Charcoal Hoodie",
+            spot: "Golden hour rooftop terrace overlooking the city",
+            prompt: "Candid three-quarter lifestyle photograph of a handsome young man in his mid 20s wearing a classic blue denim jacket layered over a charcoal hoodie, natural realistic skin texture, genuine warm smile leaning against a rooftop railing at sunset with warm string lights and city skyline, 35mm DSLR photo"
+          },
+          {
+            label: "Tailored Tan Overshirt & Wristwatch",
+            spot: "Bustling European-style outdoor street cafe",
+            prompt: "Candid lifestyle photograph of a charismatic young man in his 20s wearing a smart casual tan overshirt with rolled sleeves, natural skin texture, relaxed candid pose sitting at a lively sunlit outdoor street cafe, shallow depth of field, 50mm DSLR photography"
+          }
+        ]
       }
-      refreshUIText();
+    };
+
+    const VIBES = [
+      "Coffee & late-night drive enthusiast • Always picks the best food spots",
+      "Secretly dramatic, fiercely loyal • Makes custom playlists just for you",
+      "Calm listener with chaotic humor • Never forgets small details about you",
+      "Spontaneous weekend traveler • Steals your fries and laughs about it",
+      "Ambitious dreamer with a soft heart • Instant comfort person after a long day"
+    ];
+
+    const CLASSIC_COMPARISONS = [
+      { emoji: "🦁🔥", title: "Royal Lion & Wildfire", desc: "Unstoppable energy! When you two team up, luck bends in your favor." },
+      { emoji: "🐬🌊", title: "Ocean Dolphins", desc: "Effortless sync, endless inside jokes, and pure good vibes wherever you go." },
+      { emoji: "🦅⚡", title: "Sky Eagle & Thunder", desc: "Sharp instincts and bold moves—destined for big wins this year." },
+      { emoji: "🐼🎋", title: "Chill Panda & Bamboo", desc: "Zero stress, maximum comfort, and always landing on your feet." },
+      { emoji: "🦊✨", title: "Clever Fox & Starlight", desc: "Smart, magnetic, and always one step ahead of everyone else." }
+    ];
+
+    // =========================================================
+    // 3. STATE & DETERMINISTIC HASH ENGINE
+    // =========================================================
+    let state = {
+      mode: "partner",
+      lang: "en",
+      pref: "girl",
+      name1: "",
+      name2: ""
+    };
+
+    function hashString(str) {
+      let h = 2166136261;
+      const clean = str.trim().toLowerCase();
+      for (let i = 0; i < clean.length; i++) {
+        h ^= clean.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h >>> 0);
     }
 
-    function setLang(lang, el) {
-      applyLangUI(lang, el);
-    }
+    // =========================================================
+    // 4. DOM ELEMENTS & UI UPDATERS
+    // =========================================================
+    const langSelect = document.getElementById("langSelect");
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const genderBtns = document.querySelectorAll(".gender-btn");
+    const name1Input = document.getElementById("name1Input");
+    const name2Input = document.getElementById("name2Input");
+    const name1Label = document.getElementById("name1Label");
+    const name2Label = document.getElementById("name2Label");
+    const name2Group = document.getElementById("name2Group");
+    const genderGroup = document.getElementById("genderGroup");
+    const revealBtn = document.getElementById("revealBtn");
+    const inputPanel = document.getElementById("inputPanel");
+    const loaderBox = document.getElementById("loaderBox");
+    const loaderText = document.getElementById("loaderText");
+    const resultCard = document.getElementById("resultCard");
+    const partnerImg = document.getElementById("partnerImg");
+    const imgSkeleton = document.getElementById("imgSkeleton");
 
-    function buildSharedUrl(mode, lang, name1, name2, angleIdx, lineIdx, stat1, stat2) {
-      const params = new URLSearchParams({
-        m: mode,
-        n: name1,
-        lang: lang,
-        a: String(angleIdx),
-        l: String(lineIdx),
-        s1: String(stat1),
-        s2: String(stat2)
+    function applyTranslations() {
+      const t = I18N[state.lang] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
       });
-      if (mode === 'duo' && name2) {
-        params.set('n2', name2);
-      }
-      return `${BASE_URL}?${params.toString()}`;
+      name1Label.textContent = t.yourName;
+      name2Label.textContent = t.partnerName;
+      loaderText.textContent = t.scanning;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
     }
 
-    function buildShareMessage(mode, lang, displayTitle, badge, quote, stats, shareUrl) {
-      const upperTitle = displayTitle.toUpperCase();
-      if (lang === 'ta') {
-        return mode === 'duo'
-          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 உங்க ஜோடி / நண்பர் பெயர் போட்டு பாருங்க 👇\n${shareUrl}`
-          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 உங்க பெயர் போட்டா என்ன வரும்னு பாருங்க 👇\n${shareUrl}`;
-      }
-      if (lang === 'hi') {
-        return mode === 'duo'
-          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 अपनी जोड़ी या दोस्त का नाम डालकर देखें 👇\n${shareUrl}`
-          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 आपका नाम डालने पर क्या आएगा? अभी देखें 👇\n${shareUrl}`;
-      }
-      if (lang === 'te') {
-        return mode === 'duo'
-          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 మీ జోడీ / ఫ్రెండ్ పేరు పెట్టి చూడండి 👇\n${shareUrl}`
-          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 మీ పేరు పెడితే ఏమొస్తుందో చూడండి 👇\n${shareUrl}`;
-      }
-      if (lang === 'ml') {
-        return mode === 'duo'
-          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 നിങ്ങളുടെ ജോഡി / കൂട്ടുകാരന്റെ പേര് ഇട്ടു നോക്കൂ 👇\n${shareUrl}`
-          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 നിങ്ങളുടെ പേര് ഇട്ടാൽ എന്താ വരുന്നതെന്ന് നോക്കൂ 👇\n${shareUrl}`;
-      }
-      if (lang === 'kn') {
-        return mode === 'duo'
-          ? `💘 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 ನಿಮ್ಮ ಜೋಡಿ / ಫ್ರೆಂಡ್ ಹೆಸರು ಹಾಕಿ ನೋಡಿ 👇\n${shareUrl}`
-          : `👀 *${upperTitle}* (${badge})\n"${quote}"\n(${stats})\n\n😳 ನಿಮ್ಮ ಹೆಸರು ಹಾಕಿದ್ರೆ ಏನು ಬರುತ್ತೆ ನೋಡಿ 👇\n${shareUrl}`;
-      }
-      if (lang === 'es') {
-        return mode === 'duo'
-          ? `💘 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Prueba tu pareja o bestie para 2027 👇\n${shareUrl}`
-          : `👀 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 ¿Qué dirá con tu nombre para 2027? Pruébalo 👇\n${shareUrl}`;
-      }
-      return mode === 'duo'
-        ? `💘 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Test your partner, crush or bestie for 2027 👇\n${shareUrl}`
-        : `👀 *${upperTitle}* — ${badge}\n"${quote}"\n(${stats})\n\n😳 Wait… what does yours say for 2027? Check yours 👇\n${shareUrl}`;
-    }
-
-    function hashStr(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i++) h = (h << 5) - h + str.charCodeAt(i);
-      return Math.abs(h);
-    }
-
-    function renderCardState(mode, name1, name2, lang, angleIdx, lineIdx, stat1, stat2) {
-      const safeMode = mode === 'duo' && name2 ? 'duo' : 'single';
-      const safeLang = singleAngles[lang] ? lang : 'en';
-      setMode(safeMode);
-      applyLangUI(safeLang, null);
-
-      const bank = safeMode === 'duo' ? duoAngles[safeLang] : singleAngles[safeLang];
-      const aIdx = Math.abs(Number(angleIdx) || 0) % bank.length;
-      const angleObj = bank[aIdx];
-      const lIdx = Math.abs(Number(lineIdx) || 0) % angleObj.lines.length;
-      const quote = angleObj.lines[lIdx];
-
-      const s1 = Math.min(99, Math.max(50, Number(stat1) || 85));
-      const s2 = Math.min(99, Math.max(50, Number(stat2) || 78));
-      const statsText = safeMode === 'duo'
-        ? `Chemistry: ${s1}%  |  Mischief: ${s2}%  |  Fun: 99%`
-        : `Luck: ${s1}%  |  Mischief: ${s2}%  |  Drama: 99%`;
-
-      const displayTitle = safeMode === 'duo' ? `${name1} ❤️ ${name2}` : name1;
-      const shareUrl = buildSharedUrl(safeMode, safeLang, name1, name2, aIdx, lIdx, s1, s2);
-
-      const sprite = angleObj.sprites[lIdx % angleObj.sprites.length] || "✨";
-      const sparkL = angleObj.sparks[0] || "✨";
-      const sparkR = angleObj.sparks[1] || "🔥";
-
-      document.getElementById('inputSection').classList.add('hidden');
-      document.getElementById('gateBox').classList.add('hidden');
-      document.getElementById('resultSection').classList.remove('hidden');
-      document.getElementById('shareStatus').innerText = '';
-
-      const cardEl = document.getElementById('resultCard');
-      cardEl.classList.toggle('duo-theme', safeMode === 'duo');
-      cardEl.classList.remove('hidden');
-      cardEl.style.animation = 'none';
-      void cardEl.offsetWidth;
-      cardEl.style.animation = 'cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
-
-      document.getElementById('cardBadge').innerText = angleObj.badge;
-      document.getElementById('actorSprite').innerText = sprite;
-      document.getElementById('sparkLeft').innerText = sparkL;
-      document.getElementById('sparkRight').innerText = sparkR;
-      document.getElementById('outName').innerText = displayTitle;
-      document.getElementById('outQuote').innerText = `"${quote}"`;
-      document.getElementById('outStats').innerText = statsText;
-      lastGeneratedText = buildShareMessage(safeMode, safeLang, displayTitle, angleObj.badge, quote, statsText, shareUrl);
-    }
-
-    function startReveal() {
-      const n1 = document.getElementById('nameInput').value.trim();
-      const n2 = document.getElementById('nameInput2').value.trim();
-      if (!n1) {
-        document.getElementById('nameInput').focus();
-        return;
-      }
-      if (currentMode === 'duo' && !n2) {
-        document.getElementById('nameInput2').focus();
-        return;
-      }
-      if (revealTimer) clearInterval(revealTimer);
-
-      refreshUIText();
-      document.getElementById('inputSection').classList.add('hidden');
-      document.getElementById('resultSection').classList.add('hidden');
-      document.getElementById('gateBox').classList.remove('hidden');
-
-      let count = 4;
-      document.getElementById('secCount').innerText = count;
-      revealTimer = setInterval(() => {
-        count--;
-        document.getElementById('secCount').innerText = Math.max(count, 0);
-        if (count <= 0) {
-          clearInterval(revealTimer);
-          revealTimer = null;
-          showResult(n1, n2);
-        }
-      }, 1000);
-    }
-
-    function showResult(n1, n2) {
-      const pairKey = currentMode === 'duo'
-        ? [n1.toLowerCase(), n2.toLowerCase()].sort().join('+')
-        : n1.toLowerCase();
-      const spinKey = `${currentMode}:${currentLang}:${pairKey}`;
-      const attempt = spinCounts[spinKey] || 0;
-      spinCounts[spinKey] = attempt + 1;
-
-      const bank = currentMode === 'duo' ? duoAngles[currentLang] : singleAngles[currentLang];
-      const baseHash = hashStr(pairKey);
-      const angleIdx = (baseHash + attempt) % bank.length;
-      const lineIdx = (baseHash + Math.floor(attempt / bank.length)) % bank[angleIdx].lines.length;
-      const stat1 = 74 + ((baseHash + attempt * 7) % 25);
-      const stat2 = 66 + ((baseHash + attempt * 13) % 33);
-
-      renderCardState(currentMode, n1, n2, currentLang, angleIdx, lineIdx, stat1, stat2);
-    }
-
-    async function shareCard() {
-      const statusEl = document.getElementById('shareStatus');
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(lastGeneratedText)}`;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: '2027 Single & Couples Predictor',
-            text: lastGeneratedText
-          });
-          statusEl.innerText = 'Shared!';
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) {
-        window.location.href = waUrl;
+    function setMode(mode) {
+      state.mode = mode;
+      modeBtns.forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      if (mode === "partner") {
+        name2Group.style.display = "none";
+        genderGroup.style.display = "flex";
+      } else if (mode === "single") {
+        name2Group.style.display = "none";
+        genderGroup.style.display = "none";
       } else {
-        statusEl.innerText = 'Opened WhatsApp share.';
+        name2Group.style.display = "flex";
+        genderGroup.style.display = "none";
       }
     }
 
-    async function copyCardText() {
-      const statusEl = document.getElementById('shareStatus');
+    function setPref(pref) {
+      state.pref = pref;
+      genderBtns.forEach(b => b.classList.toggle("active", b.dataset.pref === pref));
+    }
+
+    // =========================================================
+    // 5. CARD GENERATION & HYPER-REALISTIC PORTRAIT BUILDER
+    // =========================================================
+    function generateCard(skipDelay = false) {
+      const n1 = name1Input.value.trim();
+      const n2 = name2Input.value.trim();
+
+      if (!n1) {
+        name1Input.focus();
+        return;
+      }
+      if ((state.mode === "couples" || state.mode === "partners") && !n2) {
+        name2Input.focus();
+        return;
+      }
+
+      state.name1 = n1;
+      state.name2 = n2;
+
+      // Update URL for instant shareability
+      const url = new URL(window.location.href);
+      url.searchParams.set("mode", state.mode);
+      url.searchParams.set("lang", state.lang);
+      url.searchParams.set("name", n1);
+      if (state.mode === "partner") {
+        url.searchParams.set("pref", state.pref);
+        url.searchParams.delete("name2");
+      } else if (state.mode === "couples" || state.mode === "partners") {
+        url.searchParams.set("name2", n2);
+        url.searchParams.delete("pref");
+      } else {
+        url.searchParams.delete("name2");
+        url.searchParams.delete("pref");
+      }
+      window.history.replaceState({}, "", url.toString());
+
+      inputPanel.style.display = "none";
+      resultCard.style.display = "none";
+
+      const render = () => {
+        loaderBox.style.display = "none";
+        resultCard.style.display = "block";
+        populateResult();
+      };
+
+      if (skipDelay) {
+        render();
+      } else {
+        loaderBox.style.display = "flex";
+        setTimeout(render, 1350);
+      }
+    }
+
+    function populateResult() {
+      const t = I18N[state.lang] || I18N.en;
+      const culture = CULTURE_PROFILES[state.lang] || CULTURE_PROFILES.en;
+      const detailsList = document.getElementById("detailsList");
+      detailsList.innerHTML = "";
+
+      if (state.mode === "partner") {
+        document.getElementById("portraitWrap").style.display = "block";
+        document.getElementById("classicHero").style.display = "none";
+
+        const seedStr = `${state.name1}_${state.pref}_${state.lang}`;
+        const h = hashString(seedStr);
+        const matchPct = 91 + (h % 9); // 91% - 99%
+
+        const namesPool = state.pref === "girl" ? culture.girlNames : culture.boyNames;
+        const looksPool = state.pref === "girl" ? culture.girlLooks : culture.boyLooks;
+
+        const partnerName = namesPool[h % namesPool.length];
+        const look = looksPool[(h >> 3) % looksPool.length];
+        const vibe = VIBES[(h >> 5) % VIBES.length];
+
+        document.getElementById("resTitle").textContent = t.modePartner.toUpperCase();
+        document.getElementById("resSubtitle").textContent = `${state.name1.toUpperCase()} • ${matchPct}% DESTINY MATCH`;
+        document.getElementById("portraitScore").textContent = `💘 ${matchPct}% Match`;
+
+        // Build deterministic photorealistic portrait URL
+        imgSkeleton.style.display = "flex";
+        partnerImg.style.opacity = "0";
+        const encodedPrompt = encodeURIComponent(look.prompt);
+        const imgUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=640&height=704&seed=${h % 999999}&nologo=true&model=flux`;
+
+        partnerImg.onload = () => {
+          imgSkeleton.style.display = "none";
+          partnerImg.style.opacity = "1";
+        };
+        partnerImg.onerror = () => {
+          // Graceful fallback if network blocks AI image endpoint
+          imgSkeleton.innerHTML = `<div style="font-size:3rem;">${state.pref === "girl" ? "💃✨" : "🕺✨"}</div><div>${partnerName}</div>`;
+        };
+        partnerImg.src = imgUrl;
+
+        addDetailRow(detailsList, t.lblPartnerName, `${partnerName} (${state.pref === "girl" ? t.girl : t.boy})`);
+        addDetailRow(detailsList, t.lblStyle, look.label);
+        addDetailRow(detailsList, t.lblSpot, look.spot);
+        addDetailRow(detailsList, t.lblVibe, vibe);
+
+      } else {
+        // Classic Single / Couples / Partners Mode
+        document.getElementById("portraitWrap").style.display = "none";
+        document.getElementById("classicHero").style.display = "block";
+
+        const combined = state.mode === "single" ? state.name1 : `${state.name1}+${state.name2}`;
+        const h = hashString(`${state.mode}_${combined}_${state.lang}`);
+        const score = 88 + (h % 12);
+        const comp = CLASSIC_COMPARISONS[h % CLASSIC_COMPARISONS.length];
+
+        document.getElementById("resTitle").textContent =
+          state.mode === "single" ? t.modeSingle.toUpperCase() :
+          state.mode === "couples" ? t.modeCouples.toUpperCase() : t.modeBusiness.toUpperCase();
+
+        document.getElementById("resSubtitle").textContent = "FORTUNE & ENERGY READING";
+        document.getElementById("classicEmoji").textContent = comp.emoji;
+        document.getElementById("classicDuoTitle").textContent =
+          state.mode === "single" ? state.name1 : `${state.name1} ❤️ ${state.name2}`;
+        document.getElementById("classicScore").textContent = `${score}%`;
+
+        addDetailRow(detailsList, t.lblAnimal, comp.title);
+        addDetailRow(detailsList, t.lblPrediction, comp.desc);
+      }
+    }
+
+    function addDetailRow(container, label, value) {
+      const div = document.createElement("div");
+      div.className = "detail-row";
+      div.innerHTML = `<span class="detail-label">${label}</span><span>${value}</span>`;
+      container.appendChild(div);
+    }
+
+    // =========================================================
+    // 6. EVENT LISTENERS & URL HYDRATION
+    // =========================================================
+    langSelect.addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      applyTranslations();
+      if (resultCard.style.display === "block") {
+        populateResult();
+      }
+    });
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        setMode(btn.dataset.mode);
+        resultCard.style.display = "none";
+        inputPanel.style.display = "flex";
+      });
+    });
+
+    genderBtns.forEach(btn => {
+      btn.addEventListener("click", () => setPref(btn.dataset.pref));
+    });
+
+    revealBtn.addEventListener("click", () => generateCard(false));
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      resultCard.style.display = "none";
+      inputPanel.style.display = "flex";
+    });
+
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      const shareUrl = window.location.href;
+      const text = state.mode === "partner"
+        ? `✨ OMG! Look who my future partner is according to Fortune Card! Check yours here 👉 ${shareUrl}`
+        : `✨ Check out our Destiny Score on Fortune Card! Try yours here 👉 ${shareUrl}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(lastGeneratedText);
-        statusEl.innerText = 'Copied! Paste it into WhatsApp.';
+        await navigator.clipboard.writeText(window.location.href);
+        const btn = document.getElementById("copyBtn");
+        const orig = btn.textContent;
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => (btn.textContent = orig), 1800);
       } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = lastGeneratedText;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        statusEl.innerText = 'Copied! Paste it into WhatsApp.';
-      }
-    }
-
-    function resetApp() {
-      if (revealTimer) clearInterval(revealTimer);
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState({}, document.title, BASE_URL);
-      }
-      document.getElementById('resultSection').classList.add('hidden');
-      document.getElementById('gateBox').classList.add('hidden');
-      document.getElementById('inputSection').classList.remove('hidden');
-      document.getElementById('nameInput').value = '';
-      document.getElementById('nameInput2').value = '';
-    }
-
-    document.getElementById('nameInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        if (currentMode === 'duo' && !document.getElementById('nameInput2').value.trim()) {
-          document.getElementById('nameInput2').focus();
-        } else {
-          startReveal();
-        }
+        alert(window.location.href);
       }
     });
 
-    document.getElementById('nameInput2').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        startReveal();
-      }
-    });
-
-    // Load shared Single or Couples card directly from URL query parameters
-    (function loadSharedFromUrl() {
+    // Hydrate from shared URL parameters on load
+    (function initFromURL() {
       const params = new URLSearchParams(window.location.search);
-      const sharedName1 = (params.get('n') || '').trim();
-      if (sharedName1) {
-        const sharedMode = params.get('m') || 'single';
-        const sharedName2 = (params.get('n2') || '').trim();
-        renderCardState(
-          sharedMode,
-          sharedName1.slice(0, 24),
-          sharedName2.slice(0, 24),
-          params.get('lang') || 'en',
-          params.get('a') || '0',
-          params.get('l') || '0',
-          params.get('s1') || params.get('lk') || '85',
-          params.get('s2') || params.get('ms') || '78'
-        );
+      const lang = params.get("lang");
+      const mode = params.get("mode");
+      const name = params.get("name");
+      const name2 = params.get("name2");
+      const pref = params.get("pref");
+
+      if (lang && I18N[lang]) {
+        state.lang = lang;
+        langSelect.value = lang;
+      }
+      applyTranslations();
+
+      if (mode && ["partner", "couples", "single", "partners"].includes(mode)) {
+        setMode(mode);
+      } else {
+        setMode("partner");
+      }
+
+      if (pref && (pref === "girl" || pref === "boy")) {
+        setPref(pref);
+      }
+
+      if (name) {
+        name1Input.value = name;
+        if (name2) name2Input.value = name2;
+        generateCard(true);
       }
     })();
   </script>
-
-  <!-- SOCIAL BAR SCRIPT (loaded at end so it stays out of the card flow) -->
-  <script data-cfasync="false" src="https://bicea.org/14/67a14c117cca7f62f9055edf2ec2a675"></script>
 </body>
 </html>
