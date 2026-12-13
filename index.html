@@ -209,7 +209,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 20px;
+      padding: 28px 20px;
       text-align: center;
       gap: 12px;
       background: var(--bg-card);
@@ -218,8 +218,8 @@
     }
 
     .spinner {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border: 3px solid var(--gold-dim);
       border-top-color: var(--gold);
       border-radius: 50%;
@@ -238,11 +238,11 @@
       border-radius: 22px;
       padding: 18px 16px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(230, 194, 122, 0.1);
-      animation: revealPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: revealPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes revealPop {
-      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -290,62 +290,19 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
 
-    .portrait-wrap img {
+    .portrait-wrap img,
+    .portrait-wrap canvas {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .portrait-wrap img.loaded {
-      opacity: 1;
-    }
-
-    .img-status {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(110deg, #171d36 30%, #242d52 50%, #171d36 70%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      color: var(--gold);
-      font-size: 0.84rem;
-      font-weight: 600;
-      gap: 10px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .img-status.done {
-      display: none;
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .retry-mini-btn {
-      background: rgba(230, 194, 122, 0.18);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .match-badge {
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(11, 13, 23, 0.84);
+      background: rgba(11, 13, 23, 0.86);
       backdrop-filter: blur(6px);
       border: 1px solid var(--gold);
       color: var(--gold);
@@ -353,6 +310,20 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
+      z-index: 2;
+    }
+
+    .live-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 13, 23, 0.82);
+      border: 1px solid rgba(230, 194, 122, 0.45);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
       z-index: 2;
     }
 
@@ -536,10 +507,9 @@
       <div id="characterBanner" class="character-banner" style="display:none;"></div>
 
       <div id="portraitWrap" class="portrait-wrap">
-        <div id="imgStatus" class="img-status">
-          <span id="imgStatusText">✨ Generating character portrait...</span>
-        </div>
-        <img id="partnerImg" alt="Future Partner Portrait" />
+        <div class="live-pill" id="liveBadge">✨ Character Card</div>
+        <img id="partnerImg" alt="Future Partner Portrait" style="display:none;" />
+        <canvas id="characterCanvas" width="600" height="660"></canvas>
         <div class="match-badge" id="portraitScore">97% Match</div>
       </div>
 
@@ -570,6 +540,26 @@
   </div>
 
   <script>
+    // =========================================================
+    // MULTI-PROVIDER PORTRAIT CHAIN CONFIG (SHORT TIMEOUTS + CANVAS)
+    // Add your own Worker / API endpoints below if configured.
+    // Each provider gets a short timeout; if all fail/stall, Canvas renders immediately.
+    // =========================================================
+    const IMAGE_PROVIDERS = [
+      // Slot 1: Optional Cloudflare Worker proxy route (e.g., "/api/portrait")
+      {
+        name: "worker-proxy",
+        timeoutMs: 3500,
+        buildUrl: ({ prompt, seed }) => null // Set to `/api/portrait?prompt=${encodeURIComponent(prompt)}&seed=${seed}` when Worker route is added
+      },
+      // Slot 2: Secondary live image endpoint (short timeout)
+      {
+        name: "pollinations-fast",
+        timeoutMs: 3500,
+        buildUrl: ({ prompt, seed }) => `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=512&height=576&seed=${seed}&nologo=true`
+      }
+    ];
+
     const I18N = {
       en: {
         modePartner: "Know Partner", modeCouples: "Couples", modeSingle: "Single Vibe", modeBusiness: "Bestie / Duo",
@@ -579,9 +569,7 @@
         disclaimer: "For fun & entertainment only • Share your destiny card with friends!",
         lblPartnerName: "Future Partner", lblArchetype: "Pair Character", lblStyle: "Matching Costume",
         lblSpot: "Destiny Spot", lblVibe: "Personality & Traits", lblAnimal: "Spirit Duo",
-        lblPrediction: "Destiny Prediction", genPortrait: "Generating character portrait...",
-        retryingPortrait: "Retrying character portrait...", slowPortrait: "Server taking too long. Tap to retry.",
-        retryBtn: "↻ Retry Live Photo"
+        lblPrediction: "Destiny Prediction", badgeLiveAI: "✨ AI Portrait", badgeInstant: "✨ Character Card"
       },
       ta: {
         modePartner: "துணை யார்?", modeCouples: "காதலர்கள்", modeSingle: "சிங்கிள் வைப்", modeBusiness: "நண்பர்கள்",
@@ -591,9 +579,7 @@
         disclaimer: "பொழுதுபோக்கிற்காக மட்டுமே • நண்பர்களுடன் பகிரவும்!",
         lblPartnerName: "எதிர்கால துணை", lblArchetype: "ஜோடி குணம்", lblStyle: "கேரக்டர் உடை",
         lblSpot: "சந்திக்கும் இடம்", lblVibe: "குணாதிசயம் & பழக்கம்", lblAnimal: "ராசி ஜோடி",
-        lblPrediction: "விதி கணிப்பு", genPortrait: "கேரக்டர் புகைப்படம் உருவாகிறது...",
-        retryingPortrait: "மீண்டும் முயற்சிக்கிறது...", slowPortrait: "சர்வர் தாமதமாகிறது. மீண்டும் முயற்சிக்க தட்டவும்.",
-        retryBtn: "↻ மீண்டும் முயற்சி"
+        lblPrediction: "விதி கணிப்பு", badgeLiveAI: "✨ AI படம்", badgeInstant: "✨ கேரக்டர் கார்டு"
       },
       hi: {
         modePartner: "पार्टनर जानें", modeCouples: "कपल्स", modeSingle: "सिंगल वाइब", modeBusiness: "बेस्ट फ्रेंड",
@@ -603,9 +589,7 @@
         disclaimer: "केवल मनोरंजन के लिए • दोस्तों के साथ शेयर करें!",
         lblPartnerName: "भावी पार्टनर", lblArchetype: "जोड़ी का किरदार", lblStyle: "किरदार के हिसाब से पहनावा",
         lblSpot: "मुलाकात की जगह", lblVibe: "स्वभाव और खासियत", lblAnimal: "स्पिरिट जोड़ी",
-        lblPrediction: "भविष्यवाणी", genPortrait: "कैरेक्टर फोटो बन रही है...",
-        retryingPortrait: "दोबारा प्रयास जारी...", slowPortrait: "सर्वर धीमा है। दोबारा कोशिश करें।",
-        retryBtn: "↻ फिर से कोशिश करें"
+        lblPrediction: "भविष्यवाणी", badgeLiveAI: "✨ AI फोटो", badgeInstant: "✨ कैरेक्टर कार्ड"
       },
       te: {
         modePartner: "పార్ట్‌నర్ ఎవరు?", modeCouples: "కపుల్స్", modeSingle: "సింగిల్ వైబ్", modeBusiness: "బెస్ట్ ఫ్రండ్",
@@ -615,9 +599,7 @@
         disclaimer: "వినోదం కోసం మాత్రమే • స్నేహితులతో షేర్ చేయండి!",
         lblPartnerName: "భవిష్యత్ భాగస్వామి", lblArchetype: "జోడీ క్యారెక్టర్", lblStyle: "క్యారెక్టర్ డ్రెస్",
         lblSpot: "కలిసే ప్రదేశం", lblVibe: "వ్యక్తిత్వం", lblAnimal: "స్పిరిట్ జోడీ",
-        lblPrediction: "విధి అంచనా", genPortrait: "క్యారెక్టర్ ఫోటో రూపొందుతోంది...",
-        retryingPortrait: "మళ్లీ ప్రయత్నిస్తోంది...", slowPortrait: "సర్వర్ ఆలస్యమవుతోంది. మళ్లీ ప్రయత్నించండి.",
-        retryBtn: "↻ మళ్లీ ప్రయత్నించు"
+        lblPrediction: "విధి అంచనా", badgeLiveAI: "✨ AI ఫోటో", badgeInstant: "✨ క్యారెక్టర్ కార్డ్"
       },
       ml: {
         modePartner: "പങ്കാളി ആര്?", modeCouples: "കപ്പിൾസ്", modeSingle: "സിംഗിൾ വൈബ്", modeBusiness: "ബെസ്റ്റ് ഫ്രണ്ട്",
@@ -627,9 +609,7 @@
         disclaimer: "വിനോദത്തിന് വേണ്ടി മാത്രം • കൂട്ടുകാരുമായി പങ്കിടുക!",
         lblPartnerName: "ഭാവി പങ്കാളി", lblArchetype: "ജോഡി ക്യാരക്ടർ", lblStyle: "ചേരുന്ന വേഷം",
         lblSpot: "കണ്ടുമുട്ടുന്ന സ്ഥലം", lblVibe: "സ്വഭാവം", lblAnimal: "സ്പിരിറ്റ് ജോഡി",
-        lblPrediction: "പ്രവചനം", genPortrait: "ക്യാരക്ടർ ഫോട്ടോ തയ്യാറാകുന്നു...",
-        retryingPortrait: "വീണ്ടും ശ്രമിക്കുന്നു...", slowPortrait: "സെർവർ വൈകുന്നു. വീണ്ടും ശ്രമിക്കുക.",
-        retryBtn: "↻ വീണ്ടും ശ്രമിക്കുക"
+        lblPrediction: "പ്രവചനം", badgeLiveAI: "✨ AI ഫോട്ടോ", badgeInstant: "✨ ക്യാരക്ടർ കാർഡ്"
       },
       kn: {
         modePartner: "ಸಂಗಾತಿ ಯಾರು?", modeCouples: "ಜೋಡಿಗಳು", modeSingle: "ಸಿಂಗಲ್ ವೈಬ್", modeBusiness: "ಬೆಸ್ಟ್ ಫ್ರಂಡ್",
@@ -639,9 +619,7 @@
         disclaimer: "ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ • ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ!",
         lblPartnerName: "ಭಾವಿ ಸಂಗಾತಿ", lblArchetype: "ಜೋಡಿ ಕ್ಯಾರೆಕ್ಟರ್", lblStyle: "ಹೊಂದುವ ಉಡುಪು",
         lblSpot: "ಭೇಟಿಯಾಗುವ ಸ್ಥಳ", lblVibe: "ವ್ಯಕ್ತಿತ್ವ", lblAnimal: "ಸ್ಪಿರಿಟ್ ಜೋಡಿ",
-        lblPrediction: "ಭವಿಷ್ಯವಾಣಿ", genPortrait: "ಕ್ಯಾರೆಕ್ಟರ್ ಫೋಟೋ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...",
-        retryingPortrait: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ...", slowPortrait: "ಸರ್ವರ್ ನಿಧಾನವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-        retryBtn: "↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+        lblPrediction: "ಭವಿಷ್ಯವಾಣಿ", badgeLiveAI: "✨ AI ಫೋಟೋ", badgeInstant: "✨ ಕ್ಯಾರೆಕ್ಟರ್ ಕಾರ್ಡ್"
       },
       es: {
         modePartner: "Tu Pareja Ideal", modeCouples: "Parejas", modeSingle: "Vibra Soltero", modeBusiness: "Dúo / Amigos",
@@ -651,9 +629,7 @@
         disclaimer: "Solo por diversión • ¡Comparte tu carta con amigos!",
         lblPartnerName: "Futura Pareja", lblArchetype: "Carácter de la Pareja", lblStyle: "Atuendo del Personaje",
         lblSpot: "Lugar del Encuentro", lblVibe: "Personalidad y Rasgos", lblAnimal: "Dúo Espiritual",
-        lblPrediction: "Predicción", genPortrait: "Generando retrato del personaje...",
-        retryingPortrait: "Reintentando generación...", slowPortrait: "El servidor tarda mucho. Toca para reintentar.",
-        retryBtn: "↻ Reintentar Foto"
+        lblPrediction: "Predicción", badgeLiveAI: "✨ Foto AI", badgeInstant: "✨ Tarjeta"
       },
       ar: {
         modePartner: "شريك المستقبل", modeCouples: "الأزواج", modeSingle: "طاقة العزوبية", modeBusiness: "أفضل ثنائي",
@@ -663,16 +639,10 @@
         disclaimer: "للترفيه فقط • شارك بطاقتك مع أصدقائك!",
         lblPartnerName: "شريك المستقبل", lblArchetype: "شخصية الثنائي", lblStyle: "إطلالة الشخصية",
         lblSpot: "مكان اللقاء", lblVibe: "الشخصية والطباع", lblAnimal: "الثنائي الروحي",
-        lblPrediction: "توقعات القدر", genPortrait: "جاري إنشاء صورة الشخصية...",
-        retryingPortrait: "إعادة المحاولة...", slowPortrait: "الخادم بطيء. اضغط لإعادة المحاولة.",
-        retryBtn: "↻ إعادة المحاولة"
+        lblPrediction: "توقعات القدر", badgeLiveAI: "✨ صورة AI", badgeInstant: "✨ بطاقة"
       }
     };
 
-    // =========================================================
-    // CHARACTER-DRIVEN ARCHETYPES PER LANGUAGE & GENDER
-    // Every character locks Name + Character Vibe + Costume + Spot + Photo Prompt together
-    // =========================================================
     const CHARACTER_DECKS = {
       ta: {
         girl: [
@@ -682,6 +652,7 @@
             costume: "Emerald Kanjeevaram silk saree with gold border & fresh jasmine flowers",
             spot: "Golden sunset breeze along Marina Beach, Chennai",
             vibe: "Gentle heart, sharp wit, makes every evening feel calm & secretly plans surprise treats",
+            accent: "#10b981",
             photo: "Candid three-quarter DSLR lifestyle photo of a stylish young Tamil woman with wavy dark hair and jasmine flowers, wearing an emerald green Kanjeevaram silk saree with gold border, walking along a breezy beach promenade at golden hour sunset, warm natural skin tone, bright genuine smile"
           },
           {
@@ -690,6 +661,7 @@
             costume: "Pastel mustard cotton kurti layered with denim jacket & silver jhumkas",
             spot: "Sunlit courtyard cafe with bougainvillea in Pondicherry",
             vibe: "Loves rainy mornings, aesthetic playlists, deep talks & stealing the last bite of dessert",
+            accent: "#eab308",
             photo: "Candid three-quarter DSLR photo of a charming young South Indian woman with soft curls and oxidized silver jhumka earrings, wearing a pastel mustard cotton kurti under a casual denim jacket, sitting in a sunlit courtyard cafe with flowers holding a coffee cup, natural warm skin tone, relaxed smile"
           },
           {
@@ -698,6 +670,7 @@
             costume: "Royal maroon silk half-saree (pattu pavadai) with statement earrings",
             spot: "Ancient stone pillars of Mahabalipuram at dusk",
             vibe: "Fearless planner, spontaneous weekend driver, brings loud laughter wherever she steps",
+            accent: "#e11d48",
             photo: "Candid three-quarter DSLR photo of a radiant young Tamil woman with sleek dark hair, wearing a royal maroon and gold silk half-saree lehenga, standing by ancient carved stone temple pillars at dusk with warm golden light, natural warm skin tone, confident joyful pose"
           }
         ],
@@ -708,6 +681,7 @@
             costume: "Crisp sky-blue linen shirt & classic white silk veshti with gold border",
             spot: "Warm lantern-lit heritage temple courtyard in the evening",
             vibe: "Dependable, respectful, funny in subtle ways & always shows up when it matters most",
+            accent: "#38bdf8",
             photo: "Candid three-quarter DSLR photo of a handsome young Tamil man with a neat side-parted hairstyle, wearing a crisp sky-blue linen shirt and classic white silk veshti with gold border, standing in a lively heritage courtyard with warm evening lights, warm natural brown skin tone, friendly confident smile"
           },
           {
@@ -716,6 +690,7 @@
             costume: "Olive green casual overshirt over white tee & leather watch",
             spot: "Breezy coastal road overlooking ocean waves at sunset",
             vibe: "Knows every secret food joint in town, effortless travel buddy & keeps stress away",
+            accent: "#4ade80",
             photo: "Candid three-quarter DSLR photo of a stylish young South Indian man with textured messy hair, wearing an olive green casual overshirt over a white t-shirt and leather watch, leaning casually by a coastal railing at sunset with ocean waves behind, natural warm skin tone, candid laugh"
           },
           {
@@ -724,6 +699,7 @@
             costume: "Tailored navy cotton kurta with rolled sleeves",
             spot: "Rooftop terrace cafe glowing with warm fairy lights",
             vibe: "Late-night idea sparker, loyal confidant & turns ordinary nights into memories",
+            accent: "#818cf8",
             photo: "Candid three-quarter DSLR photo of a charismatic young Tamil man with medium wavy hair, wearing a tailored navy blue cotton kurta with rolled sleeves, relaxed pose on a lively rooftop terrace cafe with warm fairy lights at twilight, natural skin tone, warm smile"
           }
         ]
@@ -736,6 +712,7 @@
             costume: "Flowy peach embroidered Anarkali suit with sheer dupatta",
             spot: "Pink sandstone arches of Jaipur at golden hour",
             vibe: "Warm, poetic, loves masala chai & turns simple walks into movie scenes",
+            accent: "#fb923c",
             photo: "Candid three-quarter DSLR photo of a stylish young North Indian woman with flowing dark hair, wearing a flowy peach embroidered Anarkali dress with a sheer dupatta, walking joyfully through sunlit pink sandstone arches in Jaipur at golden hour, natural wheatish skin tone, bright smile"
           },
           {
@@ -744,6 +721,7 @@
             costume: "Oversized beige blazer over black top, high-waisted jeans & gold hoops",
             spot: "Lakeside rooftop lounge overlooking Udaipur at sunset",
             vibe: "Bold style, sharp comeback lines, fiercely protective & always up for a getaway",
+            accent: "#f59e0b",
             photo: "Candid three-quarter DSLR photo of a trendy young Indian woman with sleek hair and gold hoop earrings, wearing a beige blazer over a black top and jeans, leaning on a lakeside terrace railing in Udaipur at sunset with water lights behind, natural skin tone, candid laugh"
           }
         ],
@@ -754,6 +732,7 @@
             costume: "Tailored cream linen Bandhgala jacket over dark shirt",
             spot: "Historic palace courtyard in Udaipur at twilight",
             vibe: "Grounded, charming, great listener & brings quiet confidence into any room",
+            accent: "#facc15",
             photo: "Candid three-quarter DSLR photo of a handsome young North Indian man with styled dark hair, wearing a tailored cream linen Bandhgala jacket over a dark shirt, standing in a lively historic palace courtyard with warm lanterns at dusk, natural skin tone, confident warm smile"
           },
           {
@@ -762,16 +741,16 @@
             costume: "Classic blue denim jacket layered over charcoal hoodie",
             spot: "Bustling rooftop terrace cafe at sunset",
             vibe: "Fun-loving, spontaneous, always has a playlist ready & makes every trip effortless",
+            accent: "#60a5fa",
             photo: "Candid three-quarter DSLR photo of a charismatic young Indian man with textured hair, wearing a blue denim jacket over a charcoal hoodie, leaning on a rooftop balcony rail at sunset with warm lights behind, natural skin tone, genuine candid smile"
           }
         ]
       }
     };
 
-    // Fallback generator for other selected languages (te, ml, kn, es, ar, en) using the same character-locked design
     const EXTRA_LANG_META = {
       te: {
-        eth: "South Indian Telugu",
+        eth: "South Indian Telugu", accent: "#f472b6",
         girlNames: ["Sravani", "Harika", "Pranathi", "Vaishnavi", "Niharika", "Lasya", "Keerthana", "Tejaswi", "Sowmya", "Bhargavi"],
         boyNames: ["Charan", "Varun", "Nikhil", "Sai", "Karthikeya", "Tarun", "Abhinav", "Teja", "Pavan", "Rohith"],
         girlOutfits: ["Handloom Pochampally Ikat silk saree & silver jewelry", "Festive pastel silk half-saree with floral accents"],
@@ -779,7 +758,7 @@
         spots: ["Sunset lakeside promenade in Hyderabad", "Lively garden cafe in Jubilee Hills"]
       },
       ml: {
-        eth: "South Indian Malayali",
+        eth: "South Indian Malayali", accent: "#34d399",
         girlNames: ["Parvathy", "Malavika", "Aparna", "Nithya", "Gopika", "Meenakshi", "Aswathy", "Devika", "Anju", "Gayathri"],
         boyNames: ["Pranav", "Nivin", "Adarsh", "Roshan", "Akhil", "Gokul", "Vineeth", "Aravind", "Midhun", "Sooraj"],
         girlOutfits: ["Off-white Kerala Kasavu saree with gold border", "Breezy linen kurti & oxidized silver jewelry"],
@@ -787,7 +766,7 @@
         spots: ["Misty green tea hills of Munnar at sunrise", "Alleppey backwaters wooden boat deck at sunset"]
       },
       kn: {
-        eth: "South Indian Kannadiga",
+        eth: "South Indian Kannadiga", accent: "#a78bfa",
         girlNames: ["Spoorthi", "Rachana", "Aishwarya", "Chaitra", "Sahana", "Nidhi", "Amulya", "Varsha", "Divyashree", "Kavana"],
         boyNames: ["Rakshith", "Prajwal", "Chetan", "Sumanth", "Yashas", "Kiran", "Darshan", "Nithin", "Shreyas", "Anirudh"],
         girlOutfits: ["Rich royal blue Mysore silk saree", "Modern embroidered kurti & casual jacket"],
@@ -795,7 +774,7 @@
         spots: ["Sunlit coffee estate veranda in Coorg", "Tree-lined street cafe in Indiranagar, Bengaluru"]
       },
       es: {
-        eth: "Spanish",
+        eth: "Spanish", accent: "#fb7185",
         girlNames: ["Sofia", "Camila", "Valeria", "Lucia", "Elena", "Isabella", "Matea", "Carmen", "Alba", "Martina"],
         boyNames: ["Mateo", "Santiago", "Diego", "Lucas", "Alejandro", "Carlos", "Javier", "Gabriel", "Hugo", "Pablo"],
         girlOutfits: ["Terracotta linen wrap dress & layered gold necklaces", "Breezy summer sundress & denim jacket"],
@@ -803,7 +782,7 @@
         spots: ["Sunlit cobblestone plaza in Barcelona at golden hour", "Mediterranean coastal terrace at sunset"]
       },
       ar: {
-        eth: "Arab",
+        eth: "Arab", accent: "#2dd4bf",
         girlNames: ["Layla", "Noor", "Amira", "Zara", "Yasmin", "Hana", "Salma", "Mariam", "Dina", "Farah"],
         boyNames: ["Tariq", "Zayd", "Omar", "Kareem", "Rami", "Faisal", "Amir", "Sami", "Bilal", "Youssef"],
         girlOutfits: ["Emerald silk kaftan dress with gold embroidery", "Elegant modern modest silk ensemble & gold accents"],
@@ -811,7 +790,7 @@
         spots: ["Lantern-lit waterfront promenade at twilight", "Rooftop lounge overlooking glittering city lights"]
       },
       en: {
-        eth: "stylish young",
+        eth: "stylish young", accent: "#e6c27a",
         girlNames: ["Maya", "Chloe", "Sienna", "Aria", "Hannah", "Nora", "Tara", "Elena", "Zoe", "Clara", "Ruby", "Hazel"],
         boyNames: ["Liam", "Noah", "Ethan", "Julian", "Leo", "Daniel", "Ryan", "Lucas", "Nathan", "Owen", "Caleb", "Sam"],
         girlOutfits: ["Olive green oversized jacket over knit top & denim", "Flowy summer sundress & crossbody bag"],
@@ -834,6 +813,7 @@
           costume: m.girlOutfits ? (isGirl ? m.girlOutfits[0] : m.boyOutfits[0]) : "",
           spot: m.spots[0],
           vibe: "Genuine, lively, great sense of humor & makes every hangout feel effortless",
+          accent: m.accent,
           photo: `Candid three-quarter DSLR lifestyle photo of a ${subj} wearing ${isGirl ? m.girlOutfits[0] : m.boyOutfits[0]}, smiling warmly at ${m.spots[0]}, natural realistic skin texture`
         },
         {
@@ -842,6 +822,7 @@
           costume: isGirl ? m.girlOutfits[1] : m.boyOutfits[1],
           spot: m.spots[1],
           vibe: "Spontaneous, loyal, loves good food & always brings positive energy",
+          accent: "#f59e0b",
           photo: `Candid three-quarter DSLR photo of a ${subj} wearing ${isGirl ? m.girlOutfits[1] : m.boyOutfits[1]}, candid friendly pose at ${m.spots[1]}, natural realistic skin texture`
         }
       ];
@@ -856,7 +837,7 @@
     ];
 
     let state = { mode: "partner", lang: "en", pref: "girl", name1: "", name2: "" };
-    let activePortraitJob = 0;
+    let activeJobId = 0;
 
     function hashString(str) {
       let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -887,7 +868,8 @@
     const resultCard = document.getElementById("resultCard");
     const characterBanner = document.getElementById("characterBanner");
     const partnerImg = document.getElementById("partnerImg");
-    const imgStatus = document.getElementById("imgStatus");
+    const characterCanvas = document.getElementById("characterCanvas");
+    const liveBadge = document.getElementById("liveBadge");
 
     function applyTranslations() {
       const t = I18N[state.lang] || I18N.en;
@@ -921,64 +903,142 @@
       genderBtns.forEach(b => b.classList.toggle("active", b.dataset.pref === pref));
     }
 
-    function loadDynamicPortrait(characterPrompt, seedNum, attempt = 1) {
-      const jobId = ++activePortraitJob;
-      const t = I18N[state.lang] || I18N.en;
-
-      partnerImg.classList.remove("loaded");
-      partnerImg.removeAttribute("src");
-      imgStatus.classList.remove("done");
-      imgStatus.innerHTML = `<span>✨ ${attempt > 1 ? t.retryingPortrait : t.genPortrait}</span>`;
-
-      const currentSeed = (seedNum + (attempt - 1) * 9973) % 999999;
-      const pathPrompt = `${characterPrompt}, match-${currentSeed}`;
-      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(pathPrompt)}?width=512&height=576&seed=${currentSeed}&nologo=true`;
-
-      let settled = false;
-      const timer = setTimeout(() => {
-        if (settled || jobId !== activePortraitJob) return;
-        if (attempt < 2) {
-          settled = true;
-          loadDynamicPortrait(characterPrompt, seedNum, attempt + 1);
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let currY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[i] + " ";
+          currY += lineHeight;
         } else {
-          settled = true;
-          showRetryPrompt(characterPrompt, seedNum);
+          line = testLine;
         }
-      }, 7500);
-
-      const probe = new Image();
-      probe.onload = () => {
-        if (settled || jobId !== activePortraitJob) return;
-        settled = true;
-        clearTimeout(timer);
-        partnerImg.src = probe.src;
-        partnerImg.classList.add("loaded");
-        imgStatus.classList.add("done");
-      };
-      probe.onerror = () => {
-        if (settled || jobId !== activePortraitJob) return;
-        clearTimeout(timer);
-        if (attempt < 2) {
-          settled = true;
-          loadDynamicPortrait(characterPrompt, seedNum, attempt + 1);
-        } else {
-          settled = true;
-          showRetryPrompt(characterPrompt, seedNum);
-        }
-      };
-      probe.src = url;
+      }
+      if (line.trim()) ctx.fillText(line.trim(), x, currY);
+      return currY;
     }
 
-    function showRetryPrompt(characterPrompt, seedNum) {
+    function renderInstantCharacterCanvas(data) {
+      const ctx = characterCanvas.getContext("2d");
+      const w = characterCanvas.width;
+      const h = characterCanvas.height;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#192244");
+      grad.addColorStop(0.55, "#11162c");
+      grad.addColorStop(1, "#090c18");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const glow = ctx.createRadialGradient(w * 0.5, h * 0.28, 20, w * 0.5, h * 0.28, 260);
+      glow.addColorStop(0, (data.accent || "#e6c27a") + "44");
+      glow.addColorStop(1, "transparent");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "#e6c27a";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, w - 40, h - 40);
+
+      ctx.textAlign = "center";
+      ctx.font = "96px sans-serif";
+      ctx.fillText(data.pref === "girl" ? "💃" : "🕺", w / 2, 165);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 44px 'Cinzel', serif";
+      ctx.fillText(data.partnerName.toUpperCase(), w / 2, 232);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+      let y = drawWrappedText(ctx, data.archetype, w / 2, 278, w - 90, 30);
+
+      y += 22;
+      ctx.strokeStyle = "rgba(230, 194, 122, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(80, y);
+      ctx.lineTo(w - 80, y);
+      ctx.stroke();
+
+      y += 38;
+      ctx.fillStyle = "#e6c27a";
+      ctx.font = "bold 17px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("COSTUME", w / 2, y);
+      y += 26;
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "500 19px 'Plus Jakarta Sans', sans-serif";
+      y = drawWrappedText(ctx, data.costume, w / 2, y, w - 96, 25);
+
+      y += 34;
+      ctx.fillStyle = "#e6c27a";
+      ctx.font = "bold 17px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("DESTINY SPOT", w / 2, y);
+      y += 26;
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "500 19px 'Plus Jakarta Sans', sans-serif";
+      drawWrappedText(ctx, data.spot, w / 2, y, w - 96, 25);
+    }
+
+    async function fetchFromProvider(url, timeoutMs) {
+      if (!url) return null;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        if (!blob.type || !blob.type.startsWith("image/")) return null;
+        return URL.createObjectURL(blob);
+      } catch (err) {
+        clearTimeout(timer);
+        return null;
+      }
+    }
+
+    // Sequentially tries configured providers with short timeouts; Canvas stays visible immediately & if all stall
+    async function loadPortraitWithFailover(data, seedNum) {
+      const jobId = ++activeJobId;
       const t = I18N[state.lang] || I18N.en;
-      imgStatus.classList.remove("done");
-      imgStatus.innerHTML = `
-        <span>${t.slowPortrait}</span>
-        <button type="button" class="retry-mini-btn" id="retryPhotoBtn">${t.retryBtn}</button>
-      `;
-      document.getElementById("retryPhotoBtn").addEventListener("click", () => {
-        loadDynamicPortrait(characterPrompt, seedNum, 1);
-      });
+
+      partnerImg.style.display = "none";
+      characterCanvas.style.display = "block";
+      liveBadge.textContent = t.badgeInstant;
+      renderInstantCharacterCanvas(data);
+
+      const payload = {
+        prompt: `${data.photo}, ${data.archetype}, seed-${seedNum}`,
+        seed: seedNum
+      };
+
+      for (const provider of IMAGE_PROVIDERS) {
+        if (jobId !== activeJobId) return;
+        const candidateUrl = provider.buildUrl(payload);
+        if (!candidateUrl) continue;
+
+        const objectUrl = await fetchFromProvider(candidateUrl, provider.timeoutMs);
+        if (jobId !== activeJobId) {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          return;
+        }
+
+        if (objectUrl) {
+          partnerImg.onload = () => {
+            if (jobId !== activeJobId) {
+              URL.revokeObjectURL(objectUrl);
+              return;
+            }
+            characterCanvas.style.display = "none";
+            partnerImg.style.display = "block";
+            liveBadge.textContent = t.badgeLiveAI;
+          };
+          partnerImg.src = objectUrl;
+          return;
+        }
+      }
     }
 
     function generateCard(skipDelay = false) {
@@ -1019,7 +1079,7 @@
       if (skipDelay) render();
       else {
         loaderBox.style.display = "flex";
-        setTimeout(render, 650);
+        setTimeout(render, 450);
       }
     }
 
@@ -1051,11 +1111,18 @@
         addDetailRow(detailsList, t.lblSpot, charObj.spot);
         addDetailRow(detailsList, t.lblVibe, charObj.vibe);
 
-        // Include character name & archetype cue in the image prompt so portrait matches the revealed pair
-        const characterLockedPrompt = `${charObj.photo}, ${charObj.archetype}`;
-        loadDynamicPortrait(characterLockedPrompt, h % 999999, 1);
+        const cardData = {
+          pref: state.pref,
+          partnerName,
+          archetype: charObj.archetype,
+          costume: charObj.costume,
+          spot: charObj.spot,
+          accent: charObj.accent,
+          photo: charObj.photo
+        };
+        loadPortraitWithFailover(cardData, h % 999999);
       } else {
-        activePortraitJob++;
+        activeJobId++;
         characterBanner.style.display = "none";
         document.getElementById("portraitWrap").style.display = "none";
         document.getElementById("classicHero").style.display = "block";
@@ -1108,7 +1175,7 @@
     revealBtn.addEventListener("click", () => generateCard(false));
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      activePortraitJob++;
+      activeJobId++;
       resultCard.style.display = "none";
       inputPanel.style.display = "flex";
     });
